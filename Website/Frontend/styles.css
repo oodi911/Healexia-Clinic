@@ -35,3 +35,73 @@ body[dir="rtl"] .hero h1,body[dir="rtl"] .display-heading,body[dir="rtl"] .hero-
   :where(a, button):focus-visible { outline: 2px solid Highlight; }
   .button, .nav-cta, .floating-contact { border: 1px solid ButtonText; }
 }
+
+
+/* Healexia design-system refinement */
+:root {
+  --coral-shadow: 199 121 108;
+  --shadow-soft: 0 14px 36px rgb(var(--coral-shadow) / 0.12);
+  --shadow-lift: 0 20px 48px rgb(var(--coral-shadow) / 0.18);
+}
+html, body { max-width: 100%; overflow-x: clip; }
+body { min-height: 100vh; min-height: 100svh; }
+:where(a, button, .service-row, .location-card) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(a, button):focus-visible {
+  outline: 3px solid var(--coral-dark);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgb(var(--coral-shadow) / 0.14);
+}
+.button, .nav-cta, .language-toggle, .phone-link {
+  white-space: nowrap;
+}
+.button, .nav-cta {
+  min-width: max-content;
+  border-radius: 5px;
+}
+.button-dark, .nav-cta {
+  box-shadow: 0 8px 22px rgb(33 24 21 / 0.12);
+}
+.button-dark:hover, .nav-cta:hover {
+  box-shadow: var(--shadow-soft);
+}
+.floating-note, .location-card, .visual-frame {
+  box-shadow: var(--shadow-soft);
+}
+.floating-note { border: 1px solid rgb(var(--coral-shadow) / 0.10); }
+.hero, .quote-section, .visit-section {
+  background-image: linear-gradient(118deg, #fff8f0 0%, #f9e1d6 54%, #f3c2b4 100%);
+}
+.quote-section {
+  background-color: #f1c2b4;
+  background-image: linear-gradient(125deg, #f6d2c5 0%, #efb9ad 52%, #f4c9bb 100%);
+}
+.quote-content blockquote {
+  hanging-punctuation: first;
+  text-wrap: balance;
+}
+.quote-mark {
+  position: absolute;
+  inset-inline-start: -0.42em;
+  top: -0.24em;
+  z-index: -1;
+  opacity: .72;
+  pointer-events: none;
+}
+.js .reveal {
+  will-change: opacity, transform;
+}
+@media (max-width: 680px) {
+  .hero, .quote-section, .visit-section { min-height: auto; }
+  .hero-actions { align-items: flex-start; }
+  .hero-actions .button { flex: 0 0 auto; }
+  .primary-nav .nav-cta { width: 100%; }
+  .service-content p, .content-note { font-size: 11px; }
+  .hero-bottom { letter-spacing: .8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button, .nav-cta, .service-arrow, .floating-contact {
+    transition-timing-function: cubic-bezier(.22,.75,.25,1);
+  }
+}
