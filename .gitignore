@@ -1,0 +1,46 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Sensitive backup data
+*.sql
+*.dump
+*.bak
+*.sqlite
+*.db
+*.zip
+*.tar
+*.gz
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
