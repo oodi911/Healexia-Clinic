@@ -212,3 +212,69 @@ body{min-height:100vh;min-height:100svh}
  .location-art{height:230px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Approved booking CTA — compact rounded pill, clear label, soft lower shadow */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 43px;
+  padding: 0 21px;
+  background: #a96e60;
+  color: #fff;
+  border: 1px solid #a96e60;
+  border-radius: 999px;
+  box-shadow: 0 7px 0 rgba(111, 69, 57, .10), 0 10px 22px rgba(111, 69, 57, .14);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.05px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.nav-cta > span[aria-hidden="true"] { display: none; }
+.nav-cta:hover {
+  background: #89594e;
+  border-color: #89594e;
+  color: #fff;
+  transform: translateY(-1px);
+  border-radius: 999px;
+  box-shadow: 0 7px 0 rgba(111, 69, 57, .08), 0 13px 25px rgba(111, 69, 57, .20);
+}
+.hero-actions .button-dark {
+  min-height: 47px;
+  padding: 0 21px;
+  gap: 0;
+  background: #a96e60;
+  color: #fff;
+  border: 1px solid #a96e60;
+  border-radius: 999px;
+  box-shadow: 0 7px 0 rgba(111, 69, 57, .10), 0 10px 22px rgba(111, 69, 57, .14);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.02px;
+}
+.hero-actions .button-dark .button-arrow { display: none; }
+.hero-actions .button-dark:hover {
+  background: #89594e;
+  border-color: #89594e;
+  border-radius: 999px;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 0 rgba(111, 69, 57, .08), 0 13px 25px rgba(111, 69, 57, .20);
+}
+@media (max-width: 900px) {
+  .nav-cta { min-height: 42px; padding: 0 18px; gap: 0; }
+}
+@media (max-width: 680px) {
+  .nav-cta {
+    width: max-content;
+    min-height: 44px;
+    padding: 0 21px;
+    border-radius: 999px;
+    font-size: 11px;
+    justify-content: center;
+  }
+  .hero-actions .button-dark { min-height: 45px; padding: 0 19px; }
+}
