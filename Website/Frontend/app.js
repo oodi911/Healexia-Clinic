@@ -100,27 +100,35 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  // Healexia branded wellness loader: waist-measure motif + gentle progress orbit.
+  // Healexia branded wellness loader: original wordmark with floating nutrition motifs.
   const loaderStyle = document.createElement('style');
   loaderStyle.textContent = `
     .hx-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 42%,#fff 0%,#fffdfa 48%,#f8e6dc 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
     .hx-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-    .hx-loader__inner{width:min(330px,82vw);display:grid;justify-items:center;gap:18px;text-align:center}
-    .hx-loader__emblem{width:220px;height:220px;position:relative;display:grid;place-items:center}
-    .hx-loader__orbit{position:absolute;inset:7px;border:2px solid #f1d9d0;border-top-color:#c8796c;border-right-color:#d9a99b;border-radius:50%;animation:hx-orbit 2.8s linear infinite}
-    .hx-loader__orbit:after{content:"";position:absolute;width:10px;height:10px;right:25px;top:19px;border-radius:50%;background:#c8796c;box-shadow:0 0 0 6px #c8796c22,0 0 18px #c8796c88}
-    .hx-loader__logo{position:relative;z-index:2;width:142px;height:auto;object-fit:contain}
-    .hx-loader__waist{position:absolute;z-index:1;width:160px;height:78px;left:30px;top:105px;overflow:visible;opacity:.95}
-    .hx-loader__waist path{fill:none;stroke:#c8796c;stroke-width:3;stroke-linecap:round;stroke-dasharray:230;stroke-dashoffset:230;animation:hx-measure 2.4s ease-in-out infinite}
-    .hx-loader__waist .ticks{stroke:#d9a99b;stroke-width:1.7;stroke-dasharray:none;opacity:.9}
+    .hx-loader__inner{width:min(360px,88vw);display:grid;justify-items:center;gap:18px;text-align:center}
+    .hx-loader__emblem{width:min(280px,72vw);aspect-ratio:1;position:relative;display:grid;place-items:center;isolation:isolate}
+    .hx-loader__orbit{position:absolute;inset:5px;z-index:0;border:2px solid #f1d9d0;border-top-color:#c8796c;border-right-color:#d9a99b;border-radius:50%;animation:hx-orbit 3.2s linear infinite}
+    .hx-loader__orbit:after{content:"";position:absolute;width:12px;height:12px;left:50%;top:-7px;transform:translateX(-50%);border-radius:50%;background:#fff;border:3px solid #c8796c;box-shadow:0 0 0 5px #c8796c22,0 0 17px #c8796c77}
+    .hx-loader__motifs{position:absolute;inset:8px;z-index:1;border-radius:50%;pointer-events:none}
+    .hx-loader__motif{position:absolute;display:grid;place-items:center;font:400 23px/1 Georgia,serif;color:#c8796c;opacity:.82;filter:drop-shadow(0 3px 5px #9b665022);animation:hx-motif-float 4.2s ease-in-out infinite}
+    .hx-loader__motif:nth-child(1){top:12%;left:17%;font-size:25px;animation-delay:-.6s}
+    .hx-loader__motif:nth-child(2){top:17%;right:15%;font-size:28px;color:#8c9b79;animation-delay:-1.7s}
+    .hx-loader__motif:nth-child(3){right:12%;top:47%;font-size:25px;animation-delay:-2.4s}
+    .hx-loader__motif:nth-child(4){left:13%;top:49%;width:27px;height:27px;border:2px solid #d9a99b;border-radius:50%;animation-delay:-.9s}
+    .hx-loader__motif:nth-child(5){bottom:15%;right:24%;font-size:22px;animation-delay:-2.1s}
+    .hx-loader__motif:nth-child(6){bottom:14%;left:24%;font-size:23px;color:#b68b7c;animation-delay:-1.2s}
+    .hx-loader__motif:nth-child(7){top:31%;left:8%;font-size:21px;color:#d99a70;animation-delay:-2.8s}
+    .hx-loader__motif:nth-child(8){top:30%;right:8%;font-size:21px;color:#b68b7c;animation-delay:-1.4s}
+    .hx-loader__motif:nth-child(9){bottom:30%;left:19%;font-size:19px;color:#9aa47f;animation-delay:-3.1s}
+    .hx-loader__motif:nth-child(10){bottom:28%;right:17%;font-size:20px;color:#c58d80;animation-delay:-.3s}
+    .hx-loader__motif:nth-child(11){top:7%;left:48%;font-size:16px;color:#d8ad75;animation-delay:-2.2s}
+    .hx-loader__motif:nth-child(12){bottom:8%;left:48%;font-size:18px;color:#b87982;animation-delay:-1.8s}
+    .hx-loader__logo{position:relative;z-index:3;display:block;width:84%;max-height:70%;height:auto;object-fit:contain;filter:drop-shadow(0 5px 8px #5b393018);animation:hx-logo-float 4.6s ease-in-out infinite}
     .hx-loader__caption{font:600 10px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:3px;color:#796a63;text-transform:uppercase}
-    .hx-loader__dots{display:flex;gap:7px}
-    .hx-loader__dots i{width:6px;height:6px;border-radius:50%;background:#c8796c;animation:hx-pulse 1s ease-in-out infinite}
-    .hx-loader__dots i:nth-child(2){animation-delay:.16s}.hx-loader__dots i:nth-child(3){animation-delay:.32s}
     @keyframes hx-orbit{to{transform:rotate(360deg)}}
-    @keyframes hx-measure{0%,100%{stroke-dashoffset:230;opacity:.45}50%{stroke-dashoffset:0;opacity:1}}
-    @keyframes hx-pulse{0%,80%,100%{transform:scale(.65);opacity:.45}40%{transform:scale(1.25);opacity:1}}
-    @media(prefers-reduced-motion:reduce){.hx-loader__orbit,.hx-loader__waist path,.hx-loader__dots i{animation:none}.hx-loader__waist path{stroke-dashoffset:0}.hx-loader{transition:none}}
+    @keyframes hx-logo-float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-7px,0) scale(1.012)}}
+    @keyframes hx-motif-float{0%,100%{transform:translate3d(0,0,0) rotate(-5deg) scale(.96);opacity:.72}50%{transform:translate3d(3px,-8px,0) rotate(7deg) scale(1.08);opacity:1}}
+    @media(prefers-reduced-motion:reduce){.hx-loader__orbit,.hx-loader__motif,.hx-loader__logo{animation:none}.hx-loader{transition:none}}
   `;
   document.head.appendChild(loaderStyle);
   const loader = document.createElement('div');
@@ -132,14 +140,23 @@
     <div class="hx-loader__inner">
       <div class="hx-loader__emblem" aria-hidden="true">
         <span class="hx-loader__orbit"></span>
+        <div class="hx-loader__motifs">
+          <span class="hx-loader__motif">✿</span>
+          <span class="hx-loader__motif">❧</span>
+          <span class="hx-loader__motif">♡</span>
+          <span class="hx-loader__motif">◉</span>
+          <span class="hx-loader__motif">✳</span>
+          <span class="hx-loader__motif">◒</span>
+          <span class="hx-loader__motif">⌁</span>
+          <span class="hx-loader__motif">◉</span>
+          <span class="hx-loader__motif">❋</span>
+          <span class="hx-loader__motif">⌁</span>
+          <span class="hx-loader__motif">✧</span>
+          <span class="hx-loader__motif">✿</span>
+        </div>
         <img class="hx-loader__logo" src="assets/healexia-wordmark.png" alt="">
-        <svg class="hx-loader__waist" viewBox="0 0 160 78" aria-hidden="true">
-          <path d="M5 39 C27 9 53 17 80 29 C108 42 132 49 155 20"/>
-          <path class="ticks" d="M24 26v9 M37 22v10 M50 22v10 M63 26v10 M76 31v10 M89 35v10 M102 39v10 M115 41v10 M128 39v10 M141 32v10"/>
-        </svg>
       </div>
       <span class="hx-loader__caption">A healthier journey starts here</span>
-      <span class="hx-loader__dots" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>`;
   document.body.prepend(loader);
   const dismissLoader = () => {
