@@ -1,0 +1,92 @@
+# Healexia Control Center
+
+## Purpose
+A single administrative workspace for Healexia Clinic. The control center is organized into six business areas:
+
+1. Management
+2. Marketing
+3. Finance
+4. Human Resources
+5. Website
+6. Technology
+
+The general manager is the initial full-access role. The architecture must support department managers and staff accounts later, with permissions assigned by role and department.
+
+## Current foundation
+- `Frontend/index.html`: Arabic-first, right-to-left application shell.
+- `Frontend/styles.css`: responsive visual system and layouts.
+- `Frontend/app.js`: department navigation, module directory, and module search.
+- The current screens are a frontend foundation only. They do not connect to a database, live website content, appointments, patient records, finance records, or staff records.
+- No authentication is implemented yet. The displayed administrator identity is a visual placeholder, not a verified session.
+
+## Department module map
+
+### Management
+- Branches and locations
+- Patient and visitor administration
+- Appointments and bookings
+- Services and specialties
+- Customer experience
+- Daily operations and KPIs
+
+### Marketing
+- Advertising campaigns
+- Social media channels
+- Leads and enquiries
+- Offers and packages
+- Marketing content
+- Marketing analytics
+
+### Finance
+- Revenue
+- Expenses
+- Invoices and payments
+- Budgets
+- Payroll and dues
+- Financial reports
+
+### Human Resources
+- Employee records
+- Recruitment
+- Attendance
+- Leave management
+- Performance reviews
+- Training and development
+
+### Website
+- Page content (Arabic and English)
+- Services and clinicians
+- Images and media
+- Homepage sections
+- Contact enquiries
+- SEO and publishing settings
+
+### Technology
+- User accounts
+- Roles and permissions
+- Devices and assets
+- Security controls
+- Backups and recovery
+- IT support requests
+
+## Security and implementation requirements
+- Never commit passwords, API keys, database credentials, session tokens, or private patient information.
+- The initial administrator account must be provisioned server-side through a one-time secure bootstrap flow. Do not hardcode the supplied temporary password in HTML, CSS, JavaScript, source control, or browser storage.
+- Store passwords only as strong salted password hashes using a maintained authentication provider/library. Enforce a password change before operational use and recommend multi-factor authentication for privileged accounts.
+- Enforce authorization on the server for every protected operation. Hiding a menu item in the browser is not access control.
+- Use role-based access control with department-level permissions, least privilege, and an auditable permission-change workflow.
+- Keep public website content APIs separate from authenticated management APIs.
+- Keep patient and clinical data out of the public website and out of marketing tools unless a separately approved, privacy-reviewed workflow requires limited data.
+- Record audit events for sign-in, permission changes, publication, financial actions, and sensitive record access.
+- Use environment variables or a managed secret store for runtime secrets. Commit only safe example configuration with placeholder values.
+
+## Recommended delivery sequence
+1. Complete the navigation shell and agree on the module scope.
+2. Define the central data model, API contracts, roles, and audit events.
+3. Implement server-side authentication and initial administrator bootstrap.
+4. Build each department's workflows and connect them to the central backend.
+5. Connect the Website section to the approved published-content API while preserving the approved public website design.
+6. Add automated tests, security review, backup/restore checks, and deployment monitoring.
+
+## Current status
+Foundation UI created on `feature/control-center-foundation`. Operational functionality and backend integration remain pending.
