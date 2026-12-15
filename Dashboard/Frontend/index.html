@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#243c36">
+  <meta name="theme-color" content="#fbf9f4">
   <title>Healexia Control Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -48,6 +48,7 @@
           <div class="breadcrumb"><span>هيلكسيا كلينك</span><b>/</b><strong id="breadcrumbCurrent">نظرة عامة</strong></div>
         </div>
         <div class="topbar-actions">
+          <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">EN</button>
           <span class="environment"><i></i> بيئة تأسيسية</span>
           <div class="user-chip">
             <span class="user-avatar">A</span>
@@ -73,6 +74,24 @@
         </section>
 
         <section id="overviewPanel">
+          <section class="analytics-section" aria-labelledby="siteAnalyticsTitle">
+            <div class="analytics-heading"><div><p class="eyebrow">WEBSITE ANALYTICS</p><h2 id="siteAnalyticsTitle">إحصائيات الموقع الإلكتروني</h2><p>مؤشرات أداء الموقع والزوار وطلبات التواصل.</p></div><span class="data-state">بانتظار ربط التحليلات</span></div>
+            <div class="metrics-grid">
+              <article class="metric-card"><span class="metric-icon">◉</span><small>زيارات الموقع</small><strong>—</strong><em>بانتظار مصدر البيانات</em></article>
+              <article class="metric-card"><span class="metric-icon">♙</span><small>الزوار الفريدون</small><strong>—</strong><em>بانتظار مصدر البيانات</em></article>
+              <article class="metric-card"><span class="metric-icon">✉</span><small>طلبات التواصل</small><strong>—</strong><em>بانتظار ربط النماذج</em></article>
+              <article class="metric-card"><span class="metric-icon">↗</span><small>معدل التحويل</small><strong>—</strong><em>يُحسب بعد الربط</em></article>
+            </div>
+          </section>
+          <section class="analytics-section control-analytics" aria-labelledby="controlAnalyticsTitle">
+            <div class="analytics-heading"><div><p class="eyebrow">CONTROL CENTER ANALYTICS</p><h2 id="controlAnalyticsTitle">إحصائيات لوحة التحكم</h2><p>المستخدمون والنشاط والمهام والتنبيهات داخل النظام الإداري.</p></div><span class="data-state">بانتظار تفعيل النظام</span></div>
+            <div class="metrics-grid">
+              <article class="metric-card"><span class="metric-icon">♧</span><small>المستخدمون النشطون</small><strong>—</strong><em>بعد تفعيل الحسابات</em></article>
+              <article class="metric-card"><span class="metric-icon">⌁</span><small>الجلسات الحالية</small><strong>—</strong><em>بعد تفعيل تسجيل الدخول</em></article>
+              <article class="metric-card"><span class="metric-icon">▣</span><small>العمليات المنفذة</small><strong>—</strong><em>بعد تفعيل سجل النشاط</em></article>
+              <article class="metric-card"><span class="metric-icon">!</span><small>المهام والتنبيهات المفتوحة</small><strong>—</strong><em>بعد تفعيل وحدات العمل</em></article>
+            </div>
+          </section>
           <div class="section-heading"><div><p class="eyebrow">WORKSPACE OVERVIEW</p><h2>أقسام هيلكسيا</h2><p>اختر الإدارة التي تريد العمل عليها.</p></div></div>
           <div class="department-grid" id="departmentGrid"></div>
           <div class="overview-lower">
