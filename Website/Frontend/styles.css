@@ -115,3 +115,26 @@ body[dir=rtl] .hero-inner{direction:rtl}body[dir=rtl] .hero-copy,body[dir=rtl] .
   .hero-actions .button-dark{min-height:45px;padding:0 19px;font-size:10.5px}
 }
 
+
+
+/* Definitive CTA capsule shape: keep the booking actions fully rounded. */
+header.site-header .primary-nav > a.nav-cta,
+main .hero-actions > a.button.button-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px !important;
+  min-height: 48px;
+  padding-inline: 24px;
+  overflow: hidden;
+}
+header.site-header .primary-nav > a.nav-cta:hover,
+main .hero-actions > a.button.button-dark:hover,
+header.site-header .primary-nav > a.nav-cta:focus-visible,
+main .hero-actions > a.button.button-dark:focus-visible {
+  border-radius: 9999px !important;
+}
+@media (max-width: 680px) {
+  header.site-header .primary-nav > a.nav-cta { width: 100%; }
+  main .hero-actions > a.button.button-dark { min-height: 46px; }
+}
