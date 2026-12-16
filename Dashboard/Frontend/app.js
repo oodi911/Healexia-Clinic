@@ -218,50 +218,25 @@ function applyFixedText() {
   search.setAttribute("aria-label", search.placeholder);
 }
 
-function renderDepartmentDropdowns() {
+function renderDepartmentSubmenus() {
   Object.entries(departments).forEach(([key, item]) => {
     const trigger = document.querySelector(`.nav-item[data-section="${key}"]`);
-    if (!trigger || trigger.nextElementSibling?.classList.contains("nav-dropdown")) return;
-    const menu = document.createElement("div");
-    menu.className = "nav-dropdown";
-    menu.id = `submenu-${key}`;
-    menu.setAttribute("role", "group");
+    if (!trigger) return;
+    let menu = document.getElementById(`submenu-${key}`);
+    if (!menu) {
+      menu = document.createElement("div");
+      menu.className = "nav-submenu";
+      menu.id = `submenu-${key}`;
+      menu.setAttribute("role", "group");
+      trigger.insertAdjacentElement("afterend", menu);
+    }
     menu.setAttribute("aria-label", currentLanguage === "ar" ? item.title : item.enTitle);
     menu.innerHTML = item.modules.map((module, index) => `
       <button type="button" class="nav-subitem" data-subsection="${key}" data-module-index="${index}">
-        ${currentLanguage === "ar" ? module[0] : module[2]}
+        <span class="nav-subitem-dot"></span>
+        <span>${currentLanguage === "ar" ? module[0] : module[2]}</span>
       </button>`).join("");
-    trigger.insertAdjacentElement("afterend", menu);
-    trigger.setAttribute("aria-haspopup", "true");
-    trigger.setAttribute("aria-expanded", "false");
   });
-  document.querySelectorAll(".nav-subitem").forEach(button => {
-    button.addEventListener("click", () => {
-      const key = button.dataset.subsection;
-      const index = Number(button.dataset.moduleIndex);
-      navigate(key);
-      document.querySelectorAll(".nav-subitem").forEach(node => node.classList.remove("active"));
-      button.classList.add("active");
-      const target = moduleGrid.children[index];
-      if (target) {
-        target.classList.add("module-selected");
-        target.scrollIntoView({behavior:"smooth",block:"center"});
-      }
-    });
-  });
-}
-
-function toggleDepartmentDropdown(key) {
-  const menu = document.getElementById(`submenu-${key}`);
-  const trigger = document.querySelector(`.nav-item[data-section="${key}"]`);
-  if (!menu || !trigger) return;
-  const opening = !menu.classList.contains("open");
-  document.querySelectorAll(".nav-dropdown").forEach(node => node.classList.remove("open"));
-  document.querySelectorAll(".nav-item[aria-haspopup]").forEach(node => node.setAttribute("aria-expanded","false"));
-  if (opening) {
-    menu.classList.add("open");
-    trigger.setAttribute("aria-expanded","true");
-  }
 }
 
 function renderDepartmentCards() {
@@ -352,20 +327,29 @@ function setLanguage(language) {
     if(target){target.classList.add("module-selected");target.scrollIntoView({behavior:"smooth",block:"center"});}
   }));
   if (departments[currentSection]) renderModules(currentSection);
+  renderDepartmentSubmenus();
   navigate(currentSection);
   try { localStorage.setItem("healexia-dashboard-language", language); } catch (_) {}
 }
 
-renderDepartmentDropdowns();
-navButtons.forEach(button => button.addEventListener("click", () => {
-  const key = button.dataset.section;
-  if (departments[key]) {
-    toggleDepartmentDropdown(key);
-    navigate(key);
-  } else {
-    navigate(key);
-  }
-}));
+renderDepartmentSubmenus();
+navButtons.forEach(button => button.addEventListener("click", () => navigate(button.dataset.section)));
+document.querySelector(".primary-nav").addEventListener("click", event => {
+  const branch = event.target.closest(".nav-subitem");
+  if (!branch) return;
+  const key = branch.dataset.subsection;
+  const index = Number(branch.dataset.moduleIndex);
+  navigate(key);
+  document.querySelectorAll(".nav-subitem").forEach(node => node.classList.remove("active"));
+  branch.classList.add("active");
+  requestAnimationFrame(() => {
+    const target = moduleGrid.children[index];
+    if (target) {
+      target.classList.add("module-selected");
+      target.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  });
+});
 const moduleSearchInput = document.getElementById("moduleSearch");
 const globalSearchInput = document.getElementById("globalSearch");
 moduleSearchInput?.addEventListener("input", event => {
@@ -401,3 +385,31 @@ document.addEventListener("keydown", event => {
 let savedLanguage = "ar";
 try { savedLanguage = localStorage.getItem("healexia-dashboard-language") || "ar"; } catch (_) {}
 setLanguage(savedLanguage === "en" ? "en" : "ar");
+
+/* Auto-hide the floating glass navbar while scrolling down; reveal on upward intent. */
+(() => {
+  const bar = document.querySelector(".topbar");
+  if (!bar) return;
+  let previousY = window.scrollY;
+  let ticking = false;
+  const threshold = 7;
+  const update = () => {
+    const currentY = window.scrollY;
+    const delta = currentY - previousY;
+    if (currentY <= 24) {
+      bar.classList.remove("topbar-hidden");
+    } else if (delta > threshold) {
+      bar.classList.add("topbar-hidden");
+    } else if (delta < -threshold) {
+      bar.classList.remove("topbar-hidden");
+    }
+    previousY = currentY;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, {passive:true});
+})();
