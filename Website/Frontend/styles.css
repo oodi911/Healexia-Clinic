@@ -138,3 +138,10 @@ main .hero-actions > a.button.button-dark:focus-visible {
   header.site-header .primary-nav > a.nav-cta { width: 100%; }
   main .hero-actions > a.button.button-dark { min-height: 46px; }
 }
+
+
+/* Refined vertical rhythm after removing editorial helper labels. */
+.hero{padding-bottom:42px}
+.services-wrap{padding-bottom:112px}
+.doctors-section{padding-top:92px;padding-bottom:100px}
+@media(max-width:680px){.hero{padding-bottom:30px}.services-wrap{padding-bottom:82px}.doctors-section{padding-top:76px;padding-bottom:76px}}
