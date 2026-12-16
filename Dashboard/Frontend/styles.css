@@ -120,3 +120,32 @@ html[dir="ltr"] .sidebar-footer>span{text-align:left}
   .metric-card small{font-size:9px}
   .language-toggle{padding:7px 9px;min-width:42px}
 }
+
+
+/* White-first control center: color is reserved for analytical signals. */
+:root{--paper:#fff;--white:#fff;--ink:#29231f;--muted:#756960;--line:#e7e5e2;--green:#756960;--green-soft:#f5f5f4;--gold:#b87564;--shadow:0 8px 24px rgba(41,35,31,.045)}
+body,.topbar,.sidebar,.workspace-card,.department-card,.surface,.metric-card,.module-card,.settings-card,.date-chip,.module-search{background:#fff}
+.topbar{background:rgba(255,255,255,.96)}
+.workspace-card{border-color:var(--line)}
+.workspace-icon,.nav-item.active,.nav-item:hover,.secure-mark,.user-avatar,.department-icon,.module-icon,.department-note,.summary-note,.setup-banner,.banner-icon,.banner-tag,.soft-badge,.module-status,.data-state{background:#f7f7f6}
+.nav-item.active,.nav-item:hover,.workspace-icon,.secure-mark,.department-icon,.module-icon,.settings-icon{color:#756960}
+.nav-item.active{color:#29231f}
+.setup-banner{border-color:var(--line)}
+.setup-banner strong,.setup-banner p,.card-title,.card-bottom,.summary-row strong,.summary-note,.department-note,.module-status,.data-state{color:#756960}
+.sage .department-symbol,.rose .department-symbol,.gold .department-symbol,.blue .department-symbol,.slate .department-symbol{background:#f7f7f6;color:#756960}
+.milestone.complete>span,.milestone.current>span{background:#f7f7f6;border-color:#e7e5e2;color:#756960}
+.metric-icon{background:#f5eee9;color:#b87564}
+.data-state{border-color:#e7e5e2}
+.banner-tag,.soft-badge{color:#756960}
+.department-card:hover{border-color:#cfcac5}
+.nav-dropdown{display:none;margin:0 5px 5px 31px;padding:4px 0 5px;border-left:1px solid #e7e5e2}
+.nav-dropdown.open{display:block}
+.nav-subitem{display:block;width:100%;padding:8px 10px;border:0;background:transparent;text-align:right;color:#756960;font:400 11px inherit;cursor:pointer;border-radius:6px}
+.nav-subitem:hover,.nav-subitem.active{background:#f7f7f6;color:#29231f}
+html[dir="ltr"] .nav-dropdown{margin:0 31px 5px 5px;border-left:0;border-right:1px solid #e7e5e2}
+html[dir="ltr"] .nav-subitem{text-align:left}
+@media(max-width:760px){.nav-dropdown{margin-bottom:7px}}
+
+.module-card.module-selected{outline:2px solid #b87564;outline-offset:2px}
+.nav-item[aria-haspopup] .nav-count{font-size:0}
+.nav-item[aria-haspopup] .nav-count:after{content:"⌄";font-size:13px}
