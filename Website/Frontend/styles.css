@@ -293,3 +293,20 @@ main .hero-actions > a.button.button-dark:focus-visible {
 .site-header:before{background:linear-gradient(115deg,rgba(255,255,255,.40),rgba(255,255,255,.04) 38%,rgba(255,255,255,.02) 70%,rgba(255,255,255,.30))!important;opacity:1!important}
 .site-header.is-scrolled{background:rgba(255,255,255,.19)!important;backdrop-filter:blur(38px) saturate(235%)!important;-webkit-backdrop-filter:blur(38px) saturate(235%)!important}
 @media(max-width:680px){.hero{background:transparent!important;padding-top:26px!important}.site-header{background:rgba(255,255,255,.16)!important}}
+
+
+/* Final visual correction: seamless page canvas + full-width Liquid Glass navigation */
+html,body{background:#fbf9f4!important}
+.hero{background:transparent!important;background-color:transparent!important;padding-top:28px!important}
+.hero:before,.hero:after{background:transparent!important}
+.site-header{width:calc(100% - 40px)!important;max-width:none!important;height:82px!important;margin:14px 20px 0!important;padding:0 clamp(22px,4vw,64px)!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;position:sticky!important;top:12px!important;border-radius:26px!important;background:rgba(255,255,255,.10)!important;background-color:rgba(255,255,255,.10)!important;backdrop-filter:blur(38px) saturate(240%)!important;-webkit-backdrop-filter:blur(38px) saturate(240%)!important;border:1px solid rgba(255,255,255,.82)!important;box-shadow:0 16px 48px rgba(44,34,29,.10),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.2)!important}
+.site-header:before{content:""!important;position:absolute!important;inset:0!important;border-radius:inherit!important;pointer-events:none!important;background:linear-gradient(110deg,rgba(255,255,255,.48),rgba(255,255,255,.10) 30%,rgba(255,255,255,.025) 66%,rgba(255,255,255,.32))!important;opacity:1!important}
+.site-header.is-scrolled{background:rgba(255,255,255,.15)!important;background-color:rgba(255,255,255,.15)!important}
+.site-header .brand,.site-header .menu-toggle,.site-header .primary-nav{position:relative!important;z-index:2!important}
+.site-header .brand{flex:0 0 auto!important}.site-header .primary-nav{flex:1 1 auto!important;justify-content:flex-end!important;min-width:0!important;gap:clamp(12px,1.65vw,25px)!important;white-space:nowrap!important}
+@media(max-width:680px){.site-header{width:calc(100% - 20px)!important;margin:8px 10px 0!important;height:66px!important;padding:0 16px!important;border-radius:20px!important}.hero{padding-top:24px!important}}
+
+.booking-summary .summary-contact{margin:0 0 8px;padding:2px 14px 8px;border:1px solid rgba(150,91,78,.18);border-radius:14px;background:rgba(255,250,245,.72)}
+.booking-summary .summary-contact .summary-line{padding:12px 0;border-top:0}
+.booking-summary .summary-contact .summary-line+.summary-line{border-top:1px solid rgba(150,91,78,.16)}
+.booking-summary .summary-contact strong{font-size:12px;color:#75483e}
