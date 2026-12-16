@@ -312,20 +312,7 @@ function setLanguage(language) {
   currentLanguage = language;
   applyFixedText();
   renderDepartmentCards();
-  document.querySelectorAll(".nav-dropdown").forEach(menu => {
-    const key = menu.id.replace("submenu-","");
-    const item = departments[key];
-    menu.innerHTML = item.modules.map((module,index) => `
-      <button type="button" class="nav-subitem" data-subsection="${key}" data-module-index="${index}">${currentLanguage === "ar" ? module[0] : module[2]}</button>`).join("");
-  });
-  document.querySelectorAll(".nav-subitem").forEach(button => button.addEventListener("click", () => {
-    const key=button.dataset.subsection, index=Number(button.dataset.moduleIndex);
-    navigate(key);
-    document.querySelectorAll(".nav-subitem").forEach(node=>node.classList.remove("active"));
-    button.classList.add("active");
-    const target=moduleGrid.children[index];
-    if(target){target.classList.add("module-selected");target.scrollIntoView({behavior:"smooth",block:"center"});}
-  }));
+  renderDepartmentSubmenus();
   if (departments[currentSection]) renderModules(currentSection);
   renderDepartmentSubmenus();
   navigate(currentSection);
