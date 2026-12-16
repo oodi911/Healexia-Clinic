@@ -14,7 +14,8 @@ The general manager is the initial full-access role. The architecture must suppo
 
 ## All-pages visual preview (December 2026)
 - The preview includes six department workspaces and 36 module pages, plus executive overview and settings.
-- Every module page has a dedicated title, purpose, summary metrics, illustrative trend chart, activity feed, sample records table, search, and preview actions.
+- All 36 module pages now have dedicated operational concepts: module-specific KPIs, field names, record schemas, sample rows, action labels, side checklists and purpose-built workspace layouts (calendar, finance workflow, CMS publishing, pipelines, directories, attendance, support tickets, security reviews, and more).
+- Shared visual components are reused for consistency, but the data model and work area are tailored to each module rather than reusing one generic detail page.
 - Navigation, bilingual labels, responsive sidebar, global module search, modal preview actions, and CSV export of sample rows are implemented client-side.
 - All sample names, figures, statuses, trends and activity are fictional UI data. They are not clinic records and must not be used for decisions.
 - Create/edit actions are interaction previews only and do not persist records. CSV export downloads illustrative sample rows.
