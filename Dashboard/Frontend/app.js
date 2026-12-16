@@ -180,6 +180,50 @@ function moduleTableMarkup(id,config){
  const headers=language==="ar"?config.cols:config.colsEn, rows=language==="ar"?config.rows:config.rowsEn;
  return `<article class="glass-panel table-panel specialized-table"><div class="panel-heading"><div><span class="eyebrow">${t("سجل الوحدة","MODULE REGISTER")}</span><h3>${t("السجلات والبيانات","Records & data")}</h3><p>${t("صفوف توضيحية فقط؛ لا توجد بيانات فعلية متصلة.","Illustrative rows only; no live data connected.")}</p></div><span class="record-count">${rows.length} ${t("سجلات عرض","sample rows")}</span></div><div class="table-tools"><label class="table-search">⌕ <input type="search" placeholder="${t("ابحث ضمن هذه السجلات...","Search these records...")}" data-table-search></label><button class="secondary-button" data-action="export-module">↓ ${t("تصدير CSV","Export CSV")}</button></div><div class="table-scroll"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((v,j)=>`<td>${j===0?`<strong>${esc(v)}</strong>`:j===headers.length-1?`<span class="status-chip status-${i%3}">${esc(v)}</span>`:esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="table-foot"><span>${t("بيانات تجريبية غير محفوظة","Sample data · not persisted")}</span><span>${t("عرض توضيحي","Preview")}</span></div></article>`;
 }
+const moduleWorkspaceDetails={
+branches:["معلومات الفرع","ساعات العمل","التراخيص والمرافق","Branch profile","Opening hours","Licenses & facilities"],
+patients:["بيانات الملف الإداري","الموافقات والخصوصية","سجل المتابعة","Administrative profile","Consent & privacy","Follow-up history"],
+appointments:["تقويم الحجوزات","تأكيد وإعادة جدولة","توزيع الخدمات","Booking calendar","Confirm & reschedule","Service allocation"],
+services:["كتالوج الخدمات","التخصصات والمدد","مراجعة النشر والأسعار","Service catalogue","Specialties & duration","Publishing & pricing review"],
+experience:["صندوق الملاحظات","تصنيف الشكاوى","مسار الحل والإغلاق","Feedback inbox","Complaint classification","Resolution workflow"],
+daily:["قائمة فتح العيادة","فحوصات السلامة والتجهيز","المهام والمسؤوليات","Clinic opening checklist","Safety & readiness checks","Tasks & ownership"],
+campaigns:["موجز الحملة","الجمهور والقنوات","الميزانية والموافقات","Campaign brief","Audience & channels","Budget & approvals"],
+social:["تقويم المحتوى","مسودات المنشورات","موافقات وجدولة","Publishing calendar","Post drafts","Approvals & scheduling"],
+leads:["قائمة الاستفسارات","مصدر العميل المحتمل","المتابعة والتحويل","Enquiry queue","Lead source","Follow-up & conversion"],
+offers:["تفاصيل العرض","الشروط وفترة السريان","مراجعة واعتماد","Offer details","Terms & validity","Review & approval"],
+content:["مكتبة المحتوى","النصوص والأصول","مراجعة واعتماد","Content library","Copy & assets","Review & approval"],
+marketingAnalytics:["أداء القنوات","مصادر الزيارات","التحويل وقياس النتائج","Channel performance","Traffic sources","Conversion & attribution"],
+revenue:["دفتر الإيرادات","تسويات طرق الدفع","ملخص حسب الفرع والخدمة","Revenue ledger","Payment reconciliation","Branch & service summary"],
+expenses:["طلبات المصروفات","التصنيف ومركز التكلفة","المراجعة والاعتماد","Expense requests","Categories & cost centres","Review & approval"],
+invoices:["سجل الفواتير","الاستحقاقات والتحصيل","المتأخرات والتسويات","Invoice register","Due dates & collections","Overdue & reconciliation"],
+budgets:["خطة الميزانية","توزيع البنود","الانحرافات والموافقات","Budget plan","Line allocation","Variance & approvals"],
+payroll:["دورة الرواتب","البدلات والاستقطاعات","مراجعة واعتماد آمن","Payroll cycle","Allowances & deductions","Secure review & approval"],
+financialReports:["مركز التقارير","الفترات ومصادر البيانات","الإقفال والتصدير","Reports centre","Periods & data sources","Close & export"],
+employees:["دليل الموظفين","البيانات الوظيفية والعقود","المستندات والصلاحيات","Employee directory","Employment & contracts","Documents & access"],
+recruitment:["الوظائف الشاغرة","قائمة المرشحين","المقابلات والعروض","Open vacancies","Candidate list","Interviews & offers"],
+attendance:["جدول الورديات","الحضور والانصراف","التأخير والاستثناءات","Shift roster","Clock-in & clock-out","Lateness & exceptions"],
+leave:["طلبات الإجازات","الأرصدة والسياسات","مسار الاعتماد","Leave requests","Balances & policies","Approval workflow"],
+performance:["أهداف الموظفين","دورات التقييم","خطط التطوير","Employee goals","Review cycles","Development plans"],
+training:["كتالوج التدريب","المهارات والشهادات","الحضور وقياس الإنجاز","Training catalogue","Skills & certificates","Attendance & completion"],
+pages:["قائمة صفحات الموقع","المسارات واللغات","مسودات ومراجعات النشر","Website pages","Paths & languages","Drafts & publishing review"],
+clinicians:["دليل مقدمي الخدمة","التخصصات واللغات","الملفات والموافقات","Clinician directory","Specialties & languages","Profiles & approvals"],
+media:["مكتبة الوسائط","أنواع الملفات وبياناتها","حقوق الاستخدام والنص البديل","Media library","File types & metadata","Usage rights & alt text"],
+homepage:["مخطط الصفحة الرئيسية","ترتيب الأقسام","النصوص وأزرار الإجراء","Homepage structure","Section ordering","Copy & calls to action"],
+contacts:["صندوق رسائل الزوار","تصنيف وتعيين الرسائل","الرد والمتابعة","Visitor inbox","Classify & assign","Reply & follow-up"],
+seo:["فحص صفحات الموقع","العناوين والأوصاف","الفهرسة والروابط","Website audit","Titles & descriptions","Indexing & links"],
+users:["دليل حسابات النظام","حالة الحساب والدور","دعوات وتعطيل ومراجعة","System accounts","Account status & role","Invites, disable & review"],
+roles:["مصفوفة الأدوار","الوصول حسب القسم","مراجعة الصلاحيات الحساسة","Role matrix","Department access","Sensitive permission review"],
+assets:["سجل الأصول التقنية","التراخيص والأجهزة","الصيانة والتجديد","IT asset register","Licenses & devices","Maintenance & renewal"],
+security:["مركز التنبيهات","مراجعة الدخول والجلسات","الحوادث والإجراءات","Security alerts","Sign-in & sessions","Incidents & response"],
+backups:["جدول النسخ الاحتياطي","سياسة الاحتفاظ","اختبار الاستعادة","Backup schedule","Retention policy","Restore testing"],
+support:["قائمة طلبات الدعم","الأولوية والمسؤول","الحل ووقت الاستجابة","Support queue","Priority & owner","Resolution & response time"]
+};
+function moduleWorkspacePanels(id,lang){
+ const d=moduleWorkspaceDetails[id]||["سجل الوحدة","إجراءات العمل","المراجعة والمتابعة","Module register","Work actions","Review & follow-up"];
+ const ar=lang==="ar",items=[ar?d[0]:d[3],ar?d[1]:d[4],ar?d[2]:d[5]];
+ const icons=["▤","◷","✧"];
+ return `<div class="module-panels-grid">${items.map((v,i)=>`<article class="module-info-card"><span>${icons[i]}</span><strong>${v}</strong><p>${ar?["عرض العناصر والحقول المرتبطة بهذه الوحدة.","تنظيم التفاصيل والضوابط المطلوبة قبل التنفيذ.","متابعة المراجعة والاعتماد وسجل التغييرات."][i]:["Review the records and fields belonging to this workspace.","Organize the details and controls required before execution.","Track review, approval and change history."][i]}</p><small>${ar?"واجهة معاينة — تحتاج ربطاً تشغيلياً":"Preview interface · operational integration required"}</small></article>`).join("")}</div>`;
+}
 function specializedDetailPage(d,m){
  const id=m[0], c=moduleBlueprints[id];
  if(!c)return shellTitle(language==="ar"?m[1]:m[2],language==="ar"?m[3]:m[4],language==="ar"?d.ar:d.en)+`<div class="glass-panel empty-state"><h2>${t("هذه الوحدة قيد التخصيص","This module is being customized")}</h2></div>`;
@@ -194,7 +238,8 @@ function specializedDetailPage(d,m){
  <div class="metrics-grid specialized-metrics">${metrics.map(metricCard).join("")}</div>
  <div class="specialized-workspace">
   <section class="glass-panel specialized-primary"><div class="panel-heading"><div><span class="eyebrow">${t("مساحة العمل","WORKSPACE")}</span><h3>${language==="ar"?visual[0]:visual[1]}</h3><p>${t("تصور لطريقة تنظيم ومتابعة هذه الوحدة.","A purpose-built view for managing this module.")}</p></div><span class="soft-badge">${t("تصميم أولي","UI concept")}</span></div>
-  ${specializedVisual(c.kind,c,language)}
+  ${specializedVisual(id,c,language)}
+  ${moduleWorkspacePanels(id,language)}
   <div class="specialized-section-heading"><div><span class="eyebrow">${t("إدارة السجلات","RECORD MANAGEMENT")}</span><h3>${t("قائمة العمل","Work list")}</h3></div><button class="text-button" data-action="module-add">＋ ${language==="ar"?c.action[0]:c.action[1]}</button></div>
   ${moduleTableMarkup(id,c)}
   </section>
@@ -205,7 +250,8 @@ function specializedDetailPage(d,m){
   </aside>
  </div>`;
 }
-function specializedVisual(kind,c,lang){
+function specializedVisual(id,c,lang){
+ const kind=c.kind;
  const bars=[42,66,54,83,61,91], names=lang==="ar"?["أ","ث","ر","خ","ج","س"]:["Mon","Tue","Wed","Thu","Fri","Sat"];
  const label=(ar,en)=>lang==="ar"?ar:en;
  if(kind==="catalog"){
