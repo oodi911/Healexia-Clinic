@@ -291,8 +291,17 @@ function renderModules(key, query = "") {
     </article>`).join("") : `<div class="no-results">${currentLanguage === "ar" ? "لا توجد وحدات تطابق البحث." : "No modules match your search."}</div>`;
 }
 
+function animatePageContent() {
+  const content = document.querySelector(".page-content");
+  if (!content) return;
+  content.classList.remove("page-enter");
+  void content.offsetWidth;
+  content.classList.add("page-enter");
+}
+
 function navigate(section) {
   currentSection = section;
+  animatePageContent();
   navButtons.forEach(button => button.classList.toggle("active", button.dataset.section === section));
   const isOverview = section === "overview";
   const isSettings = section === "settings";
