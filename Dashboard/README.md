@@ -12,6 +12,14 @@ A single administrative workspace for Healexia Clinic. The control center is org
 
 The general manager is the initial full-access role. The architecture must support department managers and staff accounts later, with permissions assigned by role and department.
 
+## All-pages visual preview (December 2026)
+- The preview includes six department workspaces and 36 module pages, plus executive overview and settings.
+- Every module page has a dedicated title, purpose, summary metrics, illustrative trend chart, activity feed, sample records table, search, and preview actions.
+- Navigation, bilingual labels, responsive sidebar, global module search, modal preview actions, and CSV export of sample rows are implemented client-side.
+- All sample names, figures, statuses, trends and activity are fictional UI data. They are not clinic records and must not be used for decisions.
+- Create/edit actions are interaction previews only and do not persist records. CSV export downloads illustrative sample rows.
+- This preview remains frontend-only; no authentication, backend, database, live website CMS, real appointments, patient files, finance ledger or employee records are connected.
+
 ## Current foundation
 - `Frontend/index.html`: Arabic-first, right-to-left application shell.
 - `Frontend/styles.css`: responsive visual system and layouts.
