@@ -366,8 +366,27 @@ navButtons.forEach(button => button.addEventListener("click", () => {
     navigate(key);
   }
 }));
-document.getElementById("moduleSearch").addEventListener("input", event => {
+const moduleSearchInput = document.getElementById("moduleSearch");
+const globalSearchInput = document.getElementById("globalSearch");
+moduleSearchInput?.addEventListener("input", event => {
   if (departments[currentSection]) renderModules(currentSection, event.target.value);
+});
+globalSearchInput?.addEventListener("input", event => {
+  if (departments[currentSection]) {
+    if (moduleSearchInput) moduleSearchInput.value = event.target.value;
+    renderModules(currentSection, event.target.value);
+  } else {
+    const firstDepartment = Object.keys(departments)[0];
+    navigate(firstDepartment);
+    if (moduleSearchInput) moduleSearchInput.value = event.target.value;
+    renderModules(firstDepartment, event.target.value);
+  }
+});
+document.addEventListener("keydown", event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    globalSearchInput?.focus();
+  }
 });
 document.getElementById("mobileMenu").addEventListener("click", () => {
   document.getElementById("sidebar").classList.toggle("open");
