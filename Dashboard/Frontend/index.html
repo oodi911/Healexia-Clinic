@@ -1,151 +1,33 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Healexia Control Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f1eb"><title>Healexia Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient-scene" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#overview" aria-label="Healexia Control Center">
-        <span class="brand-mark">H</span>
-        <span class="brand-copy"><strong>HEALEXIA</strong><small>CONTROL CENTER</small></span>
-      </a>
-      <div class="workspace-card">
-        <span class="workspace-icon">✦</span>
-        <span><small>مساحة العمل</small><strong>هيلكسيا كلينك</strong></span>
-        <span class="workspace-chevron">⌄</span>
-      </div>
-      <nav class="primary-nav" aria-label="القائمة الرئيسية">
-        <p class="nav-label">الرئيسية</p>
-        <button class="nav-item active" data-section="overview"><span class="nav-icon">▦</span><span>نظرة عامة</span></button>
-        <p class="nav-label">الإدارات</p>
-        <button class="nav-item" data-section="management"><span class="nav-icon">▣</span><span>الإدارة</span><span class="nav-count">01</span></button>
-        <button class="nav-item" data-section="marketing"><span class="nav-icon">◈</span><span>التسويق</span><span class="nav-count">02</span></button>
-        <button class="nav-item" data-section="finance"><span class="nav-icon">◉</span><span>المالية</span><span class="nav-count">03</span></button>
-        <button class="nav-item" data-section="hr"><span class="nav-icon">♧</span><span>الموارد البشرية</span><span class="nav-count">04</span></button>
-        <button class="nav-item" data-section="website"><span class="nav-icon">◎</span><span>الموقع الإلكتروني</span><span class="nav-count">05</span></button>
-        <button class="nav-item" data-section="technology"><span class="nav-icon">⌘</span><span>التكنولوجيا</span><span class="nav-count">06</span></button>
-        <p class="nav-label nav-label-bottom">النظام</p>
-        <button class="nav-item" data-section="settings"><span class="nav-icon">⚙</span><span>الإعدادات والصلاحيات</span></button>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="secure-mark">✓</div>
-        <span><strong>مساحة عمل خاصة</strong><small>سيتم تفعيل تسجيل الدخول الآمن</small></span>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <div class="topbar-start">
-          <button class="mobile-menu" id="mobileMenu" aria-label="فتح القائمة">☰</button>
-          <label class="global-search" for="globalSearch">
-            <span class="global-search-icon">⌕</span>
-            <input id="globalSearch" type="search" placeholder="ابحث في أقسام النظام..." autocomplete="off">
-            <kbd>⌘ K</kbd>
-          </label>
-          <div class="breadcrumb"><span>هيلكسيا كلينك</span><b>/</b><strong id="breadcrumbCurrent">نظرة عامة</strong></div>
-        </div>
-        <div class="topbar-actions">
-          <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">EN</button>
-          <span class="environment"><i></i> بيئة تأسيسية</span>
-          <div class="user-chip">
-            <span class="user-avatar">A</span>
-            <span class="user-details"><strong>المدير العام</strong><small>Super Admin</small></span>
-          </div>
-        </div>
-      </header>
-
-      <div class="page-content">
-        <section class="welcome-row">
-          <div>
-            <p class="eyebrow" id="pageEyebrow">HEALEXIA / CONTROL CENTER</p>
-            <h1 id="pageTitle">مركز التحكم الرئيسي</h1>
-            <p class="page-subtitle" id="pageSubtitle">إدارة أعمال هيلكسيا كلينك من مساحة عمل موحّدة.</p>
-          </div>
-          <div class="date-chip"><span>◷</span><span id="todayLabel">لوحة تأسيسية</span></div>
-        </section>
-
-        <section class="setup-banner">
-          <span class="banner-icon">✦</span>
-          <div><strong>تم تأسيس الهيكل الرئيسي للوحة التحكم</strong><p>الأقسام جاهزة للتطوير. البيانات والعمليات الفعلية ستُفعّل بعد تجهيز الخادم وقاعدة البيانات والصلاحيات الآمنة.</p></div>
-          <span class="banner-tag">المرحلة 1</span>
-        </section>
-
-        <section id="overviewPanel">
-          <section class="analytics-section" aria-labelledby="siteAnalyticsTitle">
-            <div class="analytics-heading"><div><p class="eyebrow">WEBSITE ANALYTICS</p><h2 id="siteAnalyticsTitle">إحصائيات الموقع الإلكتروني</h2><p>مؤشرات أداء الموقع والزوار وطلبات التواصل.</p></div><span class="data-state">بانتظار ربط التحليلات</span></div>
-            <div class="metrics-grid">
-              <article class="metric-card"><span class="metric-icon">◉</span><small>زيارات الموقع</small><strong>—</strong><em>بانتظار مصدر البيانات</em></article>
-              <article class="metric-card"><span class="metric-icon">♙</span><small>الزوار الفريدون</small><strong>—</strong><em>بانتظار مصدر البيانات</em></article>
-              <article class="metric-card"><span class="metric-icon">✉</span><small>طلبات التواصل</small><strong>—</strong><em>بانتظار ربط النماذج</em></article>
-              <article class="metric-card"><span class="metric-icon">↗</span><small>معدل التحويل</small><strong>—</strong><em>يُحسب بعد الربط</em></article>
-            </div>
-          </section>
-          <section class="analytics-section control-analytics" aria-labelledby="controlAnalyticsTitle">
-            <div class="analytics-heading"><div><p class="eyebrow">CONTROL CENTER ANALYTICS</p><h2 id="controlAnalyticsTitle">إحصائيات لوحة التحكم</h2><p>المستخدمون والنشاط والمهام والتنبيهات داخل النظام الإداري.</p></div><span class="data-state">بانتظار تفعيل النظام</span></div>
-            <div class="metrics-grid">
-              <article class="metric-card"><span class="metric-icon">♧</span><small>المستخدمون النشطون</small><strong>—</strong><em>بعد تفعيل الحسابات</em></article>
-              <article class="metric-card"><span class="metric-icon">⌁</span><small>الجلسات الحالية</small><strong>—</strong><em>بعد تفعيل تسجيل الدخول</em></article>
-              <article class="metric-card"><span class="metric-icon">▣</span><small>العمليات المنفذة</small><strong>—</strong><em>بعد تفعيل سجل النشاط</em></article>
-              <article class="metric-card"><span class="metric-icon">!</span><small>المهام والتنبيهات المفتوحة</small><strong>—</strong><em>بعد تفعيل وحدات العمل</em></article>
-            </div>
-          </section>
-          <div class="section-heading"><div><p class="eyebrow">WORKSPACE OVERVIEW</p><h2>أقسام هيلكسيا</h2><p>اختر الإدارة التي تريد العمل عليها.</p></div></div>
-          <div class="department-grid" id="departmentGrid"></div>
-          <div class="overview-lower">
-            <article class="surface next-steps">
-              <div class="surface-heading"><div><p class="eyebrow">IMPLEMENTATION PLAN</p><h3>مراحل بناء النظام</h3></div><span class="soft-badge">قيد التنفيذ</span></div>
-              <div class="milestone-list">
-                <div class="milestone complete"><span>✓</span><div><strong>تأسيس الهيكل العام</strong><small>القائمة الرئيسية والأقسام الستة</small></div><em>مكتمل</em></div>
-                <div class="milestone current"><span>2</span><div><strong>تطوير وحدات كل إدارة</strong><small>الشاشات والعمليات وسير العمل</small></div><em>التالي</em></div>
-                <div class="milestone"><span>3</span><div><strong>تجهيز قاعدة البيانات والخادم</strong><small>تخزين مركزي وربط آمن</small></div><em>لاحقاً</em></div>
-                <div class="milestone"><span>4</span><div><strong>تسجيل الدخول والصلاحيات</strong><small>حساب المدير العام ثم حسابات الموظفين</small></div><em>لاحقاً</em></div>
-              </div>
-            </article>
-            <article class="surface system-summary">
-              <div class="surface-heading"><div><p class="eyebrow">SYSTEM FOUNDATION</p><h3>حالة التأسيس</h3></div><span class="status-dot">●</span></div>
-              <div class="summary-row"><span>الأقسام الرئيسية</span><strong>6</strong></div>
-              <div class="summary-row"><span>حسابات المستخدمين</span><strong>تصميم مبدئي</strong></div>
-              <div class="summary-row"><span>ربط الموقع</span><strong>لم يبدأ</strong></div>
-              <div class="summary-row"><span>البيانات التشغيلية</span><strong>غير مفعّلة</strong></div>
-              <p class="summary-note">لا تُدخل بيانات مرضى أو بيانات مالية حقيقية في هذه النسخة التأسيسية.</p>
-            </article>
-          </div>
-        </section>
-
-        <section id="departmentPanel" class="department-panel" hidden>
-          <div class="department-intro surface">
-            <div class="department-icon" id="departmentIcon">▣</div>
-            <div><p class="eyebrow" id="departmentEyebrow">DEPARTMENT</p><h2 id="departmentTitle">الإدارة</h2><p id="departmentDescription"></p></div>
-            <span class="soft-badge">وحدات مخططة</span>
-          </div>
-          <div class="module-toolbar"><div><h3>الوحدات التابعة للقسم</h3><p>هذه الوحدات تمثل نطاق العمل المقترح للقسم.</p></div><label class="module-search"><span>⌕</span><input id="moduleSearch" type="search" placeholder="ابحث عن وحدة..." aria-label="ابحث عن وحدة"></label></div>
-          <div class="module-grid" id="moduleGrid"></div>
-          <div class="department-note"><span>ⓘ</span><p>هذه واجهة تأسيسية وليست نظاماً تشغيلياً بعد. لن يتم حفظ أو عرض بيانات فعلية قبل اكتمال الربط الآمن.</p></div>
-        </section>
-
-        <section id="settingsPanel" hidden>
-          <div class="section-heading"><div><p class="eyebrow">SYSTEM ACCESS</p><h2>الإعدادات والصلاحيات</h2><p>إعداد بنية المستخدمين والتحكم بالوصول.</p></div></div>
-          <div class="settings-grid">
-            <article class="surface settings-card"><span class="settings-icon">♙</span><h3>حساب المدير العام</h3><p>سيكون أول حساب في النظام بصلاحية كاملة على الأقسام الستة.</p><span class="soft-badge">إعداد المصادقة لاحقاً</span></article>
-            <article class="surface settings-card"><span class="settings-icon">♧</span><h3>حسابات الموظفين</h3><p>إضافة الموظفين لاحقاً وربط كل مستخدم بقسمه وصلاحياته.</p><span class="soft-badge">مخطط</span></article>
-            <article class="surface settings-card"><span class="settings-icon">◈</span><h3>الأدوار والصلاحيات</h3><p>مدير عام، مدير قسم، وموظف بصلاحيات محددة.</p><span class="soft-badge">مخطط</span></article>
-            <article class="surface settings-card"><span class="settings-icon">⌁</span><h3>سجل التدقيق</h3><p>تسجيل عمليات الدخول والتعديلات والإجراءات الإدارية المهمة.</p><span class="soft-badge">مخطط</span></article>
-          </div>
-          <div class="department-note"><span>!</span><p>بيانات الدخول التي زودتنا بها لن تُخزّن في الواجهة أو GitHub. سيتم إعداد الحساب الأول من خلال آلية تهيئة آمنة على الخادم، مع تغيير كلمة المرور المؤقتة قبل الاستخدام الفعلي.</p></div>
-        </section>
-      </div>
-      <footer class="main-footer"><span>HEALEXIA CLINIC · CONTROL CENTER</span><span>إصدار تأسيسي — غير متصل ببيانات تشغيلية</span></footer>
-    </main>
-  </div>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="ambient-scene" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview" id="brandHome"><span class="brand-mark">h</span><span class="brand-copy"><strong>HEALEXIA</strong><small>CLINIC OS</small></span><span class="brand-collapse">‹</span></a>
+  <div class="workspace-card"><span class="workspace-icon">✦</span><span><small data-i18n="workspace">مساحة العمل</small><strong>Healexia Clinic</strong></span><span class="workspace-chevron">⌄</span></div>
+  <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"></nav>
+  <div class="sidebar-footer"><span class="role-caption" data-i18n="activeRole">الدور النشط</span><div class="role-select">Super Admin <span>⌄</span></div><div class="profile-mini"><span class="profile-avatar">A</span><span><strong data-i18n="adminName">مدير النظام</strong><small>Super Admin · Demo</small></span><span class="online-dot"></span></div></div>
+</aside>
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+<main class="main-area">
+<header class="topbar" id="topbar">
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+  <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="ابحث في الصفحات والوحدات..." autocomplete="off"><kbd>⌘ K</kbd></label>
+  <div class="topbar-actions"><span class="preview-pill"><i></i><span data-i18n="preview">معاينة ببيانات تجريبية</span></span><button class="icon-button" id="themeHint" title="Appearance">◐</button><button class="icon-button notification-button" id="notificationButton" title="Notifications">♧<b></b></button><button class="primary-action" id="topAction">＋ <span data-i18n="quickAction">إجراء سريع</span></button><button class="language-toggle" id="languageToggle">EN</button></div>
+</header>
+<div class="page-content" id="viewRoot" aria-live="polite"></div>
+<footer class="main-footer"><span>HEALEXIA CLINIC OS</span><span data-i18n="footer">نسخة تصميمية تجريبية · لا تتصل ببيانات العيادة</span></footer>
+</main>
+</div>
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose">×</button><p class="eyebrow">HEALEXIA WORKSPACE</p><h2 id="modalTitle">إضافة عنصر جديد</h2><p id="modalDescription">هذه معاينة لتجربة الاستخدام.</p><label class="modal-field"><span id="modalFieldLabel">الاسم</span><input id="modalInput" placeholder="اكتب هنا..."></label><div class="modal-actions"><button class="secondary-button" id="modalCancel">إلغاء</button><button class="primary-action" id="modalConfirm">حفظ تجريبي</button></div></section></div>
+<script src="app.js"></script>
+</body></html>
