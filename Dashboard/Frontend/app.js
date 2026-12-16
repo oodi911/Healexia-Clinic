@@ -218,6 +218,52 @@ function applyFixedText() {
   search.setAttribute("aria-label", search.placeholder);
 }
 
+function renderDepartmentDropdowns() {
+  Object.entries(departments).forEach(([key, item]) => {
+    const trigger = document.querySelector(`.nav-item[data-section="${key}"]`);
+    if (!trigger || trigger.nextElementSibling?.classList.contains("nav-dropdown")) return;
+    const menu = document.createElement("div");
+    menu.className = "nav-dropdown";
+    menu.id = `submenu-${key}`;
+    menu.setAttribute("role", "group");
+    menu.setAttribute("aria-label", currentLanguage === "ar" ? item.title : item.enTitle);
+    menu.innerHTML = item.modules.map((module, index) => `
+      <button type="button" class="nav-subitem" data-subsection="${key}" data-module-index="${index}">
+        ${currentLanguage === "ar" ? module[0] : module[2]}
+      </button>`).join("");
+    trigger.insertAdjacentElement("afterend", menu);
+    trigger.setAttribute("aria-haspopup", "true");
+    trigger.setAttribute("aria-expanded", "false");
+  });
+  document.querySelectorAll(".nav-subitem").forEach(button => {
+    button.addEventListener("click", () => {
+      const key = button.dataset.subsection;
+      const index = Number(button.dataset.moduleIndex);
+      navigate(key);
+      document.querySelectorAll(".nav-subitem").forEach(node => node.classList.remove("active"));
+      button.classList.add("active");
+      const target = moduleGrid.children[index];
+      if (target) {
+        target.classList.add("module-selected");
+        target.scrollIntoView({behavior:"smooth",block:"center"});
+      }
+    });
+  });
+}
+
+function toggleDepartmentDropdown(key) {
+  const menu = document.getElementById(`submenu-${key}`);
+  const trigger = document.querySelector(`.nav-item[data-section="${key}"]`);
+  if (!menu || !trigger) return;
+  const opening = !menu.classList.contains("open");
+  document.querySelectorAll(".nav-dropdown").forEach(node => node.classList.remove("open"));
+  document.querySelectorAll(".nav-item[aria-haspopup]").forEach(node => node.setAttribute("aria-expanded","false"));
+  if (opening) {
+    menu.classList.add("open");
+    trigger.setAttribute("aria-expanded","true");
+  }
+}
+
 function renderDepartmentCards() {
   departmentGrid.innerHTML = Object.entries(departments).map(([key, item]) => `
     <button class="department-card ${item.color}" data-open-department="${key}">
@@ -282,12 +328,35 @@ function setLanguage(language) {
   currentLanguage = language;
   applyFixedText();
   renderDepartmentCards();
+  document.querySelectorAll(".nav-dropdown").forEach(menu => {
+    const key = menu.id.replace("submenu-","");
+    const item = departments[key];
+    menu.innerHTML = item.modules.map((module,index) => `
+      <button type="button" class="nav-subitem" data-subsection="${key}" data-module-index="${index}">${currentLanguage === "ar" ? module[0] : module[2]}</button>`).join("");
+  });
+  document.querySelectorAll(".nav-subitem").forEach(button => button.addEventListener("click", () => {
+    const key=button.dataset.subsection, index=Number(button.dataset.moduleIndex);
+    navigate(key);
+    document.querySelectorAll(".nav-subitem").forEach(node=>node.classList.remove("active"));
+    button.classList.add("active");
+    const target=moduleGrid.children[index];
+    if(target){target.classList.add("module-selected");target.scrollIntoView({behavior:"smooth",block:"center"});}
+  }));
   if (departments[currentSection]) renderModules(currentSection);
   navigate(currentSection);
   try { localStorage.setItem("healexia-dashboard-language", language); } catch (_) {}
 }
 
-navButtons.forEach(button => button.addEventListener("click", () => navigate(button.dataset.section)));
+renderDepartmentDropdowns();
+navButtons.forEach(button => button.addEventListener("click", () => {
+  const key = button.dataset.section;
+  if (departments[key]) {
+    toggleDepartmentDropdown(key);
+    navigate(key);
+  } else {
+    navigate(key);
+  }
+}));
 document.getElementById("moduleSearch").addEventListener("input", event => {
   if (departments[currentSection]) renderModules(currentSection, event.target.value);
 });
