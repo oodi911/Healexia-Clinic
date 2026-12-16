@@ -138,3 +138,71 @@ main .hero-actions > a.button.button-dark:focus-visible {
   header.site-header .primary-nav > a.nav-cta { width: 100%; }
   main .hero-actions > a.button.button-dark { min-height: 46px; }
 }
+
+
+/* Refined vertical rhythm after removing editorial helper labels. */
+.hero{padding-bottom:42px}
+.services-wrap{padding-bottom:112px}
+.doctors-section{padding-top:92px;padding-bottom:100px}
+@media(max-width:680px){.hero{padding-bottom:30px}.services-wrap{padding-bottom:82px}.doctors-section{padding-top:76px;padding-bottom:76px}}
+
+
+/* Compact, balanced vertical rhythm across the full homepage — preview revision */
+.hero{padding-top:38px;padding-bottom:18px}
+.hero-inner{min-height:0;gap:4.5vw}
+.hero-visual{min-height:0}
+.visual-frame{height:clamp(300px,34vw,440px);min-height:0}
+.hero-meta{margin-top:28px}
+.hero-actions{margin-top:22px}
+.section-wrap{padding-top:76px;padding-bottom:76px}
+.manifesto-grid{margin-top:26px;gap:9%}
+.principle-strip{margin-top:42px}
+.services-wrap{padding-top:72px;padding-bottom:76px}
+.services-heading{margin:24px 0 30px}
+.service-row{padding-top:20px;padding-bottom:20px}
+.doctors-section{padding-top:72px;padding-bottom:76px}
+.doctors-heading{margin:22px 0 26px}
+.doctor-track{padding-top:12px;padding-bottom:18px}
+.doctor-portrait{height:180px}
+.doctor-info{padding:18px 20px}
+.quote-section{min-height:260px;padding:42px 24px}
+.quote-mark{font-size:56px}
+.quote-content blockquote{margin:4px 0 14px}
+.journey-grid{margin-top:28px;gap:9%}
+.journey-step{padding:18px 0}
+.visit-inner{gap:7%}
+.location-art{height:260px}
+.site-footer{padding-top:32px;padding-bottom:16px}
+.footer-top{padding-bottom:22px}
+@media(max-width:850px){
+  .hero-inner{min-height:0}
+  .hero-visual{min-height:0}
+  .visual-frame{height:clamp(280px,42vw,380px);min-height:0}
+}
+@media(max-width:680px){
+  .hero{padding:34px 24px 16px}
+  .hero-inner{gap:16px}
+  .hero-visual{min-height:0}
+  .visual-frame{height:230px;min-height:0}
+  .hero-meta{margin-top:20px}
+  .hero-actions{margin-top:18px}
+  .section-wrap{padding:58px 24px}
+  .manifesto-grid{margin-top:22px;gap:18px}
+  .principle-strip{margin-top:28px}
+  .services-wrap{padding-top:58px;padding-bottom:58px}
+  .services-heading{margin:20px 0 24px}
+  .service-row{padding:15px 0}
+  .doctors-section{padding:58px 0}
+  .doctors-heading{margin:20px 0}
+  .doctor-track{padding:10px 4px 16px}
+  .doctor-portrait{height:165px}
+  .doctor-info{padding:16px}
+  .quote-section{min-height:220px;padding:38px 20px}
+  .quote-mark{font-size:48px}
+  .journey-grid{margin-top:22px;gap:22px}
+  .journey-step{padding:16px 0}
+  .visit-inner{gap:24px}
+  .location-art{height:210px}
+  .site-footer{padding:28px 24px 16px}
+  .footer-top{padding-bottom:18px}
+}
