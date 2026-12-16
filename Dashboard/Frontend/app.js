@@ -1,402 +1,189 @@
-const departments = {
-  management: {
-    title: "الإدارة", enTitle: "Management", icon: "▣", eyebrow: "MANAGEMENT",
-    description: "متابعة عمليات العيادة وتنظيم الخدمات وتجربة المراجعين وأداء الفروع.",
-    enDescription: "Oversee clinic operations, services, patient experience and branch performance.",
-    color: "sage",
-    modules: [
-      ["إدارة الفروع","إعداد بيانات الفروع والمواقع وساعات العمل.","Branch management","Manage branch details, locations and opening hours.","⌖"],
-      ["المرضى والمراجعين","ملفات المراجعين والبيانات الإدارية مع ضوابط خصوصية صارمة.","Patients & visitors","Patient profiles and administrative records with strict privacy controls.","♙"],
-      ["المواعيد والحجوزات","إدارة المواعيد والطلبات والتأكيد والإلغاء.","Appointments & bookings","Manage appointments, requests, confirmations and cancellations.","▦"],
-      ["الخدمات والتخصصات","تنظيم الخدمات والتخصصات ومدد الجلسات.","Services & specialties","Organize services, specialties and session durations.","✳"],
-      ["تجربة العملاء","متابعة الاستفسارات والملاحظات والشكاوى.","Customer experience","Track enquiries, feedback and complaints.","♡"],
-      ["العمليات اليومية","إجراءات التشغيل وقوائم المتابعة ومؤشرات الأداء.","Daily operations","Operating procedures, follow-up lists and performance indicators.","⌁"]
-    ]
-  },
-  marketing: {
-    title: "التسويق", enTitle: "Marketing", icon: "◈", eyebrow: "MARKETING",
-    description: "تخطيط الحملات التسويقية وإدارة المحتوى والقنوات وتحليل النتائج.",
-    enDescription: "Plan campaigns, manage content and channels, and measure results.",
-    color: "rose",
-    modules: [
-      ["الحملات الإعلانية","تخطيط الحملات والميزانيات والنتائج.","Advertising campaigns","Plan campaigns, budgets and performance.","◈"],
-      ["منصات التواصل","جدولة المحتوى ومتابعة قنوات التواصل.","Social media","Schedule content and manage social channels.","◎"],
-      ["العملاء المحتملون","تسجيل الاستفسارات ومصادر العملاء ومراحل المتابعة.","Leads","Capture enquiries, lead sources and follow-up stages.","♧"],
-      ["العروض والباقات","إدارة العروض والحملات الموسمية والباقات.","Offers & packages","Manage offers, seasonal campaigns and packages.","◇"],
-      ["المحتوى التسويقي","خطة المحتوى والنصوص والمواد الإبداعية.","Marketing content","Content plans, copy and creative assets.","▤"],
-      ["تحليلات التسويق","قياس الوصول والتحويل وتكلفة اكتساب العميل.","Marketing analytics","Measure reach, conversion and customer acquisition cost.","⌁"]
-    ]
-  },
-  finance: {
-    title: "المالية", enTitle: "Finance", icon: "◉", eyebrow: "FINANCE",
-    description: "إدارة الإيرادات والمصروفات والفواتير والتدفقات والتقارير المالية.",
-    enDescription: "Manage revenue, expenses, invoices, cash flow and financial reporting.",
-    color: "gold",
-    modules: [
-      ["الإيرادات","متابعة الإيرادات حسب الخدمة والفرع والفترة.","Revenue","Track revenue by service, branch and period.","↗"],
-      ["المصروفات","تسجيل المصروفات وتصنيفها ومراجعتها.","Expenses","Record, categorize and review expenses.","↘"],
-      ["الفواتير والمدفوعات","الفواتير والتحصيل وحالات الدفع.","Invoices & payments","Invoices, collections and payment status.","▤"],
-      ["الميزانيات","تخطيط الميزانية ومقارنة الفعلي بالمخطط.","Budgets","Plan budgets and compare actuals with forecasts.","▥"],
-      ["الرواتب والمستحقات","مستحقات الموظفين بالتنسيق مع الموارد البشرية.","Payroll & dues","Employee payroll and dues in coordination with HR.","＄"],
-      ["التقارير المالية","تقارير الأداء المالي والتدفقات النقدية.","Financial reports","Financial performance and cash-flow reports.","▦"]
-    ]
-  },
-  hr: {
-    title: "الموارد البشرية", enTitle: "Human Resources", icon: "♧", eyebrow: "HUMAN RESOURCES",
-    description: "إدارة دورة حياة الموظف من التوظيف وحتى تقييم الأداء والمستحقات.",
-    enDescription: "Manage the employee lifecycle from recruitment to performance and payroll.",
-    color: "blue",
-    modules: [
-      ["ملفات الموظفين","البيانات الوظيفية والعقود والمستندات.","Employee records","Employment details, contracts and documents.","♙"],
-      ["التوظيف","الوظائف الشاغرة والمرشحون ومراحل المقابلات.","Recruitment","Vacancies, candidates and interview stages.","⌕"],
-      ["الحضور والانصراف","سجلات الدوام والتأخير وساعات العمل.","Attendance","Attendance records, lateness and working hours.","◷"],
-      ["الإجازات","طلبات الإجازات والأرصدة والاعتمادات.","Leave management","Leave requests, balances and approvals.","▣"],
-      ["الأداء والتقييم","الأهداف والتقييمات وخطط التطوير.","Performance & reviews","Goals, reviews and development plans.","✧"],
-      ["التدريب والتطوير","برامج التدريب والمهارات والشهادات.","Learning & development","Training programs, skills and certifications.","◇"]
-    ]
-  },
-  website: {
-    title: "الموقع الإلكتروني", enTitle: "Website", icon: "◎", eyebrow: "WEBSITE",
-    description: "إدارة الموقع المعتمد ومحتواه وصفحاته وخدماته ووسائل التواصل والحجوزات.",
-    enDescription: "Manage the approved website, pages, services, contact channels and bookings.",
-    color: "sage",
-    modules: [
-      ["محتوى الصفحات","تعديل نصوص وأقسام صفحات الموقع باللغتين.","Page content","Edit website copy and page sections in both languages.","▤"],
-      ["الخدمات والأطباء","إدارة الخدمات والاختصاصيين والملفات التعريفية.","Services & clinicians","Manage services, clinicians and profile information.","✳"],
-      ["الصور والوسائط","إدارة الصور والملفات والمواد البصرية.","Images & media","Manage images, files and visual assets.","▧"],
-      ["الصفحة الرئيسية","إدارة الواجهة الرئيسية والعناوين والأزرار.","Homepage","Manage the homepage, headlines and calls to action.","⌂"],
-      ["طلبات التواصل","متابعة رسائل واستفسارات زوار الموقع.","Contact enquiries","Manage messages and enquiries from website visitors.","✉"],
-      ["إعدادات الظهور وSEO","عناوين الصفحات والوصف ومحركات البحث.","SEO & visibility","Page titles, descriptions and search visibility.","⌕"]
-    ]
-  },
-  technology: {
-    title: "التكنولوجيا", enTitle: "Technology", icon: "⌘", eyebrow: "TECHNOLOGY",
-    description: "إدارة الأنظمة والأجهزة والأمان والصلاحيات والدعم التقني والبنية الرقمية.",
-    enDescription: "Manage systems, devices, security, permissions, technical support and infrastructure.",
-    color: "slate",
-    modules: [
-      ["إدارة المستخدمين","إنشاء الحسابات وتفعيلها وتعطيلها.","User management","Create, activate and deactivate accounts.","♙"],
-      ["الأدوار والصلاحيات","تحديد الوصول حسب الدور والقسم.","Roles & permissions","Control access by role and department.","⚿"],
-      ["الأجهزة والأصول","جرد الأجهزة والتراخيص والأصول التقنية.","Devices & assets","Track devices, licenses and technology assets.","▣"],
-      ["الأمن والحماية","سياسات كلمات المرور والجلسات والحماية.","Security","Password, session and protection policies.","⛨"],
-      ["النسخ الاحتياطي","خطط النسخ والاستعادة والتحقق من سلامتها.","Backups","Backup and recovery plans with integrity checks.","⤓"],
-      ["الدعم الفني","طلبات الدعم والأعطال ومتابعة الحلول.","IT support","Support requests, incidents and resolutions.","⚒"]
-    ]
-  }
+const $ = (id) => document.getElementById(id);
+const iconSet = {management:"▣",marketing:"◈",finance:"◉",hr:"♧",website:"◎",technology:"⌘"};
+const departments = [
+ {id:"management",ar:"الإدارة",en:"Operations",descAr:"إدارة التشغيل اليومي وتجربة المراجعين والفروع والخدمات.",descEn:"Run clinic operations, patient experience, branches and services.",modules:[
+  ["branches","إدارة الفروع","Branch management","بيانات الفروع والمواقع وساعات العمل والطاقة التشغيلية.","Branch details, locations, opening hours and capacity.","⌖"],
+  ["patients","المرضى والمراجعين","Patients & visitors","سجل المراجعين والملفات الإدارية ومتابعة رحلة المراجع.","Patient directory, administrative profiles and journey tracking.","♙"],
+  ["appointments","المواعيد والحجوزات","Appointments","تقويم المواعيد وطلبات الحجز والتأكيد وإعادة الجدولة.","Appointment calendar, booking requests, confirmations and rescheduling.","▦"],
+  ["services","الخدمات والتخصصات","Services & specialties","كتالوج الخدمات والتخصصات ومدد الجلسات والأسعار المعتمدة.","Service catalogue, specialties, session lengths and approved pricing.","✳"],
+  ["experience","تجربة العملاء","Client experience","الاستفسارات والملاحظات والشكاوى وقياس رضا المراجعين.","Enquiries, feedback, complaints and patient satisfaction.","♡"],
+  ["daily","العمليات اليومية","Daily operations","قوائم التشغيل والمتابعة ومؤشرات أداء الفروع.","Operating checklists, follow-ups and branch performance.","⌁"]
+ ]},
+ {id:"marketing",ar:"التسويق",en:"Marketing",descAr:"تخطيط الحملات وإدارة المحتوى والعملاء المحتملين وقياس النتائج.",descEn:"Plan campaigns, manage content and leads, and measure results.",modules:[
+  ["campaigns","الحملات الإعلانية","Campaigns","تخطيط الحملات والقنوات والميزانيات ومراحل التنفيذ.","Campaign planning, channels, budgets and delivery stages.","◈"],
+  ["social","منصات التواصل","Social media","تقويم المحتوى وجدولة المنشورات ومتابعة القنوات.","Content calendar, scheduled posts and channel management.","◎"],
+  ["leads","العملاء المحتملون","Leads & enquiries","إدارة الاستفسارات ومصادر العملاء ومراحل التحويل والمتابعة.","Enquiries, lead sources, conversion stages and follow-ups.","♧"],
+  ["offers","العروض والباقات","Offers & packages","إدارة العروض والباقات وشروطها وفترات سريانها.","Offers, packages, terms and validity periods.","◇"],
+  ["content","المحتوى التسويقي","Marketing content","مكتبة المحتوى والنصوص والمواد الإبداعية والموافقات.","Content library, copy, creative assets and approvals.","▤"],
+  ["marketingAnalytics","تحليلات التسويق","Marketing analytics","تحليل الوصول والتفاعل والتحويل وتكلفة اكتساب العميل.","Reach, engagement, conversion and acquisition analysis.","⌁"]
+ ]},
+ {id:"finance",ar:"المالية",en:"Finance",descAr:"متابعة الإيرادات والمصروفات والفواتير والميزانيات والتقارير.",descEn:"Monitor revenue, expenses, invoices, budgets and reports.",modules:[
+  ["revenue","الإيرادات","Revenue","متابعة الإيرادات حسب الفرع والخدمة والفترة وطريقة الدفع.","Revenue by branch, service, period and payment method.","↗"],
+  ["expenses","المصروفات","Expenses","تسجيل المصروفات وتصنيفها ومراجعتها وربطها بالموافقات.","Expense entry, categorization, review and approvals.","↘"],
+  ["invoices","الفواتير والمدفوعات","Invoices & payments","الفواتير والتحصيل والمدفوعات المستحقة والمتأخرة.","Invoices, collections, due payments and overdue balances.","▤"],
+  ["budgets","الميزانيات","Budgets","تخطيط الميزانيات ومقارنة المصروف الفعلي بالمخطط.","Budget planning and actual-versus-plan tracking.","▥"],
+  ["payroll","الرواتب والمستحقات","Payroll & dues","ملخص الرواتب والاستحقاقات والبدلات والخصومات.","Payroll summaries, dues, allowances and deductions.","＄"],
+  ["financialReports","التقارير المالية","Financial reports","تقارير الأداء المالي والتدفقات النقدية والإقفال.","Financial performance, cash flow and close reports.","▦"]
+ ]},
+ {id:"hr",ar:"الموارد البشرية",en:"Human Resources",descAr:"إدارة الموظفين والتوظيف والحضور والإجازات والتطوير.",descEn:"Manage employees, recruitment, attendance, leave and development.",modules:[
+  ["employees","ملفات الموظفين","Employee records","الملفات الوظيفية والعقود والمستندات والبيانات الأساسية.","Employee profiles, contracts, documents and core information.","♙"],
+  ["recruitment","التوظيف","Recruitment","الوظائف الشاغرة والمرشحون والمقابلات وعروض العمل.","Vacancies, candidates, interviews and offers.","⌕"],
+  ["attendance","الحضور والانصراف","Attendance","سجلات الدوام والتأخير وساعات العمل والورديات.","Attendance, lateness, working hours and shifts.","◷"],
+  ["leave","الإجازات","Leave management","طلبات الإجازات والأرصدة ومسارات الاعتماد.","Leave requests, balances and approval workflows.","▣"],
+  ["performance","الأداء والتقييم","Performance reviews","الأهداف والتقييمات الدورية وخطط التطوير الفردية.","Goals, periodic reviews and individual development plans.","✧"],
+  ["training","التدريب والتطوير","Learning & development","البرامج التدريبية والمهارات والشهادات ومتابعة الإنجاز.","Training programs, skills, certifications and completion.","◇"]
+ ]},
+ {id:"website",ar:"الموقع الإلكتروني",en:"Website",descAr:"إدارة صفحات الموقع ومحتواه وخدماته ووسائل التواصل والظهور.",descEn:"Manage website pages, content, services, enquiries and visibility.",modules:[
+  ["pages","محتوى الصفحات","Page content","تحرير محتوى الصفحات العربية والإنجليزية وإدارة المسودات.","Edit Arabic and English page content and manage drafts.","▤"],
+  ["clinicians","الخدمات والأطباء","Services & clinicians","ملفات الأطباء والتخصصات والخدمات المعروضة للزوار.","Clinician profiles, specialties and public-facing services.","✚"],
+  ["media","الصور والوسائط","Media library","مكتبة الصور والملفات والمواد البصرية المستخدمة بالموقع.","Images, files and visual assets used on the website.","▧"],
+  ["homepage","الصفحة الرئيسية","Homepage","ترتيب أقسام الصفحة الرئيسية والعناوين وأزرار الإجراء.","Homepage sections, headlines and calls to action.","⌂"],
+  ["contacts","طلبات التواصل","Contact enquiries","رسائل الزوار وتصنيفها وحالات الرد والمتابعة.","Visitor messages, categorization, response and follow-up.","✉"],
+  ["seo","إعدادات الظهور وSEO","SEO & visibility","عناوين الصفحات والوصف والروابط وإعدادات الفهرسة.","Page titles, metadata, URLs and indexing settings.","⌕"]
+ ]},
+ {id:"technology",ar:"التكنولوجيا",en:"Technology",descAr:"إدارة المستخدمين والصلاحيات والأجهزة والأمن والدعم التقني.",descEn:"Manage users, permissions, devices, security and IT support.",modules:[
+  ["users","إدارة المستخدمين","User management","حسابات المستخدمين وحالاتها وربطها بالأقسام والأدوار.","User accounts, status, departments and roles.","♙"],
+  ["roles","الأدوار والصلاحيات","Roles & permissions","الأدوار ومصفوفة الصلاحيات ومبدأ أقل وصول لازم.","Roles, permission matrix and least-privilege access.","⚿"],
+  ["assets","الأجهزة والأصول","Devices & assets","سجل الأجهزة والتراخيص والأصول التقنية ومواعيد الصيانة.","Devices, licenses, IT assets and maintenance dates.","▣"],
+  ["security","الأمن والحماية","Security","سياسات الدخول والجلسات ومراجعات الأمان وسجل التنبيهات.","Sign-in policies, sessions, security reviews and alerts.","⛨"],
+  ["backups","النسخ الاحتياطي","Backups & recovery","خطط النسخ الاحتياطي والاستعادة والتحقق من سلامة النسخ.","Backup schedules, recovery plans and integrity checks.","⤓"],
+  ["support","الدعم الفني","IT support","طلبات الدعم والأعطال والأولويات واتفاقيات مستوى الخدمة.","Support tickets, incidents, priorities and service levels.","⚒"]
+ ]}
+];
+let language="ar", activeDept="overview", activeModule=null, globalQuery="", toastTimer=null;
+const demoRows = {
+ management:[["فرع المعادي","القاهرة","نشط","08:00 – 22:00"],["فرع مدينة نصر","القاهرة","نشط","09:00 – 21:00"],["العيادة الأونلاين","رقمي","نشط","طوال اليوم"],["فرع التجمع","القاهرة","قيد التجهيز","قريباً"]],
+ marketing:[["حملة التوعية الصحية","Instagram","قيد التشغيل","18 ديسمبر"],["محتوى التغذية الشتوي","Organic","مجدول","20 ديسمبر"],["حملة التعريف بالخدمات","Meta Ads","مسودة","22 ديسمبر"],["رسائل إعادة التفاعل","Email","قيد المراجعة","24 ديسمبر"]],
+ finance:[["مصروفات تشغيلية","فرع المعادي","قيد المراجعة","EGP 8,400"],["فاتورة خدمات","فرع مدينة نصر","مدفوعة","EGP 12,000"],["مستحق مورد","المشتريات","مستحق","EGP 4,250"],["تسوية شهرية","الإدارة","مسودة","EGP 6,800"]],
+ hr:[["سارة أحمد","أخصائية تغذية","على رأس العمل","دوام كامل"],["مريم خالد","خدمة عملاء","على رأس العمل","دوام كامل"],["عمر محمود","استقبال","إجازة","دوام كامل"],["نور علي","تسويق","فترة تجربة","دوام كامل"]],
+ website:[["الصفحة الرئيسية","AR / EN","منشور","آخر تحديث تجريبي"],["صفحة الخدمات","AR / EN","مسودة","تحتاج مراجعة"],["من نحن","AR / EN","منشور","آخر تحديث تجريبي"],["تواصل معنا","AR / EN","منشور","آخر تحديث تجريبي"]],
+ technology:[["حساب مدير النظام","Admin","نشط","صلاحية كاملة تجريبية"],["جهاز استقبال 01","Windows","سليم","فرع المعادي"],["نسخة احتياطية تجريبية","Storage","مجدولة","—"],["طلب دعم #104","IT Support","مفتوح","أولوية متوسطة"]]
 };
-
-const navButtons = [...document.querySelectorAll("[data-section]")];
-const overviewPanel = document.getElementById("overviewPanel");
-const departmentPanel = document.getElementById("departmentPanel");
-const settingsPanel = document.getElementById("settingsPanel");
-const breadcrumbCurrent = document.getElementById("breadcrumbCurrent");
-const pageTitle = document.getElementById("pageTitle");
-const pageSubtitle = document.getElementById("pageSubtitle");
-const departmentGrid = document.getElementById("departmentGrid");
-const moduleGrid = document.getElementById("moduleGrid");
-let currentSection = "overview";
-let currentLanguage = "ar";
-
-const descriptions = {
-  management: ["إدارة العمليات والمرضى والمواعيد والخدمات.","Operations, patients, appointments and services."],
-  marketing: ["الحملات والمحتوى والقنوات وتحليل الأداء.","Campaigns, content, channels and performance analytics."],
-  finance: ["الإيرادات والمصروفات والفواتير والتقارير.","Revenue, expenses, invoices and reporting."],
-  hr: ["الموظفون والتوظيف والحضور والإجازات.","Employees, recruitment, attendance and leave."],
-  website: ["إدارة الموقع الإلكتروني ومحتواه المنشور.","Manage the website and its published content."],
-  technology: ["الأنظمة والأمن والمستخدمون والبنية التقنية.","Systems, security, users and technical infrastructure."]
+const tableHeaders = {
+ management:["العنصر","الموقع / الفئة","الحالة","التفاصيل"],
+ marketing:["المبادرة","القناة","الحالة","الموعد"],
+ finance:["البند","القسم","الحالة","القيمة"],
+ hr:["الاسم","المسمى / الفريق","الحالة","نوع الدوام"],
+ website:["الصفحة / الأصل","اللغة","حالة النشر","التحديث"],
+ technology:["الأصل / الطلب","النوع","الحالة","التفاصيل"]
 };
-
-const fixedText = {
-  ".workspace-card small":["مساحة العمل","WORKSPACE"],
-  ".workspace-card strong":["هيلكسيا كلينك","Healexia Clinic"],
-  ".nav-label:nth-of-type(1)":["الرئيسية","MAIN"],
-  ".nav-label:nth-of-type(2)":["الإدارات","DEPARTMENTS"],
-  ".nav-label-bottom":["النظام","SYSTEM"],
-  ".nav-item[data-section='overview'] span:nth-child(2)":["نظرة عامة","Overview"],
-  ".nav-item[data-section='management'] span:nth-child(2)":["الإدارة","Management"],
-  ".nav-item[data-section='marketing'] span:nth-child(2)":["التسويق","Marketing"],
-  ".nav-item[data-section='finance'] span:nth-child(2)":["المالية","Finance"],
-  ".nav-item[data-section='hr'] span:nth-child(2)":["الموارد البشرية","Human Resources"],
-  ".nav-item[data-section='website'] span:nth-child(2)":["الموقع الإلكتروني","Website"],
-  ".nav-item[data-section='technology'] span:nth-child(2)":["التكنولوجيا","Technology"],
-  ".nav-item[data-section='settings'] span:nth-child(2)":["الإعدادات والصلاحيات","Settings & permissions"],
-  ".sidebar-footer strong":["مساحة عمل خاصة","Private workspace"],
-  ".sidebar-footer small":["سيتم تفعيل تسجيل الدخول الآمن","Secure sign-in will be enabled"],
-  ".breadcrumb span":["هيلكسيا كلينك","Healexia Clinic"],
-  ".environment":["بيئة تأسيسية","Foundation preview"],
-  ".user-details strong":["المدير العام","General Manager"],
-  "#pageTitle":["مركز التحكم الرئيسي","Control Center"],
-  "#pageSubtitle":["إدارة أعمال هيلكسيا كلينك من مساحة عمل موحّدة.","Manage Healexia Clinic from one unified workspace."],
-  "#todayLabel":["لوحة تأسيسية","Foundation preview"],
-  ".setup-banner strong":["تم تأسيس الهيكل الرئيسي للوحة التحكم","The control center structure is in place"],
-  ".setup-banner p":["الأقسام جاهزة للتطوير. البيانات والعمليات الفعلية ستُفعّل بعد تجهيز الخادم وقاعدة البيانات والصلاحيات الآمنة.","Departments are ready for development. Live data and operations will be enabled after the backend, database and secure permissions are implemented."],
-  ".banner-tag":["المرحلة 1","PHASE 1"],
-  "#siteAnalyticsTitle":["إحصائيات الموقع الإلكتروني","Website analytics"],
-  ".analytics-section:nth-of-type(1) .analytics-heading p:last-child":["مؤشرات أداء الموقع والزوار وطلبات التواصل.","Website performance, visitor and contact enquiry metrics."],
-  ".analytics-section:nth-of-type(1) .data-state":["بانتظار ربط التحليلات","Awaiting analytics connection"],
-  "#controlAnalyticsTitle":["إحصائيات لوحة التحكم","Control center analytics"],
-  ".control-analytics .analytics-heading p:last-child":["المستخدمون والنشاط والمهام والتنبيهات داخل النظام الإداري.","Users, activity, tasks and alerts across the management system."],
-  ".control-analytics .data-state":["بانتظار تفعيل النظام","Awaiting system activation"],
-  ".section-heading .eyebrow":["WORKSPACE OVERVIEW","WORKSPACE OVERVIEW"],
-  ".section-heading h2":["أقسام هيلكسيا","Healexia departments"],
-  ".section-heading p:last-child":["اختر الإدارة التي تريد العمل عليها.","Choose a department to get started."],
-  ".next-steps .surface-heading h3":["مراحل بناء النظام","System delivery roadmap"],
-  ".next-steps .soft-badge":["قيد التنفيذ","In progress"],
-  ".system-summary .surface-heading h3":["حالة التأسيس","Foundation status"],
-  ".milestone:nth-child(1) strong":["تأسيس الهيكل العام","Core structure"],
-  ".milestone:nth-child(1) small":["القائمة الرئيسية والأقسام الستة","Main navigation and six departments"],
-  ".milestone:nth-child(1) em":["مكتمل","Complete"],
-  ".milestone:nth-child(2) strong":["تطوير وحدات كل إدارة","Department modules"],
-  ".milestone:nth-child(2) small":["الشاشات والعمليات وسير العمل","Screens, processes and workflows"],
-  ".milestone:nth-child(2) em":["التالي","Next"],
-  ".milestone:nth-child(3) strong":["تجهيز قاعدة البيانات والخادم","Backend and database"],
-  ".milestone:nth-child(3) small":["تخزين مركزي وربط آمن","Centralized storage and secure integration"],
-  ".milestone:nth-child(3) em":["لاحقاً","Later"],
-  ".milestone:nth-child(4) strong":["تسجيل الدخول والصلاحيات","Authentication and permissions"],
-  ".milestone:nth-child(4) small":["حساب المدير العام ثم حسابات الموظفين","General manager account, followed by staff accounts"],
-  ".milestone:nth-child(4) em":["لاحقاً","Later"],
-  ".summary-row:nth-child(1) span":["الأقسام الرئيسية","Main departments"],
-  ".summary-row:nth-child(2) span":["حسابات المستخدمين","User accounts"],
-  ".summary-row:nth-child(2) strong":["تصميم مبدئي","Planned"],
-  ".summary-row:nth-child(3) span":["ربط الموقع","Website integration"],
-  ".summary-row:nth-child(3) strong":["لم يبدأ","Not started"],
-  ".summary-row:nth-child(4) span":["البيانات التشغيلية","Operational data"],
-  ".summary-row:nth-child(4) strong":["غير مفعّلة","Not active"],
-  ".summary-note":["لا تُدخل بيانات مرضى أو بيانات مالية حقيقية في هذه النسخة التأسيسية.","Do not enter real patient or financial information in this foundation preview."],
-  ".department-intro .soft-badge":["وحدات مخططة","Planned modules"],
-  ".module-toolbar h3":["الوحدات التابعة للقسم","Department modules"],
-  ".module-toolbar p":["هذه الوحدات تمثل نطاق العمل المقترح للقسم.","These modules represent the proposed scope for this department."],
-  ".department-note p":["هذه واجهة تأسيسية وليست نظاماً تشغيلياً بعد. لن يتم حفظ أو عرض بيانات فعلية قبل اكتمال الربط الآمن.","This is a foundation interface, not an operational system. Live data will not be stored or displayed until secure integration is complete."],
-  "#settingsPanel .section-heading h2":["الإعدادات والصلاحيات","Settings & permissions"],
-  "#settingsPanel .section-heading p:last-child":["إعداد بنية المستخدمين والتحكم بالوصول.","Configure users and access control."],
-  ".settings-card:nth-child(1) h3":["حساب المدير العام","General manager account"],
-  ".settings-card:nth-child(1) p":["سيكون أول حساب في النظام بصلاحية كاملة على الأقسام الستة.","The first account will have full access to all six departments."],
-  ".settings-card:nth-child(1) .soft-badge":["إعداد المصادقة لاحقاً","Authentication setup pending"],
-  ".settings-card:nth-child(2) h3":["حسابات الموظفين","Staff accounts"],
-  ".settings-card:nth-child(2) p":["إضافة الموظفين لاحقاً وربط كل مستخدم بقسمه وصلاحياته.","Add staff later and assign each user to a department and permission set."],
-  ".settings-card:nth-child(2) .soft-badge":["مخطط","Planned"],
-  ".settings-card:nth-child(3) h3":["الأدوار والصلاحيات","Roles & permissions"],
-  ".settings-card:nth-child(3) p":["مدير عام، مدير قسم، وموظف بصلاحيات محددة.","General manager, department manager and staff roles with scoped access."],
-  ".settings-card:nth-child(3) .soft-badge":["مخطط","Planned"],
-  ".settings-card:nth-child(4) h3":["سجل التدقيق","Audit log"],
-  ".settings-card:nth-child(4) p":["تسجيل عمليات الدخول والتعديلات والإجراءات الإدارية المهمة.","Record sign-ins, changes and important administrative actions."],
-  ".settings-card:nth-child(4) .soft-badge":["مخطط","Planned"],
-  "#settingsPanel .department-note p":["بيانات الدخول التي زودتنا بها لن تُخزّن في الواجهة أو GitHub. سيتم إعداد الحساب الأول من خلال آلية تهيئة آمنة على الخادم، مع تغيير كلمة المرور المؤقتة قبل الاستخدام الفعلي.","Your supplied login details will not be stored in the interface or GitHub. The first account will be provisioned securely on the server, with a password change required before operational use."],
-  ".main-footer span:last-child":["إصدار تأسيسي — غير متصل ببيانات تشغيلية","Foundation preview — not connected to live operational data"]
+const pageMetrics = {
+ management:[["مواعيد اليوم","18","+8%","calendar"],["طلبات بانتظار المتابعة","07","تحتاج مراجعة","inbox"],["الخدمات النشطة","12","موزعة على الفروع","services"],["رضا المراجعين","—","بانتظار ربط الاستبيانات","heart"]],
+ marketing:[["الحملات النشطة","04","+1 هذا الشهر","campaign"],["عملاء محتملون","128","+12.4%","users"],["معدل التفاعل","6.8%","+0.8%","engagement"],["ميزانية الشهر","—","بانتظار الربط المالي","wallet"]],
+ finance:[["إجمالي الإيرادات","—","بانتظار ربط النظام المالي","wallet"],["المصروفات","—","بانتظار إدخال البيانات","receipt"],["فواتير مستحقة","07","بيانات عرض","invoice"],["صافي التدفق","—","يحسب بعد الربط","trend"]],
+ hr:[["إجمالي الفريق","24","بيانات تجريبية","users"],["حاضرون اليوم","19","من أصل 24","check"],["طلبات إجازة","03","بانتظار الاعتماد","calendar"],["وظائف مفتوحة","02","تجريبية","briefcase"]],
+ website:[["الصفحات المنشورة","08","بيانات عرض","web"],["مسودات قيد المراجعة","03","تحتاج اعتماد","draft"],["طلبات التواصل","12","بيانات تجريبية","mail"],["صحة SEO","—","بانتظار فحص فعلي","search"]],
+ technology:[["حسابات المستخدمين","08","بيانات عرض فقط","users"],["الأجهزة المسجلة","16","بيانات تجريبية","device"],["التنبيهات الأمنية","02","للمراجعة","shield"],["حالة النسخ الاحتياطي","—","غير متصل","backup"]]
 };
-
-function applyFixedText() {
-  Object.entries(fixedText).forEach(([selector, values]) => {
-    const node = document.querySelector(selector);
-    if (node) node.textContent = values[currentLanguage === "ar" ? 0 : 1];
-  });
-  const statLabels = currentLanguage === "ar"
-    ? [["زيارات الموقع","بانتظار مصدر البيانات"],["الزوار الفريدون","بانتظار مصدر البيانات"],["طلبات التواصل","بانتظار ربط النماذج"],["معدل التحويل","يُحسب بعد الربط"],["المستخدمون النشطون","بعد تفعيل الحسابات"],["الجلسات الحالية","بعد تفعيل تسجيل الدخول"],["العمليات المنفذة","بعد تفعيل سجل النشاط"],["المهام والتنبيهات المفتوحة","بعد تفعيل وحدات العمل"]]
-    : [["Website visits","Awaiting data source"],["Unique visitors","Awaiting data source"],["Contact enquiries","Awaiting form integration"],["Conversion rate","Calculated after integration"],["Active users","After accounts are enabled"],["Current sessions","After sign-in is enabled"],["Actions performed","After activity logging is enabled"],["Open tasks & alerts","After work modules are enabled"]];
-  document.querySelectorAll(".metric-card").forEach((card, i) => {
-    card.querySelector("small").textContent = statLabels[i][0];
-    card.querySelector("em").textContent = statLabels[i][1];
-  });
-  document.querySelectorAll(".analytics-section .eyebrow").forEach((node, i) => {
-    node.textContent = currentLanguage === "ar"
-      ? (i === 0 ? "WEBSITE ANALYTICS" : "CONTROL CENTER ANALYTICS")
-      : (i === 0 ? "WEBSITE ANALYTICS" : "CONTROL CENTER ANALYTICS");
-  });
-  document.querySelectorAll(".nav-label").forEach((node, i) => {
-    const ar = ["الرئيسية","الإدارات","النظام"];
-    const en = ["MAIN","DEPARTMENTS","SYSTEM"];
-    node.textContent = currentLanguage === "ar" ? ar[i] : en[i];
-  });
-  const toggle = document.getElementById("languageToggle");
-  toggle.textContent = currentLanguage === "ar" ? "EN" : "عربي";
-  toggle.setAttribute("aria-label", currentLanguage === "ar" ? "Switch language to English" : "التبديل إلى اللغة العربية");
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
-  document.body.dir = document.documentElement.dir;
-  const search = document.getElementById("moduleSearch");
-  search.placeholder = currentLanguage === "ar" ? "ابحث عن وحدة..." : "Search modules...";
-  search.setAttribute("aria-label", search.placeholder);
+const activities = {
+ management:[["تم تحديث ساعات عمل فرع المعادي","قبل 18 دقيقة","✓"],["طلب حجز جديد بانتظار المراجعة","قبل 42 دقيقة","＋"],["تمت مراجعة قائمة الخدمات","أمس","↗"]],
+ marketing:[["تمت جدولة منشور توعوي","قبل 25 دقيقة","◈"],["تم تحديث مرحلة عميل محتمل","قبل ساعة","↗"],["مسودة حملة جديدة قيد المراجعة","أمس","＋"]],
+ finance:[["تم إنشاء مسودة مصروف تشغيلي","قبل 35 دقيقة","＋"],["فاتورة تجريبية تم تغيير حالتها","قبل ساعتين","↗"],["تم إعداد تقرير شهري تجريبي","أمس","▤"]],
+ hr:[["تم تسجيل حضور تجريبي","قبل 12 دقيقة","✓"],["طلب إجازة بانتظار الاعتماد","قبل 50 دقيقة","◷"],["تم تحديث ملف موظف تجريبي","أمس","↗"]],
+ website:[["تم حفظ مسودة الصفحة الرئيسية","قبل 20 دقيقة","▤"],["طلب تواصل جديد في صندوق العرض","قبل ساعة","✉"],["تم تحديث وصف صفحة الخدمات","أمس","↗"]],
+ technology:[["تمت مراجعة صلاحيات دور تجريبي","قبل 15 دقيقة","⚿"],["طلب دعم فني جديد","قبل 48 دقيقة","⚒"],["تم تسجيل أصل تقني تجريبي","أمس","▣"]]
+};
+const t = (ar,en) => language==="ar" ? ar : en;
+const esc = (v) => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dept = (id) => departments.find(d=>d.id===id);
+const moduleById = (id) => { for(const d of departments){const m=d.modules.find(x=>x[0]===id);if(m)return {dept:d,module:m};} return null; };
+function toast(message){const node=$("toastRegion");node.textContent=message;node.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2600);}
+function navMarkup(){
+ const labels={overview:t("نظرة عامة","Overview"),management:t("الإدارة","Operations"),marketing:t("التسويق","Marketing"),finance:t("المالية","Finance"),hr:t("الموارد البشرية","Human Resources"),website:t("الموقع الإلكتروني","Website"),technology:t("التكنولوجيا","Technology")};
+ return `<p class="nav-label">${t("مساحة العمل","WORKSPACE")}</p><button class="nav-item ${activeDept==="overview"?"active":""}" data-go="overview"><span class="nav-icon">▦</span><span>${labels.overview}</span></button><p class="nav-label nav-label-departments">${t("الإدارات الرئيسية","DEPARTMENTS")}</p>`+
+ departments.map(d=>`<div class="nav-group"><button class="nav-item nav-department ${activeDept===d.id?"active":""}" data-go="${d.id}"><span class="nav-icon">${iconSet[d.id]}</span><span>${language==="ar"?d.ar:d.en}</span><small>${String(d.modules.length).padStart(2,"0")}</small></button><div class="nav-branches">${d.modules.map(m=>`<button class="nav-subitem ${activeModule===m[0]?"active":""}" data-module="${m[0]}"><i></i><span>${language==="ar"?m[1]:m[2]}</span></button>`).join("")}</div></div>`).join("")+
+ `<p class="nav-label nav-label-bottom">${t("النظام","SYSTEM")}</p><button class="nav-item" data-go="settings"><span class="nav-icon">⚙</span><span>${t("الإعدادات والصلاحيات","Settings & access")}</span></button>`;
 }
-
-function renderDepartmentSubmenus() {
-  Object.entries(departments).forEach(([key, item]) => {
-    const trigger = document.querySelector(`.nav-item[data-section="${key}"]`);
-    if (!trigger) return;
-    let menu = document.getElementById(`submenu-${key}`);
-    if (!menu) {
-      menu = document.createElement("div");
-      menu.className = "nav-submenu";
-      menu.id = `submenu-${key}`;
-      menu.setAttribute("role", "group");
-      trigger.insertAdjacentElement("afterend", menu);
-    }
-    menu.setAttribute("aria-label", currentLanguage === "ar" ? item.title : item.enTitle);
-    menu.innerHTML = item.modules.map((module, index) => `
-      <button type="button" class="nav-subitem" data-subsection="${key}" data-module-index="${index}">
-        <span class="nav-subitem-dot"></span>
-        <span>${currentLanguage === "ar" ? module[0] : module[2]}</span>
-      </button>`).join("");
-  });
+function renderNav(){$("primaryNav").innerHTML=navMarkup();}
+function shellTitle(title,sub,eyebrow){return `<div class="page-heading"><div><div class="breadcrumbs"><span>HEALEXIA CLINIC OS</span><b>/</b><span>${esc(eyebrow)}</span></div><h1>${title}</h1><p>${sub}</p></div><div class="heading-actions"><span class="sample-tag">✳ ${t("بيانات عيادة تجريبية · للعرض فقط","Sample clinic data · visual preview")}</span><button class="secondary-button" data-action="date">◷ ${t("هذا الشهر","This month")}⌄</button></div></div>`;}
+function metricCard(item,index){return `<article class="metric-card metric-${index}"><div class="metric-top"><span>${item[0]}</span><i>${["↗","◷","▤","✧"][index]}</i></div><strong>${item[1]}</strong><small><span>${item[2]}</span></small><div class="metric-spark">${[34,51,42,67,55,78,62,91].map((v,i)=>`<i style="--v:${v}%"></i>`).join("")}</div></article>`;}
+function chartMarkup(title,sub){
+ const vals=[34,48,42,64,57,73,69,86,78,96,88,100];
+ return `<article class="glass-panel chart-panel"><div class="panel-heading"><div><h3>${title}</h3><p>${sub}</p></div><button class="text-button" data-action="chart-period">${t("آخر 12 أسبوعاً","Last 12 weeks")}⌄</button></div><div class="chart-legend"><span><i></i>${t("الأداء","Performance")}</span><small>${t("مؤشر توضيحي غير متصل","Illustrative metric · not connected")}</small></div><div class="area-chart"><div class="chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div class="chart-plot"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div><div class="chart-bars">${vals.map((v,i)=>`<div class="chart-bar-wrap"><i style="--v:${v}%"></i><small>${t(["أ","ث","ر","خ","ج","س","أ","ث","ر","خ","ج","س"][i],["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12"][i])}</small></div>`).join("")}</div></div></div></article>`;
 }
-
-function renderDepartmentCards() {
-  departmentGrid.innerHTML = Object.entries(departments).map(([key, item]) => `
-    <button class="department-card ${item.color}" data-open-department="${key}">
-      <span class="card-top"><span class="department-symbol">${item.icon}</span><span class="card-arrow">↖</span></span>
-      <span class="card-title">${currentLanguage === "ar" ? item.title : item.enTitle}</span>
-      <span class="card-description">${descriptions[key][currentLanguage === "ar" ? 0 : 1]}</span>
-      <span class="card-bottom"><span>${currentLanguage === "ar" ? "استعراض الوحدات" : "View modules"}</span><span class="module-count">${String(item.modules.length).padStart(2,"0")} ${currentLanguage === "ar" ? "وحدات" : "modules"}</span></span>
-    </button>`).join("");
-  departmentGrid.querySelectorAll("[data-open-department]").forEach(button => {
-    button.addEventListener("click", () => navigate(button.dataset.openDepartment));
-  });
+function rowsFor(id){return (demoRows[id]||demoRows.management).map(r=>r.slice());}
+function tableMarkup(id,compact=false){
+ const heads=tableHeaders[id]||tableHeaders.management, rows=rowsFor(id);
+ return `<article class="glass-panel table-panel"><div class="panel-heading"><div><h3>${t("آخر السجلات","Recent records")}</h3><p>${t("بيانات تجريبية لتوضيح شكل الجدول والتفاعل.","Sample records to demonstrate layout and interactions.")}</p></div><button class="text-button" data-action="view-all">${t("عرض الكل","View all")} ←</button></div><div class="table-tools"><label class="table-search">⌕ <input type="search" placeholder="${t("ابحث في السجلات...","Search records...")}" data-table-search></label><button class="secondary-button" data-action="filter">☷ ${t("تصفية","Filter")}</button><button class="secondary-button" data-action="export">↓ ${t("تصدير CSV","Export CSV")}</button></div><div class="table-scroll"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((cell,j)=>`<td>${j===0?`<strong>${esc(cell)}</strong>`:j===2?`<span class="status-chip status-${i%3}">${esc(cell)}</span>`:esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="table-foot"><span>${t("عرض 4 سجلات تجريبية","Showing 4 sample records")}</span><span>01 / 01</span></div></article>`;
 }
-
-function renderModules(key, query = "") {
-  const list = departments[key].modules.filter(module => {
-    const name = currentLanguage === "ar" ? module[0] : module[2];
-    const desc = currentLanguage === "ar" ? module[1] : module[3];
-    return (name + " " + desc).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
-  });
-  moduleGrid.innerHTML = list.length ? list.map(module => `
-    <article class="module-card">
-      <span class="module-icon">${module[4]}</span>
-      <div class="module-copy"><h4>${currentLanguage === "ar" ? module[0] : module[2]}</h4><p>${currentLanguage === "ar" ? module[1] : module[3]}</p></div>
-      <span class="module-status">${currentLanguage === "ar" ? "مخطط" : "Planned"}</span>
-    </article>`).join("") : `<div class="no-results">${currentLanguage === "ar" ? "لا توجد وحدات تطابق البحث." : "No modules match your search."}</div>`;
+function activityMarkup(id){
+ const items=activities[id]||activities.management;
+ return `<article class="glass-panel activity-panel"><div class="panel-heading"><div><h3>${t("آخر النشاطات","Recent activity")}</h3><p>${t("سجل توضيحي للتفاعلات داخل القسم","Illustrative department activity feed")}</p></div><span class="live-label"><i></i>${t("تجريبي","DEMO")}</span></div><div class="activity-list">${items.map(a=>`<div class="activity-row"><span class="activity-icon">${a[2]}</span><div><strong>${a[0]}</strong><small>${a[1]}</small></div><b>•••</b></div>`).join("")}</div></article>`;
 }
-
-function animatePageContent() {
-  const content = document.querySelector(".page-content");
-  if (!content) return;
-  content.classList.remove("page-enter");
-  void content.offsetWidth;
-  content.classList.add("page-enter");
+function departmentHome(id){
+ const d=dept(id), m=pageMetrics[id];
+ const actions=d.modules.slice(0,4).map(x=>`<button class="quick-tile" data-module="${x[0]}"><span>${x[5]}</span><strong>${language==="ar"?x[1]:x[2]}</strong><i>↖</i></button>`).join("");
+ return shellTitle(language==="ar"?d.ar:d.en,language==="ar"?d.descAr:d.descEn,language==="ar"?d.ar:d.en)+
+ `<div class="department-banner glass-panel"><div class="department-banner-icon">${iconSet[id]}</div><div><span class="eyebrow">${t("لوحة القسم","DEPARTMENT OVERVIEW")}</span><h2>${t("مرحباً بك في","Welcome to ")}${language==="ar"?d.ar:d.en}</h2><p>${t("هذه مساحة العمل الرئيسية للقسم، ومنها تصل إلى وحداته ومتابعاته.","Your department workspace: access modules, tasks and updates from here.")}</p></div><span class="banner-side-note">${t("6 وحدات متاحة","6 modules available")}</span></div>
+ <div class="metrics-grid">${m.map(metricCard).join("")}</div>
+ <div class="content-grid-main">${chartMarkup(t("مؤشر النشاط","Activity overview"),t("اتجاه توضيحي لأغراض المعاينة فقط","Illustrative trend for preview only"))}${activityMarkup(id)}</div>
+ <section class="quick-section"><div class="section-title"><div><span class="eyebrow">${t("الوصول السريع","QUICK ACCESS")}</span><h2>${t("وحدات القسم","Department modules")}</h2></div><span>${t("اختر وحدة لفتح صفحتها","Select a module to open its page")}</span></div><div class="quick-grid">${actions}</div></section>${tableMarkup(id)}`;
 }
-
-function navigate(section) {
-  currentSection = section;
-  animatePageContent();
-  navButtons.forEach(button => button.classList.toggle("active", button.dataset.section === section));
-  const isOverview = section === "overview";
-  const isSettings = section === "settings";
-  overviewPanel.hidden = !isOverview;
-  departmentPanel.hidden = isOverview || isSettings;
-  settingsPanel.hidden = !isSettings;
-  document.getElementById("sidebar").classList.remove("open");
-
-  if (isOverview) {
-    pageTitle.textContent = currentLanguage === "ar" ? "مركز التحكم الرئيسي" : "Control Center";
-    pageSubtitle.textContent = currentLanguage === "ar" ? "إدارة أعمال هيلكسيا كلينك من مساحة عمل موحّدة." : "Manage Healexia Clinic from one unified workspace.";
-    breadcrumbCurrent.textContent = currentLanguage === "ar" ? "نظرة عامة" : "Overview";
-  } else if (isSettings) {
-    pageTitle.textContent = currentLanguage === "ar" ? "الإعدادات والصلاحيات" : "Settings & permissions";
-    pageSubtitle.textContent = currentLanguage === "ar" ? "إعداد بنية المستخدمين والتحكم بالوصول." : "Configure users and access control.";
-    breadcrumbCurrent.textContent = pageTitle.textContent;
-  } else {
-    const item = departments[section];
-    pageTitle.textContent = currentLanguage === "ar" ? item.title : item.enTitle;
-    pageSubtitle.textContent = currentLanguage === "ar" ? item.description : item.enDescription;
-    breadcrumbCurrent.textContent = pageTitle.textContent;
-    document.getElementById("departmentIcon").textContent = item.icon;
-    document.getElementById("departmentEyebrow").textContent = item.eyebrow;
-    document.getElementById("departmentTitle").textContent = pageTitle.textContent;
-    document.getElementById("departmentDescription").textContent = pageSubtitle.textContent;
-    document.getElementById("moduleSearch").value = "";
-    renderModules(section);
-  }
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function detailPage(d,m){
+ const id=d.id, title=language==="ar"?m[1]:m[2], desc=language==="ar"?m[3]:m[4];
+ const metricLabels={
+  management:language==="ar"?["إجمالي السجلات","نشط حالياً","بانتظار الإجراء","مكتمل هذا الشهر"]:["Total records","Active","Pending action","Completed this month"],
+  marketing:language==="ar"?["إجمالي العناصر","قيد التشغيل","مسودات","نتائج هذا الشهر"]:["Total items","Running","Drafts","This month"],
+  finance:language==="ar"?["إجمالي البنود","معتمد","قيد المراجعة","مستحق"]:["Total entries","Approved","In review","Due"],
+  hr:language==="ar"?["إجمالي الملفات","على رأس العمل","طلبات معلقة","هذا الشهر"]:["Total profiles","Active staff","Pending requests","This month"],
+  website:language==="ar"?["إجمالي المحتوى","منشور","مسودات","يحتاج مراجعة"]:["Total content","Published","Drafts","Needs review"],
+  technology:language==="ar"?["إجمالي الأصول","سليم","تحتاج متابعة","آخر 30 يوماً"]:["Total assets","Healthy","Needs attention","Last 30 days"]
+ }[id];
+ const nums=id==="finance"?["—","—","07","—"]:id==="hr"?["24","19","03","06"]:id==="marketing"?["32","04","08","128"]:id==="website"?["18","08","03","02"]:id==="technology"?["24","21","03","05"]:["86","72","07","18"];
+ const actions=language==="ar"?["إضافة جديد","تصدير البيانات","إعدادات الوحدة"]:["Add new","Export data","Module settings"];
+ return shellTitle(title,desc,language==="ar"?d.ar:d.en)+
+ `<div class="module-context"><button class="back-link" data-go="${id}">← ${t("العودة إلى لوحة القسم","Back to department")}</button><span class="sample-tag">✳ ${t("بيانات تجريبية","Sample data")}</span></div>
+ <div class="module-hero glass-panel"><div class="module-hero-icon">${m[5]}</div><div><span class="eyebrow">${language==="ar"?d.ar:d.en} / ${t("إدارة الوحدة","MODULE WORKSPACE")}</span><h2>${title}</h2><p>${desc}</p></div><div class="hero-actions"><button class="primary-action" data-action="add">＋ ${actions[0]}</button><button class="secondary-button" data-action="export">↓ ${actions[1]}</button></div></div>
+ <div class="metrics-grid detail-metrics">${metricLabels.map((label,i)=>metricCard([label,nums[i],t("بيانات عرض وليست مباشرة","Illustrative · not live"),""] ,i)).join("")}</div>
+ <div class="content-grid-main">${chartMarkup(t("ملخص الأداء","Performance summary"),t("بيانات شكلية لمعاينة الرسوم والتخطيط","Illustrative data for chart layout preview"))}${activityMarkup(id)}</div>
+ <div class="section-title detail-section-title"><div><span class="eyebrow">${t("إدارة البيانات","DATA MANAGEMENT")}</span><h2>${t("السجلات","Records")}</h2></div><div class="inline-actions"><button class="secondary-button" data-action="filter">☷ ${t("تصفية","Filter")}</button><button class="primary-action" data-action="add">＋ ${actions[0]}</button></div></div>
+ ${tableMarkup(id)}`;
 }
-
-function setLanguage(language) {
-  currentLanguage = language;
-  applyFixedText();
-  renderDepartmentCards();
-  renderDepartmentSubmenus();
-  if (departments[currentSection]) renderModules(currentSection);
-  renderDepartmentSubmenus();
-  navigate(currentSection);
-  try { localStorage.setItem("healexia-dashboard-language", language); } catch (_) {}
+function overviewPage(){
+ return shellTitle(t("صباح الخير، هيلكسيا","Good morning, Healexia"),t("نظرة تنفيذية موحدة على إدارات العيادة وأعمالها.","A unified executive view across clinic departments and operations."),t("النظرة التنفيذية","EXECUTIVE OVERVIEW"))+
+ `<div class="executive-grid"><section class="glass-panel executive-main"><div class="panel-heading"><div><span class="eyebrow">${t("مؤشرات عامة","EXECUTIVE METRICS")}</span><h3>${t("نظرة عامة على الأداء","Performance at a glance")}</h3><p>${t("مؤشرات توضيحية — لا توجد مصادر بيانات متصلة بعد.","Illustrative indicators — no live data sources connected.")}</p></div><span class="period-chip">${t("نظرة تجريبية","DEMO VIEW")} ⌄</span></div><div class="executive-stats">${[[t("حجوزات اليوم","Today's bookings"),"—"],[t("إيرادات الشهر","Monthly revenue"),"—"],[t("المراجعون النشطون","Active patients"),"—"],[t("أفراد الفريق","Team members"),"—"]].map((x,i)=>`<div><small>${x[0]}</small><strong>${x[1]}</strong><em>${t("بانتظار ربط المصدر","Awaiting data connection")}</em></div>`).join("")}</div>${chartMarkup(t("مؤشر أداء العيادة","Clinic performance trend"),t("عرض تجريبي بدون بيانات فعلية","Illustrative preview — no live records"))}</section><section class="glass-panel executive-side"><div class="panel-heading"><div><span class="eyebrow">${t("مركز المتابعة","FOLLOW-UP CENTER")}</span><h3>${t("أولويات اليوم","Today's priorities")}</h3></div><span class="priority-count">04</span></div><div class="priority-list">${[[t("مراجعة طلبات الحجز","Review booking requests"),t("الإدارة","Operations"),"7"],[t("اعتماد مسودة محتوى","Approve content draft"),t("الموقع الإلكتروني","Website"),"2"],[t("متابعة طلبات الإجازة","Review leave requests"),t("الموارد البشرية","HR"),"3"],[t("مراجعة تنبيهات النظام","Review system alerts"),t("التكنولوجيا","Technology"),"2"]].map((x,i)=>`<button class="priority-item" data-go="${["management","website","hr","technology"][i]}"><span class="priority-index">0${i+1}</span><span><strong>${x[0]}</strong><small>${x[1]}</small></span><b>${x[2]}</b></button>`).join("")}</div><p class="demo-disclaimer">${t("قائمة أولويات افتراضية قابلة للتخصيص عند ربط النظام.","Sample priorities; live tasks will appear after system integration.")}</p></section></div>
+ <div class="section-title"><div><span class="eyebrow">${t("مساحات العمل","WORKSPACES")}</span><h2>${t("إدارات هيلكسيا","Healexia departments")}</h2></div><span>${t("6 إدارات · 36 وحدة","6 departments · 36 modules")}</span></div>
+ <div class="department-grid">${departments.map(d=>`<button class="department-card" data-go="${d.id}"><span class="department-card-top"><i>${iconSet[d.id]}</i><b>↖</b></span><strong>${language==="ar"?d.ar:d.en}</strong><p>${language==="ar"?d.descAr:d.descEn}</p><span class="department-card-bottom">${t("فتح لوحة القسم","Open department")} <small>06 ${t("وحدات","modules")}</small></span></button>`).join("")}</div>
+ <div class="content-grid-main overview-lower">${activityMarkup("management")}<article class="glass-panel readiness-panel"><div class="panel-heading"><div><span class="eyebrow">${t("جاهزية النظام","SYSTEM READINESS")}</span><h3>${t("حالة التأسيس","Foundation status")}</h3></div><span class="readiness-ring">UI</span></div><div class="readiness-item"><span>${t("واجهة المستخدم","User interface")}</span><b class="state-done">${t("مبنية","Built")}</b></div><div class="readiness-item"><span>${t("قاعدة البيانات","Database")}</span><b>${t("غير متصلة","Not connected")}</b></div><div class="readiness-item"><span>${t("تسجيل الدخول","Authentication")}</span><b>${t("غير مفعّل","Not enabled")}</b></div><div class="readiness-item"><span>${t("مصادر البيانات","Data sources")}</span><b>${t("تجريبية فقط","Demo only")}</b></div><p class="demo-disclaimer">${t("لا تستخدم هذه النسخة لتخزين بيانات مرضى أو معاملات مالية حقيقية.","Do not use this preview to store real patient or financial records.")}</p></article></div>`;
 }
-
-renderDepartmentSubmenus();
-navButtons.forEach(button => button.addEventListener("click", () => navigate(button.dataset.section)));
-document.querySelector(".primary-nav").addEventListener("click", event => {
-  const branch = event.target.closest(".nav-subitem");
-  if (!branch) return;
-  const key = branch.dataset.subsection;
-  const index = Number(branch.dataset.moduleIndex);
-  navigate(key);
-  document.querySelectorAll(".nav-subitem").forEach(node => node.classList.remove("active"));
-  branch.classList.add("active");
-  requestAnimationFrame(() => {
-    const target = moduleGrid.children[index];
-    if (target) {
-      target.classList.add("module-selected");
-      target.scrollIntoView({behavior:"smooth",block:"center"});
-    }
-  });
-});
-const moduleSearchInput = document.getElementById("moduleSearch");
-const globalSearchInput = document.getElementById("globalSearch");
-moduleSearchInput?.addEventListener("input", event => {
-  if (departments[currentSection]) renderModules(currentSection, event.target.value);
-});
-globalSearchInput?.addEventListener("input", event => {
-  if (departments[currentSection]) {
-    if (moduleSearchInput) moduleSearchInput.value = event.target.value;
-    renderModules(currentSection, event.target.value);
-  } else {
-    const firstDepartment = Object.keys(departments)[0];
-    navigate(firstDepartment);
-    if (moduleSearchInput) moduleSearchInput.value = event.target.value;
-    renderModules(firstDepartment, event.target.value);
-  }
-});
-document.addEventListener("keydown", event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();
-    globalSearchInput?.focus();
-  }
-});
-document.getElementById("mobileMenu").addEventListener("click", () => {
-  document.getElementById("sidebar").classList.toggle("open");
-});
-document.getElementById("languageToggle").addEventListener("click", () => {
-  setLanguage(currentLanguage === "ar" ? "en" : "ar");
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") document.getElementById("sidebar").classList.remove("open");
-});
-
-let savedLanguage = "ar";
-try { savedLanguage = localStorage.getItem("healexia-dashboard-language") || "ar"; } catch (_) {}
-setLanguage(savedLanguage === "en" ? "en" : "ar");
-
-/* Auto-hide the floating glass navbar while scrolling down; reveal on upward intent. */
-(() => {
-  const bar = document.querySelector(".topbar");
-  if (!bar) return;
-  let previousY = window.scrollY;
-  let ticking = false;
-  const threshold = 7;
-  const update = () => {
-    const currentY = window.scrollY;
-    const delta = currentY - previousY;
-    if (currentY <= 24) {
-      bar.classList.remove("topbar-hidden");
-    } else if (delta > threshold) {
-      bar.classList.add("topbar-hidden");
-    } else if (delta < -threshold) {
-      bar.classList.remove("topbar-hidden");
-    }
-    previousY = currentY;
-    ticking = false;
-  };
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }, {passive:true});
-})();
+function settingsPage(){
+ return shellTitle(t("إعدادات مساحة العمل","Workspace settings"),t("إعدادات العرض واللغة والأدوار المقترحة للنظام.","Display, language and planned system roles."),t("الإعدادات","SETTINGS"))+`
+ <div class="settings-grid">
+ <article class="glass-panel settings-card"><span class="settings-icon">🌐</span><h3>${t("اللغة والاتجاه","Language & direction")}</h3><p>${t("تبديل كامل بين العربية RTL والإنجليزية LTR.","Switch between Arabic RTL and English LTR.")}</p><button class="secondary-button" id="settingsLanguage">${t("تغيير اللغة","Change language")}</button></article>
+ <article class="glass-panel settings-card"><span class="settings-icon">♙</span><h3>${t("المستخدمون والأدوار","Users & roles")}</h3><p>${t("تخطيط أدوار المدير العام ومديري الأقسام والموظفين.","Planned roles for super admin, department managers and staff.")}</p><span class="soft-badge">${t("بانتظار المصادقة الآمنة","Awaiting secure authentication")}</span></article>
+ <article class="glass-panel settings-card"><span class="settings-icon">⚿</span><h3>${t("مصفوفة الصلاحيات","Permission matrix")}</h3><p>${t("تحديد الصلاحيات حسب الدور والقسم ومبدأ أقل وصول.","Permissions by role and department, following least privilege.")}</p><button class="secondary-button" data-action="permissions">${t("معاينة الأدوار","Preview roles")}</button></article>
+ <article class="glass-panel settings-card"><span class="settings-icon">⛨</span><h3>${t("الأمان وسجل التدقيق","Security & audit log")}</h3><p>${t("تسجيل الدخول وتغييرات الصلاحيات والإجراءات الحساسة.","Sign-ins, permission changes and sensitive actions.")}</p><span class="soft-badge">${t("مخطط للتطوير","Planned")}</span></article>
+ </div><div class="glass-panel security-note"><h3>${t("ملاحظة أمنية مهمة","Important security note")}</h3><p>${t("هذه واجهة أمامية تجريبية. لا يوجد تسجيل دخول أو صلاحيات فعلية أو قاعدة بيانات. لا تدخل بيانات شخصية أو سريرية أو مالية حقيقية. سيتم بناء المصادقة والتحكم بالوصول على الخادم قبل التشغيل.","This is a frontend preview only. There is no real sign-in, authorization or database. Do not enter personal, clinical or financial information. Server-side authentication and access control must be implemented before operational use.")}</p></div>`;
+}
+function render(){
+ renderNav();
+ const root=$("viewRoot");
+ root.innerHTML=activeDept==="overview"?overviewPage():activeDept==="settings"?settingsPage():activeModule?detailPage(dept(activeDept),dept(activeDept).modules.find(m=>m[0]===activeModule)):departmentHome(activeDept);
+ root.classList.remove("page-enter");void root.offsetWidth;root.classList.add("page-enter");
+ $("sidebar").classList.remove("open");
+ if(globalQuery){const input=$("globalSearch");if(input)input.value=globalQuery;}
+}
+function go(id){activeDept=id;activeModule=null;globalQuery="";$("globalSearch").value="";window.scrollTo({top:0,behavior:"smooth"});render();}
+function openModule(id){const found=moduleById(id);if(!found)return;activeDept=found.dept.id;activeModule=id;globalQuery="";$("globalSearch").value="";window.scrollTo({top:0,behavior:"smooth"});render();}
+function setLanguage(next){language=next;document.documentElement.lang=next;document.documentElement.dir=next==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;const dict={workspace:["مساحة العمل","WORKSPACE"],activeRole:["الدور النشط","ACTIVE ROLE"],adminName:["مدير النظام","System Admin"],preview:["معاينة ببيانات تجريبية","Sample data preview"],quickAction:["إجراء سريع","Quick action"],footer:["نسخة تصميمية تجريبية · لا تتصل ببيانات العيادة","Design preview · not connected to clinic data"]};if(dict[key])el.textContent=dict[key][next==="ar"?0:1];});$("languageToggle").textContent=next==="ar"?"EN":"عربي";$("globalSearch").placeholder=next==="ar"?"ابحث في الصفحات والوحدات...":"Search pages and modules...";render();}
+function showModal(title,desc,label,confirmText,callback){$("modalTitle").textContent=title;$("modalDescription").textContent=desc;$("modalFieldLabel").textContent=label;$("modalConfirm").textContent=confirmText;$("modalInput").value="";$("modalBackdrop").hidden=false;$("modalInput").focus();$("modalConfirm").onclick=()=>{const value=$("modalInput").value.trim();if(!value){toast(t("يرجى إدخال قيمة أولاً","Please enter a value first"));return;}callback(value);$("modalBackdrop").hidden=true;};}
+function exportCurrent(){const d=dept(activeDept);const rows=rowsFor(activeDept);const headers=tableHeaders[activeDept]||tableHeaders.management;const csv=[headers,...rows].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(d?.id||"healexia") + "-demo-export.csv";a.click();URL.revokeObjectURL(url);toast(t("تم تجهيز ملف CSV تجريبي","Demo CSV export prepared"));}
+$("primaryNav").addEventListener("click",e=>{const module=e.target.closest("[data-module]");if(module){openModule(module.dataset.module);return;}const target=e.target.closest("[data-go]");if(target)go(target.dataset.go);});
+$("viewRoot").addEventListener("click",e=>{const module=e.target.closest("[data-module]");if(module){openModule(module.dataset.module);return;}const target=e.target.closest("[data-go]");if(target){go(target.dataset.go);return;}const action=e.target.closest("[data-action]")?.dataset.action;if(!action)return;if(action==="add")showModal(t("إضافة عنصر تجريبي","Add demo item"),t("سيتم عرض نجاح العملية فقط؛ لا يتم حفظ البيانات.","This is an interaction preview only; nothing is persisted."),t("اسم العنصر","Item name"),t("إضافة للمعاينة","Add to preview"),v=>toast(t("تمت إضافة «","Added “")+v+t("» للمعاينة فقط","” to the preview only")));else if(action==="export")exportCurrent();else if(action==="filter"||action==="date"||action==="chart-period")toast(t("أدوات التصفية ستتصل بمصادر البيانات عند بناء الخلفية.","Filters will connect to live data when the backend is built."));else if(action==="view-all")toast(t("أنت تشاهد كامل السجلات التجريبية المتاحة حالياً.","You are viewing all sample records currently available."));else if(action==="permissions")toast(t("مصفوفة الصلاحيات ستكون تفاعلية بعد بناء المصادقة الخلفية.","The permission matrix will become active after backend authentication is built."));});
+$("viewRoot").addEventListener("input",e=>{if(e.target.matches("[data-table-search]")){const q=e.target.value.toLowerCase();document.querySelectorAll("tbody tr").forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q));}});
+$("globalSearch").addEventListener("input",e=>{globalQuery=e.target.value.trim().toLowerCase();if(!globalQuery)return;const found=departments.flatMap(d=>d.modules.map(m=>({d,m}))).find(x=>(x.m[1]+" "+x.m[2]+" "+x.m[3]+" "+x.m[4]+" "+x.d.ar+" "+x.d.en).toLowerCase().includes(globalQuery));if(found){activeDept=found.d.id;activeModule=found.m[0];render();}});
+$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"&&globalQuery){const found=departments.flatMap(d=>d.modules.map(m=>({d,m}))).find(x=>(x.m[1]+" "+x.m[2]+" "+x.d.ar+" "+x.d.en).toLowerCase().includes(globalQuery));if(found)openModule(found.m[0]);}});
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("globalSearch").focus();}if(e.key==="Escape"){$("sidebar").classList.remove("open");$("modalBackdrop").hidden=true;}});
+$("languageToggle").addEventListener("click",()=>setLanguage(language==="ar"?"en":"ar"));
+$("brandHome").addEventListener("click",e=>{e.preventDefault();go("overview");});
+$("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("sidebarScrim").addEventListener("click",()=>$("sidebar").classList.remove("open"));
+$("topAction").addEventListener("click",()=>showModal(t("إجراء سريع جديد","New quick action"),t("هذه معاينة للتفاعل فقط ولا تنشئ سجلاً حقيقياً.","Interaction preview only; no real record is created."),t("عنوان الإجراء","Action title"),t("متابعة","Continue"),v=>toast(t("تم تجهيز الإجراء: ","Action prepared: ")+v)));
+$("notificationButton").addEventListener("click",()=>toast(t("لا توجد إشعارات فعلية — هذه بيانات معاينة.","No live notifications — preview data only.")));
+$("themeHint").addEventListener("click",()=>toast(t("تم اعتماد المظهر الزجاجي الفاتح للمعاينة.","Light liquid-glass appearance is active.")));
+$("settingsLanguage")?.addEventListener("click",()=>setLanguage(language==="ar"?"en":"ar"));
+$("modalClose").addEventListener("click",()=>$("modalBackdrop").hidden=true);
+$("modalCancel").addEventListener("click",()=>$("modalBackdrop").hidden=true);
+let lastY=window.scrollY,scrollFrame=false;window.addEventListener("scroll",()=>{if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const y=window.scrollY,bar=$("topbar");if(y<24||y<lastY-6)bar.classList.remove("topbar-hidden");else if(y>lastY+6)bar.classList.add("topbar-hidden");lastY=y;scrollFrame=false;});},{passive:true});
+let saved="ar";try{saved=localStorage.getItem("healexia-dashboard-language")||"ar";}catch{}setLanguage(saved==="en"?"en":"ar");
+try{localStorage.setItem("healexia-dashboard-preview","all-pages-v1");}catch{}
