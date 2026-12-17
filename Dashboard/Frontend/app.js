@@ -129,7 +129,7 @@ function activityMarkup(id){
  website:[["Homepage draft saved","20 minutes ago","▤"],["New visitor enquiry in demo inbox","1 hour ago","✉"],["Services page description updated","Yesterday","↗"]],
  technology:[["Demo role permissions reviewed","15 minutes ago","⚿"],["New IT support request","48 minutes ago","⚒"],["Demo IT asset registered","Yesterday","▣"]]
  }[id]||[];
- const visibleItems=language==="ar"?items:itemsEn;
+ const visibleItems=(language==="ar"?items:itemsEn).map(a=>[`${language==="ar"?"نشاط تجريبي: ":"Demo: "}${a[0]}`,a[1],a[2]]);
  return `<article class="glass-panel activity-panel"><div class="panel-heading"><div><h3>${t("آخر النشاطات","Recent activity")}</h3><p>${t("سجل توضيحي للتفاعلات داخل القسم","Illustrative department activity feed")}</p></div><span class="live-label"><i></i>${t("تجريبي","DEMO")}</span></div><div class="activity-list">${visibleItems.map(a=>`<div class="activity-row"><span class="activity-icon">${a[2]}</span><div><strong>${a[0]}</strong><small>${a[1]}</small></div><b>•••</b></div>`).join("")}</div></article>`;
 }
 function departmentHome(id){
