@@ -13,7 +13,12 @@ Public Website frontend prototype and Control Center preview refinement. The con
 - Patient and appointment creation are disabled in the frontend preview to prevent accidental real-data entry.
 - Draft API contract and canonical data model are documented in `docs/API-SPEC.md` and `docs/DATA-MODEL.md`.
 - Improved modal keyboard accessibility: focus trapping, Escape/backdrop dismissal and focus restoration; added a skip-to-content link and clearer dialog description.
-- Static JavaScript syntax check passed after the accessibility refinements. Responsive CSS and reduced-motion rules are present; full browser/device QA remains outstanding.
+- Fixed department table search/status filtering and made the visible-row counter update consistently across department and module tables.
+- CSV export now respects active filters, safely quotes spreadsheet cells, guards formula-like prefixes, and avoids exporting an empty result set.
+- Corrected desktop and tablet English LTR sidebar placement; mobile navigation reports its expanded state accessibly.
+- Activity feed entries are explicitly prefixed as demo events in both languages to avoid implying live clinic activity.
+- Static JavaScript syntax check passed after the refinements. Directional layout rules, responsive CSS and reduced-motion rules are present; full browser/device QA remains outstanding.
+- Added `docs/CONTROL-CENTER-REVIEW.md` with a practical review checklist and a clear list of what is not operational.
 - No backend, database, authentication, real appointment workflow, patient record system, live CMS publishing or production role enforcement is deployed.
 
 
