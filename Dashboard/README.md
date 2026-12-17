@@ -112,6 +112,7 @@ The general manager is the initial full-access role. The architecture must suppo
 - The app is static HTML/CSS/JavaScript. For a local preview, open `Dashboard/Frontend/index.html` in a browser, or serve `Dashboard/Frontend/` with any static file server.
 - Review the Arabic and English layouts, all six department workspaces, all 36 module pages, department/module table filters, filtered CSV sample export, CMS draft preview, keyboard-accessible dialogs, and mobile navigation.
 - A focused review checklist and explicit preview limitations are documented in `docs/CONTROL-CENTER-REVIEW.md`.
+- Run dependency-free source checks from the repository root with `node scripts/qa-control-center.mjs`.
 - Report requested visual or workflow changes against the preview; do not use sample rows as clinic data.
 
 ## Current status
