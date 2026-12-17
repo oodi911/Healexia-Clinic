@@ -164,3 +164,8 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 .website-preview-cta{display:inline-flex;align-items:center;justify-content:center;padding:9px 17px;border-radius:999px;background:linear-gradient(110deg,#986657,#815348);color:white;font-size:10px;margin-bottom:20px}
 @media(max-width:900px){.website-editor-grid{grid-template-columns:1fr}.website-live-preview{min-height:220px}}
 @media(max-width:560px){.website-editor-form,.website-live-preview{padding:15px}.editor-actions>*{flex:1 1 100%}.chart-empty-state{min-height:190px;padding:22px 15px}}
+
+
+/* Accessibility refinements */
+.skip-link{position:fixed;z-index:100;top:10px;inset-inline-start:10px;padding:10px 14px;border-radius:999px;background:#29231f;color:#fff;text-decoration:none;transform:translateY(-160%);transition:transform .18s ease}.skip-link:focus{transform:translateY(0)}
+a:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--coral-2);outline-offset:3px}.modal-close{inset-inline-start:14px;left:auto}
