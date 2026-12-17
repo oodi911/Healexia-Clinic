@@ -384,9 +384,9 @@ function exportVisibleTable(filename){
  const headers=[...table.querySelectorAll("thead th")].map(cell=>cell.textContent.trim());
  const rows=[...table.querySelectorAll("tbody tr:not([hidden])")].map(row=>[...row.cells].map(cell=>cell.textContent.trim()));
  if(!rows.length){toast(t("لا توجد سجلات مطابقة للفلاتر الحالية.","No records match the current filters."));return;}
- const safeCell=value=>{let text=String(value??"");if(/^[\\s\\u0000-\\u001f]*[=+@]/.test(text)||/^[\\s\\u0000-\\u001f]*-/.test(text))text="\'"+text;return '"' + text.replace(/"/g,'""') + '"' ;};
+ const safeCell=value=>{let text=String(value??"");if(/^[\s\u0000-\u001f]*[=+@]/.test(text)||/^[\s\u0000-\u001f]*-/.test(text))text="\'"+text;return '"' + text.replace(/"/g,'""') + '"' ;};
  const csv=[headers,...rows].map(row=>row.map(safeCell).join(",")).join("\r\n");
- const blob=new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=filename;a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  toast(t("تم تصدير السجلات الظاهرة فقط كبيانات تجريبية.","Visible sample rows exported."));
 }
