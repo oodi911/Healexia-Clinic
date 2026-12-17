@@ -12,6 +12,23 @@ A single administrative workspace for Healexia Clinic. The control center is org
 
 The general manager is the initial full-access role. The architecture must support department managers and staff accounts later, with permissions assigned by role and department.
 
+## All-pages visual preview (December 2026)
+- The preview includes six department workspaces and 36 module pages, plus executive overview and settings.
+- All 36 module pages now have dedicated operational concepts: module-specific KPIs, field names, record schemas, sample rows, action labels, side checklists and purpose-built workspace layouts (calendar, finance workflow, CMS publishing, pipelines, directories, attendance, support tickets, security reviews, and more).
+- Shared visual components are reused for consistency, but the data model and work area are tailored to each module rather than reusing one generic detail page.
+- Navigation, bilingual labels, responsive sidebar, global module search, modal preview actions, and CSV export of sample rows are implemented client-side.
+- All sample names, figures, statuses, trends and activity are fictional UI data. They are not clinic records and must not be used for decisions.
+- Create/edit actions are interaction previews only and do not persist records. CSV export downloads illustrative sample rows.
+- This preview remains frontend-only; no authentication, backend, database, live website CMS, real appointments, patient files, finance ledger or employee records are connected.
+
+## Latest preview refinements (December 2026)
+- Removed fabricated KPI values and chart bars from department and executive summaries; disconnected sources now show explicit empty states.
+- Added a bilingual website page/homepage draft editor with live preview, session-only draft state, and an explicit review gate before any future publish action.
+- Disabled patient and appointment data-entry actions in the frontend preview to prevent accidental entry of real personal or health information.
+- Added sensitive-workspace warnings for patient, appointment, payroll, employee, user, roles, security, backup and finance areas.
+- Improved global search so typing does not rerender the page and steal focus; Enter opens the matching module.
+- Added draft API contract and canonical data-model documents at `docs/API-SPEC.md` and `docs/DATA-MODEL.md`. These are engineering drafts, not deployed services or migrations.
+
 ## Current foundation
 - `Frontend/index.html`: Arabic-first, right-to-left application shell.
 - `Frontend/styles.css`: responsive visual system and layouts.
@@ -88,5 +105,11 @@ The general manager is the initial full-access role. The architecture must suppo
 5. Connect the Website section to the approved published-content API while preserving the approved public website design.
 6. Add automated tests, security review, backup/restore checks, and deployment monitoring.
 
+## Preview and review
+- Open the Vercel preview deployment linked from PR #6 to review the current control center.
+- The app is static HTML/CSS/JavaScript. For a local preview, open `Dashboard/Frontend/index.html` in a browser, or serve `Dashboard/Frontend/` with any static file server.
+- Review the Arabic and English layouts, all six department workspaces, module pages, filters, CSV sample export, CMS draft preview, and mobile navigation.
+- Report requested visual or workflow changes against the preview; do not use sample rows as clinic data.
+
 ## Current status
-Foundation UI created on `feature/control-center-foundation`. Operational functionality and backend integration remain pending.
+The all-pages control center preview is maintained on `feature/control-center-all-pages-preview` and tracked by Draft PR #6. It is a reviewable frontend prototype; operational functionality and backend integration remain pending.

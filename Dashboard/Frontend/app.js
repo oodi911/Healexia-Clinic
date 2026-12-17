@@ -1,402 +1,427 @@
-const departments = {
-  management: {
-    title: "الإدارة", enTitle: "Management", icon: "▣", eyebrow: "MANAGEMENT",
-    description: "متابعة عمليات العيادة وتنظيم الخدمات وتجربة المراجعين وأداء الفروع.",
-    enDescription: "Oversee clinic operations, services, patient experience and branch performance.",
-    color: "sage",
-    modules: [
-      ["إدارة الفروع","إعداد بيانات الفروع والمواقع وساعات العمل.","Branch management","Manage branch details, locations and opening hours.","⌖"],
-      ["المرضى والمراجعين","ملفات المراجعين والبيانات الإدارية مع ضوابط خصوصية صارمة.","Patients & visitors","Patient profiles and administrative records with strict privacy controls.","♙"],
-      ["المواعيد والحجوزات","إدارة المواعيد والطلبات والتأكيد والإلغاء.","Appointments & bookings","Manage appointments, requests, confirmations and cancellations.","▦"],
-      ["الخدمات والتخصصات","تنظيم الخدمات والتخصصات ومدد الجلسات.","Services & specialties","Organize services, specialties and session durations.","✳"],
-      ["تجربة العملاء","متابعة الاستفسارات والملاحظات والشكاوى.","Customer experience","Track enquiries, feedback and complaints.","♡"],
-      ["العمليات اليومية","إجراءات التشغيل وقوائم المتابعة ومؤشرات الأداء.","Daily operations","Operating procedures, follow-up lists and performance indicators.","⌁"]
-    ]
-  },
-  marketing: {
-    title: "التسويق", enTitle: "Marketing", icon: "◈", eyebrow: "MARKETING",
-    description: "تخطيط الحملات التسويقية وإدارة المحتوى والقنوات وتحليل النتائج.",
-    enDescription: "Plan campaigns, manage content and channels, and measure results.",
-    color: "rose",
-    modules: [
-      ["الحملات الإعلانية","تخطيط الحملات والميزانيات والنتائج.","Advertising campaigns","Plan campaigns, budgets and performance.","◈"],
-      ["منصات التواصل","جدولة المحتوى ومتابعة قنوات التواصل.","Social media","Schedule content and manage social channels.","◎"],
-      ["العملاء المحتملون","تسجيل الاستفسارات ومصادر العملاء ومراحل المتابعة.","Leads","Capture enquiries, lead sources and follow-up stages.","♧"],
-      ["العروض والباقات","إدارة العروض والحملات الموسمية والباقات.","Offers & packages","Manage offers, seasonal campaigns and packages.","◇"],
-      ["المحتوى التسويقي","خطة المحتوى والنصوص والمواد الإبداعية.","Marketing content","Content plans, copy and creative assets.","▤"],
-      ["تحليلات التسويق","قياس الوصول والتحويل وتكلفة اكتساب العميل.","Marketing analytics","Measure reach, conversion and customer acquisition cost.","⌁"]
-    ]
-  },
-  finance: {
-    title: "المالية", enTitle: "Finance", icon: "◉", eyebrow: "FINANCE",
-    description: "إدارة الإيرادات والمصروفات والفواتير والتدفقات والتقارير المالية.",
-    enDescription: "Manage revenue, expenses, invoices, cash flow and financial reporting.",
-    color: "gold",
-    modules: [
-      ["الإيرادات","متابعة الإيرادات حسب الخدمة والفرع والفترة.","Revenue","Track revenue by service, branch and period.","↗"],
-      ["المصروفات","تسجيل المصروفات وتصنيفها ومراجعتها.","Expenses","Record, categorize and review expenses.","↘"],
-      ["الفواتير والمدفوعات","الفواتير والتحصيل وحالات الدفع.","Invoices & payments","Invoices, collections and payment status.","▤"],
-      ["الميزانيات","تخطيط الميزانية ومقارنة الفعلي بالمخطط.","Budgets","Plan budgets and compare actuals with forecasts.","▥"],
-      ["الرواتب والمستحقات","مستحقات الموظفين بالتنسيق مع الموارد البشرية.","Payroll & dues","Employee payroll and dues in coordination with HR.","＄"],
-      ["التقارير المالية","تقارير الأداء المالي والتدفقات النقدية.","Financial reports","Financial performance and cash-flow reports.","▦"]
-    ]
-  },
-  hr: {
-    title: "الموارد البشرية", enTitle: "Human Resources", icon: "♧", eyebrow: "HUMAN RESOURCES",
-    description: "إدارة دورة حياة الموظف من التوظيف وحتى تقييم الأداء والمستحقات.",
-    enDescription: "Manage the employee lifecycle from recruitment to performance and payroll.",
-    color: "blue",
-    modules: [
-      ["ملفات الموظفين","البيانات الوظيفية والعقود والمستندات.","Employee records","Employment details, contracts and documents.","♙"],
-      ["التوظيف","الوظائف الشاغرة والمرشحون ومراحل المقابلات.","Recruitment","Vacancies, candidates and interview stages.","⌕"],
-      ["الحضور والانصراف","سجلات الدوام والتأخير وساعات العمل.","Attendance","Attendance records, lateness and working hours.","◷"],
-      ["الإجازات","طلبات الإجازات والأرصدة والاعتمادات.","Leave management","Leave requests, balances and approvals.","▣"],
-      ["الأداء والتقييم","الأهداف والتقييمات وخطط التطوير.","Performance & reviews","Goals, reviews and development plans.","✧"],
-      ["التدريب والتطوير","برامج التدريب والمهارات والشهادات.","Learning & development","Training programs, skills and certifications.","◇"]
-    ]
-  },
-  website: {
-    title: "الموقع الإلكتروني", enTitle: "Website", icon: "◎", eyebrow: "WEBSITE",
-    description: "إدارة الموقع المعتمد ومحتواه وصفحاته وخدماته ووسائل التواصل والحجوزات.",
-    enDescription: "Manage the approved website, pages, services, contact channels and bookings.",
-    color: "sage",
-    modules: [
-      ["محتوى الصفحات","تعديل نصوص وأقسام صفحات الموقع باللغتين.","Page content","Edit website copy and page sections in both languages.","▤"],
-      ["الخدمات والأطباء","إدارة الخدمات والاختصاصيين والملفات التعريفية.","Services & clinicians","Manage services, clinicians and profile information.","✳"],
-      ["الصور والوسائط","إدارة الصور والملفات والمواد البصرية.","Images & media","Manage images, files and visual assets.","▧"],
-      ["الصفحة الرئيسية","إدارة الواجهة الرئيسية والعناوين والأزرار.","Homepage","Manage the homepage, headlines and calls to action.","⌂"],
-      ["طلبات التواصل","متابعة رسائل واستفسارات زوار الموقع.","Contact enquiries","Manage messages and enquiries from website visitors.","✉"],
-      ["إعدادات الظهور وSEO","عناوين الصفحات والوصف ومحركات البحث.","SEO & visibility","Page titles, descriptions and search visibility.","⌕"]
-    ]
-  },
-  technology: {
-    title: "التكنولوجيا", enTitle: "Technology", icon: "⌘", eyebrow: "TECHNOLOGY",
-    description: "إدارة الأنظمة والأجهزة والأمان والصلاحيات والدعم التقني والبنية الرقمية.",
-    enDescription: "Manage systems, devices, security, permissions, technical support and infrastructure.",
-    color: "slate",
-    modules: [
-      ["إدارة المستخدمين","إنشاء الحسابات وتفعيلها وتعطيلها.","User management","Create, activate and deactivate accounts.","♙"],
-      ["الأدوار والصلاحيات","تحديد الوصول حسب الدور والقسم.","Roles & permissions","Control access by role and department.","⚿"],
-      ["الأجهزة والأصول","جرد الأجهزة والتراخيص والأصول التقنية.","Devices & assets","Track devices, licenses and technology assets.","▣"],
-      ["الأمن والحماية","سياسات كلمات المرور والجلسات والحماية.","Security","Password, session and protection policies.","⛨"],
-      ["النسخ الاحتياطي","خطط النسخ والاستعادة والتحقق من سلامتها.","Backups","Backup and recovery plans with integrity checks.","⤓"],
-      ["الدعم الفني","طلبات الدعم والأعطال ومتابعة الحلول.","IT support","Support requests, incidents and resolutions.","⚒"]
-    ]
-  }
+const $ = (id) => document.getElementById(id);
+const iconSet = {management:"▣",marketing:"◈",finance:"◉",hr:"♧",website:"◎",technology:"⌘"};
+const departments = [
+ {id:"management",ar:"الإدارة",en:"Operations",descAr:"إدارة التشغيل اليومي وتجربة المراجعين والفروع والخدمات.",descEn:"Run clinic operations, patient experience, branches and services.",modules:[
+  ["branches","إدارة الفروع","Branch management","بيانات الفروع والمواقع وساعات العمل والطاقة التشغيلية.","Branch details, locations, opening hours and capacity.","⌖"],
+  ["patients","المرضى والمراجعين","Patients & visitors","سجل المراجعين والملفات الإدارية ومتابعة رحلة المراجع.","Patient directory, administrative profiles and journey tracking.","♙"],
+  ["appointments","المواعيد والحجوزات","Appointments","تقويم المواعيد وطلبات الحجز والتأكيد وإعادة الجدولة.","Appointment calendar, booking requests, confirmations and rescheduling.","▦"],
+  ["services","الخدمات والتخصصات","Services & specialties","كتالوج الخدمات والتخصصات ومدد الجلسات والأسعار المعتمدة.","Service catalogue, specialties, session lengths and approved pricing.","✳"],
+  ["experience","تجربة العملاء","Client experience","الاستفسارات والملاحظات والشكاوى وقياس رضا المراجعين.","Enquiries, feedback, complaints and patient satisfaction.","♡"],
+  ["daily","العمليات اليومية","Daily operations","قوائم التشغيل والمتابعة ومؤشرات أداء الفروع.","Operating checklists, follow-ups and branch performance.","⌁"]
+ ]},
+ {id:"marketing",ar:"التسويق",en:"Marketing",descAr:"تخطيط الحملات وإدارة المحتوى والعملاء المحتملين وقياس النتائج.",descEn:"Plan campaigns, manage content and leads, and measure results.",modules:[
+  ["campaigns","الحملات الإعلانية","Campaigns","تخطيط الحملات والقنوات والميزانيات ومراحل التنفيذ.","Campaign planning, channels, budgets and delivery stages.","◈"],
+  ["social","منصات التواصل","Social media","تقويم المحتوى وجدولة المنشورات ومتابعة القنوات.","Content calendar, scheduled posts and channel management.","◎"],
+  ["leads","العملاء المحتملون","Leads & enquiries","إدارة الاستفسارات ومصادر العملاء ومراحل التحويل والمتابعة.","Enquiries, lead sources, conversion stages and follow-ups.","♧"],
+  ["offers","العروض والباقات","Offers & packages","إدارة العروض والباقات وشروطها وفترات سريانها.","Offers, packages, terms and validity periods.","◇"],
+  ["content","المحتوى التسويقي","Marketing content","مكتبة المحتوى والنصوص والمواد الإبداعية والموافقات.","Content library, copy, creative assets and approvals.","▤"],
+  ["marketingAnalytics","تحليلات التسويق","Marketing analytics","تحليل الوصول والتفاعل والتحويل وتكلفة اكتساب العميل.","Reach, engagement, conversion and acquisition analysis.","⌁"]
+ ]},
+ {id:"finance",ar:"المالية",en:"Finance",descAr:"متابعة الإيرادات والمصروفات والفواتير والميزانيات والتقارير.",descEn:"Monitor revenue, expenses, invoices, budgets and reports.",modules:[
+  ["revenue","الإيرادات","Revenue","متابعة الإيرادات حسب الفرع والخدمة والفترة وطريقة الدفع.","Revenue by branch, service, period and payment method.","↗"],
+  ["expenses","المصروفات","Expenses","تسجيل المصروفات وتصنيفها ومراجعتها وربطها بالموافقات.","Expense entry, categorization, review and approvals.","↘"],
+  ["invoices","الفواتير والمدفوعات","Invoices & payments","الفواتير والتحصيل والمدفوعات المستحقة والمتأخرة.","Invoices, collections, due payments and overdue balances.","▤"],
+  ["budgets","الميزانيات","Budgets","تخطيط الميزانيات ومقارنة المصروف الفعلي بالمخطط.","Budget planning and actual-versus-plan tracking.","▥"],
+  ["payroll","الرواتب والمستحقات","Payroll & dues","ملخص الرواتب والاستحقاقات والبدلات والخصومات.","Payroll summaries, dues, allowances and deductions.","＄"],
+  ["financialReports","التقارير المالية","Financial reports","تقارير الأداء المالي والتدفقات النقدية والإقفال.","Financial performance, cash flow and close reports.","▦"]
+ ]},
+ {id:"hr",ar:"الموارد البشرية",en:"Human Resources",descAr:"إدارة الموظفين والتوظيف والحضور والإجازات والتطوير.",descEn:"Manage employees, recruitment, attendance, leave and development.",modules:[
+  ["employees","ملفات الموظفين","Employee records","الملفات الوظيفية والعقود والمستندات والبيانات الأساسية.","Employee profiles, contracts, documents and core information.","♙"],
+  ["recruitment","التوظيف","Recruitment","الوظائف الشاغرة والمرشحون والمقابلات وعروض العمل.","Vacancies, candidates, interviews and offers.","⌕"],
+  ["attendance","الحضور والانصراف","Attendance","سجلات الدوام والتأخير وساعات العمل والورديات.","Attendance, lateness, working hours and shifts.","◷"],
+  ["leave","الإجازات","Leave management","طلبات الإجازات والأرصدة ومسارات الاعتماد.","Leave requests, balances and approval workflows.","▣"],
+  ["performance","الأداء والتقييم","Performance reviews","الأهداف والتقييمات الدورية وخطط التطوير الفردية.","Goals, periodic reviews and individual development plans.","✧"],
+  ["training","التدريب والتطوير","Learning & development","البرامج التدريبية والمهارات والشهادات ومتابعة الإنجاز.","Training programs, skills, certifications and completion.","◇"]
+ ]},
+ {id:"website",ar:"الموقع الإلكتروني",en:"Website",descAr:"إدارة صفحات الموقع ومحتواه وخدماته ووسائل التواصل والظهور.",descEn:"Manage website pages, content, services, enquiries and visibility.",modules:[
+  ["pages","محتوى الصفحات","Page content","تحرير محتوى الصفحات العربية والإنجليزية وإدارة المسودات.","Edit Arabic and English page content and manage drafts.","▤"],
+  ["clinicians","الخدمات والأطباء","Services & clinicians","ملفات الأطباء والتخصصات والخدمات المعروضة للزوار.","Clinician profiles, specialties and public-facing services.","✚"],
+  ["media","الصور والوسائط","Media library","مكتبة الصور والملفات والمواد البصرية المستخدمة بالموقع.","Images, files and visual assets used on the website.","▧"],
+  ["homepage","الصفحة الرئيسية","Homepage","ترتيب أقسام الصفحة الرئيسية والعناوين وأزرار الإجراء.","Homepage sections, headlines and calls to action.","⌂"],
+  ["contacts","طلبات التواصل","Contact enquiries","رسائل الزوار وتصنيفها وحالات الرد والمتابعة.","Visitor messages, categorization, response and follow-up.","✉"],
+  ["seo","إعدادات الظهور وSEO","SEO & visibility","عناوين الصفحات والوصف والروابط وإعدادات الفهرسة.","Page titles, metadata, URLs and indexing settings.","⌕"]
+ ]},
+ {id:"technology",ar:"التكنولوجيا",en:"Technology",descAr:"إدارة المستخدمين والصلاحيات والأجهزة والأمن والدعم التقني.",descEn:"Manage users, permissions, devices, security and IT support.",modules:[
+  ["users","إدارة المستخدمين","User management","حسابات المستخدمين وحالاتها وربطها بالأقسام والأدوار.","User accounts, status, departments and roles.","♙"],
+  ["roles","الأدوار والصلاحيات","Roles & permissions","الأدوار ومصفوفة الصلاحيات ومبدأ أقل وصول لازم.","Roles, permission matrix and least-privilege access.","⚿"],
+  ["assets","الأجهزة والأصول","Devices & assets","سجل الأجهزة والتراخيص والأصول التقنية ومواعيد الصيانة.","Devices, licenses, IT assets and maintenance dates.","▣"],
+  ["security","الأمن والحماية","Security","سياسات الدخول والجلسات ومراجعات الأمان وسجل التنبيهات.","Sign-in policies, sessions, security reviews and alerts.","⛨"],
+  ["backups","النسخ الاحتياطي","Backups & recovery","خطط النسخ الاحتياطي والاستعادة والتحقق من سلامة النسخ.","Backup schedules, recovery plans and integrity checks.","⤓"],
+  ["support","الدعم الفني","IT support","طلبات الدعم والأعطال والأولويات واتفاقيات مستوى الخدمة.","Support tickets, incidents, priorities and service levels.","⚒"]
+ ]}
+];
+let language="ar", activeDept="overview", activeModule=null, globalQuery="", toastTimer=null;
+const demoRows = {
+ management:[["فرع المعادي","القاهرة","نشط","08:00 – 22:00"],["فرع مدينة نصر","القاهرة","نشط","09:00 – 21:00"],["العيادة الأونلاين","رقمي","نشط","طوال اليوم"],["فرع التجمع","القاهرة","قيد التجهيز","قريباً"]],
+ marketing:[["حملة التوعية الصحية","Instagram","قيد التشغيل","18 ديسمبر"],["محتوى التغذية الشتوي","Organic","مجدول","20 ديسمبر"],["حملة التعريف بالخدمات","Meta Ads","مسودة","22 ديسمبر"],["رسائل إعادة التفاعل","Email","قيد المراجعة","24 ديسمبر"]],
+ finance:[["مصروفات تشغيلية","فرع المعادي","قيد المراجعة","EGP 8,400"],["فاتورة خدمات","فرع مدينة نصر","مدفوعة","EGP 12,000"],["مستحق مورد","المشتريات","مستحق","EGP 4,250"],["تسوية شهرية","الإدارة","مسودة","EGP 6,800"]],
+ hr:[["سارة أحمد","أخصائية تغذية","على رأس العمل","دوام كامل"],["مريم خالد","خدمة عملاء","على رأس العمل","دوام كامل"],["عمر محمود","استقبال","إجازة","دوام كامل"],["نور علي","تسويق","فترة تجربة","دوام كامل"]],
+ website:[["الصفحة الرئيسية","AR / EN","منشور","آخر تحديث تجريبي"],["صفحة الخدمات","AR / EN","مسودة","تحتاج مراجعة"],["من نحن","AR / EN","منشور","آخر تحديث تجريبي"],["تواصل معنا","AR / EN","منشور","آخر تحديث تجريبي"]],
+ technology:[["حساب مدير النظام","Admin","نشط","صلاحية كاملة تجريبية"],["جهاز استقبال 01","Windows","سليم","فرع المعادي"],["نسخة احتياطية تجريبية","Storage","مجدولة","—"],["طلب دعم #104","IT Support","مفتوح","أولوية متوسطة"]]
 };
-
-const navButtons = [...document.querySelectorAll("[data-section]")];
-const overviewPanel = document.getElementById("overviewPanel");
-const departmentPanel = document.getElementById("departmentPanel");
-const settingsPanel = document.getElementById("settingsPanel");
-const breadcrumbCurrent = document.getElementById("breadcrumbCurrent");
-const pageTitle = document.getElementById("pageTitle");
-const pageSubtitle = document.getElementById("pageSubtitle");
-const departmentGrid = document.getElementById("departmentGrid");
-const moduleGrid = document.getElementById("moduleGrid");
-let currentSection = "overview";
-let currentLanguage = "ar";
-
-const descriptions = {
-  management: ["إدارة العمليات والمرضى والمواعيد والخدمات.","Operations, patients, appointments and services."],
-  marketing: ["الحملات والمحتوى والقنوات وتحليل الأداء.","Campaigns, content, channels and performance analytics."],
-  finance: ["الإيرادات والمصروفات والفواتير والتقارير.","Revenue, expenses, invoices and reporting."],
-  hr: ["الموظفون والتوظيف والحضور والإجازات.","Employees, recruitment, attendance and leave."],
-  website: ["إدارة الموقع الإلكتروني ومحتواه المنشور.","Manage the website and its published content."],
-  technology: ["الأنظمة والأمن والمستخدمون والبنية التقنية.","Systems, security, users and technical infrastructure."]
+const tableHeaders = {
+ management:["العنصر","الموقع / الفئة","الحالة","التفاصيل"],
+ marketing:["المبادرة","القناة","الحالة","الموعد"],
+ finance:["البند","القسم","الحالة","القيمة"],
+ hr:["الاسم","المسمى / الفريق","الحالة","نوع الدوام"],
+ website:["الصفحة / الأصل","اللغة","حالة النشر","التحديث"],
+ technology:["الأصل / الطلب","النوع","الحالة","التفاصيل"]
 };
-
-const fixedText = {
-  ".workspace-card small":["مساحة العمل","WORKSPACE"],
-  ".workspace-card strong":["هيلكسيا كلينك","Healexia Clinic"],
-  ".nav-label:nth-of-type(1)":["الرئيسية","MAIN"],
-  ".nav-label:nth-of-type(2)":["الإدارات","DEPARTMENTS"],
-  ".nav-label-bottom":["النظام","SYSTEM"],
-  ".nav-item[data-section='overview'] span:nth-child(2)":["نظرة عامة","Overview"],
-  ".nav-item[data-section='management'] span:nth-child(2)":["الإدارة","Management"],
-  ".nav-item[data-section='marketing'] span:nth-child(2)":["التسويق","Marketing"],
-  ".nav-item[data-section='finance'] span:nth-child(2)":["المالية","Finance"],
-  ".nav-item[data-section='hr'] span:nth-child(2)":["الموارد البشرية","Human Resources"],
-  ".nav-item[data-section='website'] span:nth-child(2)":["الموقع الإلكتروني","Website"],
-  ".nav-item[data-section='technology'] span:nth-child(2)":["التكنولوجيا","Technology"],
-  ".nav-item[data-section='settings'] span:nth-child(2)":["الإعدادات والصلاحيات","Settings & permissions"],
-  ".sidebar-footer strong":["مساحة عمل خاصة","Private workspace"],
-  ".sidebar-footer small":["سيتم تفعيل تسجيل الدخول الآمن","Secure sign-in will be enabled"],
-  ".breadcrumb span":["هيلكسيا كلينك","Healexia Clinic"],
-  ".environment":["بيئة تأسيسية","Foundation preview"],
-  ".user-details strong":["المدير العام","General Manager"],
-  "#pageTitle":["مركز التحكم الرئيسي","Control Center"],
-  "#pageSubtitle":["إدارة أعمال هيلكسيا كلينك من مساحة عمل موحّدة.","Manage Healexia Clinic from one unified workspace."],
-  "#todayLabel":["لوحة تأسيسية","Foundation preview"],
-  ".setup-banner strong":["تم تأسيس الهيكل الرئيسي للوحة التحكم","The control center structure is in place"],
-  ".setup-banner p":["الأقسام جاهزة للتطوير. البيانات والعمليات الفعلية ستُفعّل بعد تجهيز الخادم وقاعدة البيانات والصلاحيات الآمنة.","Departments are ready for development. Live data and operations will be enabled after the backend, database and secure permissions are implemented."],
-  ".banner-tag":["المرحلة 1","PHASE 1"],
-  "#siteAnalyticsTitle":["إحصائيات الموقع الإلكتروني","Website analytics"],
-  ".analytics-section:nth-of-type(1) .analytics-heading p:last-child":["مؤشرات أداء الموقع والزوار وطلبات التواصل.","Website performance, visitor and contact enquiry metrics."],
-  ".analytics-section:nth-of-type(1) .data-state":["بانتظار ربط التحليلات","Awaiting analytics connection"],
-  "#controlAnalyticsTitle":["إحصائيات لوحة التحكم","Control center analytics"],
-  ".control-analytics .analytics-heading p:last-child":["المستخدمون والنشاط والمهام والتنبيهات داخل النظام الإداري.","Users, activity, tasks and alerts across the management system."],
-  ".control-analytics .data-state":["بانتظار تفعيل النظام","Awaiting system activation"],
-  ".section-heading .eyebrow":["WORKSPACE OVERVIEW","WORKSPACE OVERVIEW"],
-  ".section-heading h2":["أقسام هيلكسيا","Healexia departments"],
-  ".section-heading p:last-child":["اختر الإدارة التي تريد العمل عليها.","Choose a department to get started."],
-  ".next-steps .surface-heading h3":["مراحل بناء النظام","System delivery roadmap"],
-  ".next-steps .soft-badge":["قيد التنفيذ","In progress"],
-  ".system-summary .surface-heading h3":["حالة التأسيس","Foundation status"],
-  ".milestone:nth-child(1) strong":["تأسيس الهيكل العام","Core structure"],
-  ".milestone:nth-child(1) small":["القائمة الرئيسية والأقسام الستة","Main navigation and six departments"],
-  ".milestone:nth-child(1) em":["مكتمل","Complete"],
-  ".milestone:nth-child(2) strong":["تطوير وحدات كل إدارة","Department modules"],
-  ".milestone:nth-child(2) small":["الشاشات والعمليات وسير العمل","Screens, processes and workflows"],
-  ".milestone:nth-child(2) em":["التالي","Next"],
-  ".milestone:nth-child(3) strong":["تجهيز قاعدة البيانات والخادم","Backend and database"],
-  ".milestone:nth-child(3) small":["تخزين مركزي وربط آمن","Centralized storage and secure integration"],
-  ".milestone:nth-child(3) em":["لاحقاً","Later"],
-  ".milestone:nth-child(4) strong":["تسجيل الدخول والصلاحيات","Authentication and permissions"],
-  ".milestone:nth-child(4) small":["حساب المدير العام ثم حسابات الموظفين","General manager account, followed by staff accounts"],
-  ".milestone:nth-child(4) em":["لاحقاً","Later"],
-  ".summary-row:nth-child(1) span":["الأقسام الرئيسية","Main departments"],
-  ".summary-row:nth-child(2) span":["حسابات المستخدمين","User accounts"],
-  ".summary-row:nth-child(2) strong":["تصميم مبدئي","Planned"],
-  ".summary-row:nth-child(3) span":["ربط الموقع","Website integration"],
-  ".summary-row:nth-child(3) strong":["لم يبدأ","Not started"],
-  ".summary-row:nth-child(4) span":["البيانات التشغيلية","Operational data"],
-  ".summary-row:nth-child(4) strong":["غير مفعّلة","Not active"],
-  ".summary-note":["لا تُدخل بيانات مرضى أو بيانات مالية حقيقية في هذه النسخة التأسيسية.","Do not enter real patient or financial information in this foundation preview."],
-  ".department-intro .soft-badge":["وحدات مخططة","Planned modules"],
-  ".module-toolbar h3":["الوحدات التابعة للقسم","Department modules"],
-  ".module-toolbar p":["هذه الوحدات تمثل نطاق العمل المقترح للقسم.","These modules represent the proposed scope for this department."],
-  ".department-note p":["هذه واجهة تأسيسية وليست نظاماً تشغيلياً بعد. لن يتم حفظ أو عرض بيانات فعلية قبل اكتمال الربط الآمن.","This is a foundation interface, not an operational system. Live data will not be stored or displayed until secure integration is complete."],
-  "#settingsPanel .section-heading h2":["الإعدادات والصلاحيات","Settings & permissions"],
-  "#settingsPanel .section-heading p:last-child":["إعداد بنية المستخدمين والتحكم بالوصول.","Configure users and access control."],
-  ".settings-card:nth-child(1) h3":["حساب المدير العام","General manager account"],
-  ".settings-card:nth-child(1) p":["سيكون أول حساب في النظام بصلاحية كاملة على الأقسام الستة.","The first account will have full access to all six departments."],
-  ".settings-card:nth-child(1) .soft-badge":["إعداد المصادقة لاحقاً","Authentication setup pending"],
-  ".settings-card:nth-child(2) h3":["حسابات الموظفين","Staff accounts"],
-  ".settings-card:nth-child(2) p":["إضافة الموظفين لاحقاً وربط كل مستخدم بقسمه وصلاحياته.","Add staff later and assign each user to a department and permission set."],
-  ".settings-card:nth-child(2) .soft-badge":["مخطط","Planned"],
-  ".settings-card:nth-child(3) h3":["الأدوار والصلاحيات","Roles & permissions"],
-  ".settings-card:nth-child(3) p":["مدير عام، مدير قسم، وموظف بصلاحيات محددة.","General manager, department manager and staff roles with scoped access."],
-  ".settings-card:nth-child(3) .soft-badge":["مخطط","Planned"],
-  ".settings-card:nth-child(4) h3":["سجل التدقيق","Audit log"],
-  ".settings-card:nth-child(4) p":["تسجيل عمليات الدخول والتعديلات والإجراءات الإدارية المهمة.","Record sign-ins, changes and important administrative actions."],
-  ".settings-card:nth-child(4) .soft-badge":["مخطط","Planned"],
-  "#settingsPanel .department-note p":["بيانات الدخول التي زودتنا بها لن تُخزّن في الواجهة أو GitHub. سيتم إعداد الحساب الأول من خلال آلية تهيئة آمنة على الخادم، مع تغيير كلمة المرور المؤقتة قبل الاستخدام الفعلي.","Your supplied login details will not be stored in the interface or GitHub. The first account will be provisioned securely on the server, with a password change required before operational use."],
-  ".main-footer span:last-child":["إصدار تأسيسي — غير متصل ببيانات تشغيلية","Foundation preview — not connected to live operational data"]
+const pageMetrics = {
+ management:[["مواعيد اليوم","—","بانتظار ربط نظام الحجوزات","calendar"],["طلبات بانتظار المتابعة","—","لا توجد بيانات متصلة","inbox"],["الخدمات المنشورة","—","بانتظار ربط الكتالوج","services"],["رضا المراجعين","—","بانتظار ربط الاستبيانات","heart"]],
+ marketing:[["الحملات النشطة","—","بانتظار ربط منصات التسويق","campaign"],["العملاء المحتملون","—","بانتظار ربط صندوق الاستفسارات","users"],["معدل التفاعل","—","بانتظار ربط التحليلات","engagement"],["ميزانية الشهر","—","بانتظار الربط المالي","wallet"]],
+ finance:[["إجمالي الإيرادات","—","بانتظار ربط النظام المالي","wallet"],["المصروفات","—","بانتظار إدخال البيانات","receipt"],["فواتير مستحقة","—","بانتظار ربط الفواتير","invoice"],["صافي التدفق","—","يحسب بعد الربط","trend"]],
+ hr:[["إجمالي الفريق","—","بانتظار ربط ملفات الموظفين","users"],["الحضور اليوم","—","بانتظار ربط نظام الدوام","check"],["طلبات الإجازة","—","بانتظار ربط سير الاعتماد","calendar"],["وظائف مفتوحة","—","بانتظار ربط التوظيف","briefcase"]],
+ website:[["الصفحات المنشورة","—","بانتظار ربط CMS","web"],["مسودات قيد المراجعة","—","بانتظار ربط سير النشر","draft"],["طلبات التواصل","—","بانتظار ربط صندوق الرسائل","mail"],["صحة SEO","—","بانتظار فحص فعلي","search"]],
+ technology:[["حسابات المستخدمين","—","بانتظار المصادقة","users"],["الأجهزة المسجلة","—","بانتظار سجل الأصول","device"],["التنبيهات الأمنية","—","بانتظار نظام المراقبة","shield"],["حالة النسخ الاحتياطي","—","غير متصل","backup"]]
 };
-
-function applyFixedText() {
-  Object.entries(fixedText).forEach(([selector, values]) => {
-    const node = document.querySelector(selector);
-    if (node) node.textContent = values[currentLanguage === "ar" ? 0 : 1];
-  });
-  const statLabels = currentLanguage === "ar"
-    ? [["زيارات الموقع","بانتظار مصدر البيانات"],["الزوار الفريدون","بانتظار مصدر البيانات"],["طلبات التواصل","بانتظار ربط النماذج"],["معدل التحويل","يُحسب بعد الربط"],["المستخدمون النشطون","بعد تفعيل الحسابات"],["الجلسات الحالية","بعد تفعيل تسجيل الدخول"],["العمليات المنفذة","بعد تفعيل سجل النشاط"],["المهام والتنبيهات المفتوحة","بعد تفعيل وحدات العمل"]]
-    : [["Website visits","Awaiting data source"],["Unique visitors","Awaiting data source"],["Contact enquiries","Awaiting form integration"],["Conversion rate","Calculated after integration"],["Active users","After accounts are enabled"],["Current sessions","After sign-in is enabled"],["Actions performed","After activity logging is enabled"],["Open tasks & alerts","After work modules are enabled"]];
-  document.querySelectorAll(".metric-card").forEach((card, i) => {
-    card.querySelector("small").textContent = statLabels[i][0];
-    card.querySelector("em").textContent = statLabels[i][1];
-  });
-  document.querySelectorAll(".analytics-section .eyebrow").forEach((node, i) => {
-    node.textContent = currentLanguage === "ar"
-      ? (i === 0 ? "WEBSITE ANALYTICS" : "CONTROL CENTER ANALYTICS")
-      : (i === 0 ? "WEBSITE ANALYTICS" : "CONTROL CENTER ANALYTICS");
-  });
-  document.querySelectorAll(".nav-label").forEach((node, i) => {
-    const ar = ["الرئيسية","الإدارات","النظام"];
-    const en = ["MAIN","DEPARTMENTS","SYSTEM"];
-    node.textContent = currentLanguage === "ar" ? ar[i] : en[i];
-  });
-  const toggle = document.getElementById("languageToggle");
-  toggle.textContent = currentLanguage === "ar" ? "EN" : "عربي";
-  toggle.setAttribute("aria-label", currentLanguage === "ar" ? "Switch language to English" : "التبديل إلى اللغة العربية");
-  document.documentElement.lang = currentLanguage;
-  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
-  document.body.dir = document.documentElement.dir;
-  const search = document.getElementById("moduleSearch");
-  search.placeholder = currentLanguage === "ar" ? "ابحث عن وحدة..." : "Search modules...";
-  search.setAttribute("aria-label", search.placeholder);
+const activities = {
+ management:[["تم تحديث ساعات عمل فرع المعادي","قبل 18 دقيقة","✓"],["طلب حجز جديد بانتظار المراجعة","قبل 42 دقيقة","＋"],["تمت مراجعة قائمة الخدمات","أمس","↗"]],
+ marketing:[["تمت جدولة منشور توعوي","قبل 25 دقيقة","◈"],["تم تحديث مرحلة عميل محتمل","قبل ساعة","↗"],["مسودة حملة جديدة قيد المراجعة","أمس","＋"]],
+ finance:[["تم إنشاء مسودة مصروف تشغيلي","قبل 35 دقيقة","＋"],["فاتورة تجريبية تم تغيير حالتها","قبل ساعتين","↗"],["تم إعداد تقرير شهري تجريبي","أمس","▤"]],
+ hr:[["تم تسجيل حضور تجريبي","قبل 12 دقيقة","✓"],["طلب إجازة بانتظار الاعتماد","قبل 50 دقيقة","◷"],["تم تحديث ملف موظف تجريبي","أمس","↗"]],
+ website:[["تم حفظ مسودة الصفحة الرئيسية","قبل 20 دقيقة","▤"],["طلب تواصل جديد في صندوق العرض","قبل ساعة","✉"],["تم تحديث وصف صفحة الخدمات","أمس","↗"]],
+ technology:[["تمت مراجعة صلاحيات دور تجريبي","قبل 15 دقيقة","⚿"],["طلب دعم فني جديد","قبل 48 دقيقة","⚒"],["تم تسجيل أصل تقني تجريبي","أمس","▣"]]
+};
+const websiteDraftState={
+ pages:{ar:{title:"عنوان الصفحة بالعربية",description:"اكتب وصف الصفحة العربية هنا."},en:{title:"Page title in English",description:"Write the English page summary here."}},
+ homepage:{ar:{title:"عنوان رئيسي للصفحة الرئيسية",description:"رسالة تعريفية قصيرة تعكس هوية هيلكسيا."},en:{title:"Homepage headline",description:"A concise message that reflects the Healexia brand."}}
+};
+const t = (ar,en) => language==="ar" ? ar : en;
+const esc = (v) => String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dept = (id) => departments.find(d=>d.id===id);
+const moduleById = (id) => { for(const d of departments){const m=d.modules.find(x=>x[0]===id);if(m)return {dept:d,module:m};} return null; };
+function toast(message){const node=$("toastRegion");node.textContent=message;node.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2600);}
+function navMarkup(){
+ const labels={overview:t("نظرة عامة","Overview"),management:t("الإدارة","Operations"),marketing:t("التسويق","Marketing"),finance:t("المالية","Finance"),hr:t("الموارد البشرية","Human Resources"),website:t("الموقع الإلكتروني","Website"),technology:t("التكنولوجيا","Technology")};
+ return `<p class="nav-label">${t("مساحة العمل","WORKSPACE")}</p><button class="nav-item ${activeDept==="overview"?"active":""}" data-go="overview"><span class="nav-icon">▦</span><span>${labels.overview}</span></button><p class="nav-label nav-label-departments">${t("الإدارات الرئيسية","DEPARTMENTS")}</p>`+
+ departments.map(d=>`<div class="nav-group"><button class="nav-item nav-department ${activeDept===d.id?"active":""}" data-go="${d.id}"><span class="nav-icon">${iconSet[d.id]}</span><span>${language==="ar"?d.ar:d.en}</span><small>${String(d.modules.length).padStart(2,"0")}</small></button><div class="nav-branches">${d.modules.map(m=>`<button class="nav-subitem ${activeModule===m[0]?"active":""}" data-module="${m[0]}"><i></i><span>${language==="ar"?m[1]:m[2]}</span></button>`).join("")}</div></div>`).join("")+
+ `<p class="nav-label nav-label-bottom">${t("النظام","SYSTEM")}</p><button class="nav-item" data-go="settings"><span class="nav-icon">⚙</span><span>${t("الإعدادات والصلاحيات","Settings & access")}</span></button>`;
+}
+function renderNav(){$("primaryNav").innerHTML=navMarkup();}
+function shellTitle(title,sub,eyebrow){return `<div class="page-heading"><div><div class="breadcrumbs"><span>HEALEXIA CLINIC OS</span><b>/</b><span>${esc(eyebrow)}</span></div><h1>${title}</h1><p>${sub}</p></div><div class="heading-actions"><span class="sample-tag">✳ ${t("بيانات عيادة تجريبية · للعرض فقط","Sample clinic data · visual preview")}</span><button class="secondary-button" data-action="date">◷ ${t("هذا الشهر","This month")}⌄</button></div></div>`;}
+function metricCard(item,index){return `<article class="metric-card metric-${index}"><div class="metric-top"><span>${item[0]}</span><i>${["↗","◷","▤","✧"][index]}</i></div><strong>${item[1]}</strong><small><span>${item[2]}</span></small><div class="metric-source-note"><i></i>${t("مصدر البيانات غير متصل","Data source not connected")}</div></article>`;}
+function chartMarkup(title,sub){
+ return `<article class="glass-panel chart-panel"><div class="panel-heading"><div><h3>${title}</h3><p>${sub}</p></div><span class="soft-badge">${t("بانتظار البيانات","Awaiting data")}</span></div><div class="chart-empty-state"><span>⌁</span><strong>${t("لا توجد بيانات كافية لعرض اتجاه موثوق","Not enough data to show a reliable trend")}</strong><p>${t("سيظهر الرسم تلقائياً بعد ربط مصدر البيانات وتوفر سجلات للفترة المحددة.","The chart will appear once a data source is connected and records are available for the selected period.")}</p></div></article>`;
+}
+function rowsFor(id){return (demoRows[id]||demoRows.management).map(r=>r.slice());}
+const tableHeadersEn={management:["Item","Location / category","Status","Details"],marketing:["Initiative","Channel","Status","Schedule"],finance:["Item","Department","Status","Value"],hr:["Name","Role / team","Status","Work type"],website:["Page / asset","Language","Publish status","Updated"],technology:["Asset / request","Type","Status","Details"]};
+const demoRowsEn={
+ management:[["Maadi branch","Cairo","Active","08:00 – 22:00"],["Nasr City branch","Cairo","Active","09:00 – 21:00"],["Online clinic","Digital","Active","All day"],["New Cairo branch","Cairo","In setup","Coming soon"]],
+ marketing:[["Health awareness campaign","Instagram","Running","18 Dec"],["Winter nutrition content","Organic","Scheduled","20 Dec"],["Service introduction campaign","Meta Ads","Draft","22 Dec"],["Re-engagement messages","Email","In review","24 Dec"]],
+ finance:[["Operating expenses","Maadi branch","In review","EGP 8,400"],["Service invoice","Nasr City","Paid","EGP 12,000"],["Supplier payable","Purchasing","Due","EGP 4,250"],["Monthly settlement","Management","Draft","EGP 6,800"]],
+ hr:[["Sara Ahmed","Nutritionist","Active","Full-time"],["Mariam Khaled","Client services","Active","Full-time"],["Omar Mahmoud","Reception","On leave","Full-time"],["Nour Ali","Marketing","Probation","Full-time"]],
+ website:[["Homepage","AR / EN","Published","Demo update"],["Services page","AR / EN","Draft","Review needed"],["About us","AR / EN","Published","Demo update"],["Contact us","AR / EN","Published","Demo update"]],
+ technology:[["System admin account","Admin","Active","Demo full access"],["Reception device 01","Windows","Healthy","Maadi branch"],["Demo backup","Storage","Scheduled","—"],["Support ticket #104","IT Support","Open","Medium priority"]]
+};
+function tableMarkup(id,compact=false){
+ const heads=language==="ar"?(tableHeaders[id]||tableHeaders.management):(tableHeadersEn[id]||tableHeadersEn.management), rows=language==="ar"?rowsFor(id):(demoRowsEn[id]||demoRowsEn.management);
+ const statuses=[...new Set(rows.map(r=>r[2]))];
+ return `<article class="glass-panel table-panel"><div class="panel-heading"><div><h3>${t("آخر السجلات","Recent records")}</h3><p>${t("بيانات تجريبية لتوضيح شكل الجدول والتفاعل.","Sample records to demonstrate layout and interactions.")}</p></div><button class="text-button" data-action="view-all">${t("عرض الكل","View all")} ←</button></div><div class="table-tools"><label class="table-search">⌕ <input type="search" placeholder="${t("ابحث في السجلات...","Search records...")}" aria-label="${t("ابحث في سجلات القسم","Search department records")}" data-table-search></label><select class="table-filter" data-table-status-filter aria-label="${t("تصفية حسب الحالة","Filter by status")}"><option value="">${t("كل الحالات","All statuses")}</option>${statuses.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select><button class="secondary-button" data-action="export">↓ ${t("تصدير CSV","Export CSV")}</button></div><div class="table-scroll"><table><thead><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-status="${esc(r[2])}">${r.map((cell,j)=>`<td>${j===0?`<strong>${esc(cell)}</strong>`:j===2?`<span class="status-chip status-${i%3}">${esc(cell)}</span>`:esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="table-foot"><span>${t("بيانات تجريبية غير محفوظة","Sample data · not persisted")}</span><span data-visible-count>${rows.length} / ${rows.length}</span></div></article>`;
+}
+function activityMarkup(id){
+ const items=activities[id]||activities.management;
+ const itemsEn={
+ management:[["Maadi branch opening hours updated","18 minutes ago","✓"],["New booking request awaiting review","42 minutes ago","＋"],["Service catalogue reviewed","Yesterday","↗"]],
+ marketing:[["Health education post scheduled","25 minutes ago","◈"],["Lead stage updated","1 hour ago","↗"],["New campaign draft awaiting review","Yesterday","＋"]],
+ finance:[["Demo operating expense draft created","35 minutes ago","＋"],["Demo invoice status changed","2 hours ago","↗"],["Demo monthly report prepared","Yesterday","▤"]],
+ hr:[["Demo attendance recorded","12 minutes ago","✓"],["Leave request awaiting approval","50 minutes ago","◷"],["Demo employee profile updated","Yesterday","↗"]],
+ website:[["Homepage draft saved","20 minutes ago","▤"],["New visitor enquiry in demo inbox","1 hour ago","✉"],["Services page description updated","Yesterday","↗"]],
+ technology:[["Demo role permissions reviewed","15 minutes ago","⚿"],["New IT support request","48 minutes ago","⚒"],["Demo IT asset registered","Yesterday","▣"]]
+ }[id]||[];
+ const visibleItems=language==="ar"?items:itemsEn;
+ return `<article class="glass-panel activity-panel"><div class="panel-heading"><div><h3>${t("آخر النشاطات","Recent activity")}</h3><p>${t("سجل توضيحي للتفاعلات داخل القسم","Illustrative department activity feed")}</p></div><span class="live-label"><i></i>${t("تجريبي","DEMO")}</span></div><div class="activity-list">${visibleItems.map(a=>`<div class="activity-row"><span class="activity-icon">${a[2]}</span><div><strong>${a[0]}</strong><small>${a[1]}</small></div><b>•••</b></div>`).join("")}</div></article>`;
+}
+function departmentHome(id){
+ const d=dept(id), m=pageMetrics[id];
+ const actions=d.modules.slice(0,4).map(x=>`<button class="quick-tile" data-module="${x[0]}"><span>${x[5]}</span><strong>${language==="ar"?x[1]:x[2]}</strong><i>↖</i></button>`).join("");
+ return shellTitle(language==="ar"?d.ar:d.en,language==="ar"?d.descAr:d.descEn,language==="ar"?d.ar:d.en)+
+ `<div class="department-banner glass-panel"><div class="department-banner-icon">${iconSet[id]}</div><div><span class="eyebrow">${t("لوحة القسم","DEPARTMENT OVERVIEW")}</span><h2>${t("مرحباً بك في","Welcome to ")}${language==="ar"?d.ar:d.en}</h2><p>${t("هذه مساحة العمل الرئيسية للقسم، ومنها تصل إلى وحداته ومتابعاته.","Your department workspace: access modules, tasks and updates from here.")}</p></div><span class="banner-side-note">${t("6 وحدات متاحة","6 modules available")}</span></div>
+ <div class="metrics-grid">${m.map(metricCard).join("")}</div>
+ <div class="content-grid-main">${chartMarkup(t("مؤشر النشاط","Activity overview"),t("اتجاه توضيحي لأغراض المعاينة فقط","Illustrative trend for preview only"))}${activityMarkup(id)}</div>
+ <section class="quick-section"><div class="section-title"><div><span class="eyebrow">${t("الوصول السريع","QUICK ACCESS")}</span><h2>${t("وحدات القسم","Department modules")}</h2></div><span>${t("اختر وحدة لفتح صفحتها","Select a module to open its page")}</span></div><div class="quick-grid">${actions}</div></section>${tableMarkup(id)}`;
 }
 
-function renderDepartmentSubmenus() {
-  Object.entries(departments).forEach(([key, item]) => {
-    const trigger = document.querySelector(`.nav-item[data-section="${key}"]`);
-    if (!trigger) return;
-    let menu = document.getElementById(`submenu-${key}`);
-    if (!menu) {
-      menu = document.createElement("div");
-      menu.className = "nav-submenu";
-      menu.id = `submenu-${key}`;
-      menu.setAttribute("role", "group");
-      trigger.insertAdjacentElement("afterend", menu);
-    }
-    menu.setAttribute("aria-label", currentLanguage === "ar" ? item.title : item.enTitle);
-    menu.innerHTML = item.modules.map((module, index) => `
-      <button type="button" class="nav-subitem" data-subsection="${key}" data-module-index="${index}">
-        <span class="nav-subitem-dot"></span>
-        <span>${currentLanguage === "ar" ? module[0] : module[2]}</span>
-      </button>`).join("");
-  });
+const moduleBlueprints = {
+ branches:{kind:"locations",action:["إضافة فرع","Add branch"],stats:[["الفروع المسجلة","Registered branches","04"],["فروع تعمل","Operating branches","03"],["متوسط ساعات العمل","Avg. opening hours","12h"],["فرع قيد التجهيز","In setup","01"]],cols:["اسم الفرع","المنطقة","ساعات العمل","الحالة"],colsEn:["Branch","Area","Opening hours","Status"],rows:[["فرع المعادي","المعادي، القاهرة","08:00–22:00","نشط"],["فرع مدينة نصر","مدينة نصر، القاهرة","09:00–21:00","نشط"],["العيادة الأونلاين","خدمات رقمية","طوال اليوم","نشط"],["فرع التجمع","القاهرة الجديدة","قيد الإعداد","تجهيز"]],rowsEn:[["Maadi branch","Maadi, Cairo","08:00–22:00","Active"],["Nasr City branch","Nasr City, Cairo","09:00–21:00","Active"],["Online clinic","Digital services","24 hours","Active"],["New Cairo branch","New Cairo","In setup","Setup"]],side:["جاهزية الفروع","Branch readiness"],sideItems:[["التراخيص","Licenses","مراجعة سنوية","Annual review"],["المرافق","Facilities","قائمة الفحص اليومية","Daily checklist"],["ساعات العمل","Working hours","محدّثة تجريبياً","Demo updated"]],chart:["توزيع الطاقة التشغيلية","Operating capacity"],actionFields:["اسم الفرع","Branch name"]},
+ patients:{kind:"directory",action:["إضافة ملف مراجع","Add patient profile"],stats:[["إجمالي الملفات","Patient profiles","—"],["مراجعات اليوم","Visits today","—"],["متابعات مطلوبة","Follow-ups due","—"],["ملفات غير مكتملة","Incomplete profiles","—"]],cols:["رقم الملف","اسم المراجع","آخر زيارة","حالة المتابعة"],colsEn:["Record ID","Patient name","Last visit","Follow-up"],rows:[["HX-0001","مراجع تجريبي 01","—","بانتظار الربط"],["HX-0002","مراجع تجريبي 02","—","بانتظار الربط"]],rowsEn:[["HX-0001","Demo patient 01","—","Awaiting integration"],["HX-0002","Demo patient 02","—","Awaiting integration"]],side:["خصوصية الملفات","Record privacy"],sideItems:[["صلاحية الوصول","Access control","تُحدد على الخادم","Server-enforced"],["الموافقة","Consent","مطلوبة قبل الاستخدام","Required before use"],["سجل الاطلاع","Access log","غير مفعّل","Not enabled"]],chart:["رحلة المراجع","Patient journey"],actionFields:["اسم المراجع التجريبي","Demo patient name"],warning:"لا تستخدم هذه الصفحة لإدخال أو تخزين بيانات مرضى حقيقية."},
+ appointments:{kind:"calendar",action:["حجز موعد تجريبي","Add demo appointment"],stats:[["مواعيد اليوم","Today's appointments","—"],["بانتظار التأكيد","Awaiting confirmation","—"],["تم التأكيد","Confirmed","—"],["إعادة جدولة","Rescheduling","—"]],cols:["الوقت","المراجع التجريبي","الخدمة","الحالة"],colsEn:["Time","Demo visitor","Service","Status"],rows:[["09:00","مراجع تجريبي 01","استشارة أولية","بانتظار الربط"],["10:30","مراجع تجريبي 02","متابعة","بانتظار الربط"],["12:00","مراجع تجريبي 03","جلسة تقييم","بانتظار الربط"]],rowsEn:[["09:00","Demo visitor 01","Initial consultation","Awaiting integration"],["10:30","Demo visitor 02","Follow-up","Awaiting integration"],["12:00","Demo visitor 03","Assessment session","Awaiting integration"]],side:["حالة جدول المواعيد","Appointment desk"],sideItems:[["طلبات جديدة","New requests","—"],["تأكيدات مطلوبة","Confirmations due","—"],["إلغاءات","Cancellations","—"]],chart:["جدول اليوم","Today's schedule"],actionFields:["اسم وصفي تجريبي للموعد","Demo appointment label"],warning:"لا توجد حجوزات فعلية متصلة بهذا التقويم."},
+ services:{kind:"catalog",action:["إضافة خدمة","Add service"],stats:[["الخدمات المنشورة","Published services","—"],["التخصصات","Specialties","—"],["متوسط مدة الجلسة","Average duration","—"],["تحتاج مراجعة","Needs review","—"]],cols:["اسم الخدمة","التخصص","المدة","حالة النشر"],colsEn:["Service","Specialty","Duration","Publishing"],rows:[["استشارة أولية","استشارات","30 دقيقة","مسودة"],["جلسة متابعة","متابعة","20 دقيقة","مسودة"],["تقييم شامل","تقييم","45 دقيقة","مسودة"]],rowsEn:[["Initial consultation","Consultations","30 min","Draft"],["Follow-up session","Follow-up","20 min","Draft"],["Comprehensive assessment","Assessment","45 min","Draft"]],side:["ضوابط كتالوج الخدمات","Service catalogue checks"],sideItems:[["اعتماد الوصف","Description approval","مطلوب","Required"],["مراجعة السعر","Price review","قبل النشر","Before publishing"],["ربط المواعيد","Booking link","غير متصل","Not connected"]],chart:["توزيع الخدمات حسب التخصص","Services by specialty"],actionFields:["اسم الخدمة","Service name"]},
+ experience:{kind:"feedback",action:["تسجيل ملاحظة تجريبية","Add demo feedback"],stats:[["ملاحظات مفتوحة","Open feedback","—"],["شكاوى قيد المتابعة","Complaints in progress","—"],["وقت الاستجابة","Response time","—"],["مؤشر الرضا","Satisfaction","—"]],cols:["مرجع","نوع الملاحظة","القناة","الحالة"],colsEn:["Reference","Feedback type","Channel","Status"],rows:[["FB-001","اقتراح","استقبال","جديد"],["FB-002","استفسار","الموقع","قيد المتابعة"],["FB-003","شكوى","هاتف","مراجعة"]],rowsEn:[["FB-001","Suggestion","Reception","New"],["FB-002","Enquiry","Website","In progress"],["FB-003","Complaint","Phone","Review"]],side:["مسار معالجة الملاحظات","Feedback workflow"],sideItems:[["استلام","Received","تسجيل وتصنيف","Log and classify"],["مراجعة","Review","تحديد المسؤول","Assign owner"],["إغلاق","Resolution","توثيق الحل","Document resolution"]],chart:["تصنيف الملاحظات","Feedback categories"],actionFields:["وصف مختصر للملاحظة","Short feedback summary"]},
+ daily:{kind:"checklist",action:["إضافة مهمة تشغيلية","Add operations task"],stats:[["قوائم اليوم","Today's checklists","—"],["مهام مكتملة","Completed tasks","—"],["مهام متأخرة","Overdue tasks","—"],["ملاحظات سلامة","Safety notes","—"]],cols:["المهمة","المسؤول","التكرار","الحالة"],colsEn:["Task","Owner","Frequency","Status"],rows:[["فحص الاستقبال","مشرف الفرع","يومي","مجدول"],["مراجعة جاهزية الغرف","مسؤول التشغيل","يومي","مجدول"],["فحص المخزون","مسؤول المخزون","أسبوعي","مجدول"]],rowsEn:[["Reception check","Branch supervisor","Daily","Scheduled"],["Room readiness","Operations lead","Daily","Scheduled"],["Stock check","Inventory lead","Weekly","Scheduled"]],side:["قائمة بداية اليوم","Opening checklist"],sideItems:[["الاستقبال","Reception","مراجعة","Review"],["الغرف","Rooms","مراجعة","Review"],["المخزون","Inventory","مراجعة","Review"]],chart:["إنجاز قائمة التشغيل","Checklist completion"],actionFields:["عنوان المهمة","Task title"]},
+ campaigns:{kind:"campaign",action:["إنشاء حملة","Create campaign"],stats:[["الحملات النشطة","Active campaigns","—"],["قيد المراجعة","In review","—"],["إجمالي الإنفاق","Total spend","—"],["التحويلات","Conversions","—"]],cols:["اسم الحملة","القناة","الميزانية المخططة","الحالة"],colsEn:["Campaign","Channel","Planned budget","Status"],rows:[["التوعية بالخدمات","Meta","—","مسودة"],["محتوى تثقيفي","Organic","—","مراجعة"],["تعريف بالعيادة","Search","—","مجدولة"]],rowsEn:[["Service awareness","Meta","—","Draft"],["Educational content","Organic","—","Review"],["Clinic introduction","Search","—","Scheduled"]],side:["مراحل الحملة","Campaign stages"],sideItems:[["التخطيط","Planning","الجمهور والهدف","Audience and goal"],["الإنتاج","Production","المحتوى والتصميم","Creative and copy"],["الإطلاق","Launch","الميزانية والتتبع","Budget and tracking"]],chart:["أداء الحملات","Campaign performance"],actionFields:["اسم الحملة","Campaign name"]},
+ social:{kind:"calendar",action:["جدولة منشور","Schedule post"],stats:[["منشورات مجدولة","Scheduled posts","—"],["بانتظار الموافقة","Awaiting approval","—"],["القنوات النشطة","Active channels","—"],["تفاعل المنشورات","Post engagement","—"]],cols:["المحتوى","القناة","موعد النشر","الحالة"],colsEn:["Content","Channel","Publish date","Status"],rows:[["نصيحة صحية أسبوعية","Instagram","20 ديسمبر","مجدول"],["تعريف بخدمة","Facebook","22 ديسمبر","مسودة"],["سؤال تفاعلي","Instagram","24 ديسمبر","مراجعة"]],rowsEn:[["Weekly wellness tip","Instagram","20 Dec","Scheduled"],["Service introduction","Facebook","22 Dec","Draft"],["Engagement question","Instagram","24 Dec","Review"]],side:["تقويم النشر","Publishing calendar"],sideItems:[["هذا الأسبوع","This week","3 منشورات","3 posts"],["الأصول المعتمدة","Approved assets","بحاجة ربط","Integration needed"],["موافقة المحتوى","Content approval","مطلوبة","Required"]],chart:["توزيع المحتوى حسب القناة","Content by channel"],actionFields:["عنوان المنشور","Post title"]},
+ leads:{kind:"pipeline",action:["إضافة عميل محتمل","Add lead"],stats:[["عملاء محتملون جدد","New leads","—"],["تحتاج اتصالاً","Needs contact","—"],["مواعيد متابعة","Follow-ups","—"],["تحويلات ناجحة","Conversions","—"]],cols:["العميل التجريبي","مصدر الاستفسار","مرحلة المتابعة","المسؤول"],colsEn:["Demo lead","Source","Pipeline stage","Owner"],rows:[["عميل تجريبي 01","الموقع","جديد","فريق الاستقبال"],["عميل تجريبي 02","Instagram","تم التواصل","فريق التسويق"],["عميل تجريبي 03","إحالة","متابعة","الإدارة"]],rowsEn:[["Demo lead 01","Website","New","Reception"],["Demo lead 02","Instagram","Contacted","Marketing"],["Demo lead 03","Referral","Follow-up","Operations"]],side:["مراحل مسار العميل","Lead pipeline"],sideItems:[["جديد","New","استلام الاستفسار","Capture enquiry"],["تم التواصل","Contacted","تحديد الاحتياج","Qualify need"],["متابعة","Follow-up","موعد الإجراء التالي","Next action date"]],chart:["مصادر العملاء المحتملين","Lead sources"],actionFields:["اسم أو رمز العميل التجريبي","Demo lead name or code"]},
+ offers:{kind:"pricing",action:["إنشاء عرض","Create offer"],stats:[["العروض السارية","Active offers","—"],["باقات متاحة","Available packages","—"],["تنتهي قريباً","Expiring soon","—"],["استخدامات العرض","Offer redemptions","—"]],cols:["اسم العرض","نوع العرض","فترة السريان","الحالة"],colsEn:["Offer","Offer type","Validity","Status"],rows:[["باقة بداية العناية","باقة","تحدد لاحقاً","مسودة"],["عرض موسمي","خصم","تحدد لاحقاً","مراجعة"],["جلسة تقييم","خدمة","تحدد لاحقاً","مسودة"]],rowsEn:[["Care starter package","Package","To be set","Draft"],["Seasonal offer","Discount","To be set","Review"],["Assessment session","Service","To be set","Draft"]],side:["مراجعة شروط العرض","Offer compliance"],sideItems:[["تاريخ الانتهاء","Expiry date","مطلوب","Required"],["الشروط والأحكام","Terms","مطلوبة","Required"],["اعتماد الإدارة","Management approval","قبل النشر","Before publishing"]],chart:["مزيج العروض والباقات","Offer mix"],actionFields:["اسم العرض أو الباقة","Offer or package name"]},
+ content:{kind:"editorial",action:["إنشاء محتوى","Create content"],stats:[["عناصر المحتوى","Content items","—"],["مسودات","Drafts","—"],["بانتظار الموافقة","Awaiting approval","—"],["جاهز للنشر","Ready to publish","—"]],cols:["عنوان المحتوى","نوع الأصل","اللغة","حالة المراجعة"],colsEn:["Content title","Asset type","Language","Review status"],rows:[["مقال توعوي","مقال","AR","مسودة"],["نص منشور","منشور","AR / EN","مراجعة"],["وصف خدمة","صفحة ويب","AR / EN","اعتماد"]],rowsEn:[["Educational article","Article","EN","Draft"],["Social caption","Post","AR / EN","Review"],["Service description","Web page","AR / EN","Approval"]],side:["سير اعتماد المحتوى","Content approval"],sideItems:[["كاتب المحتوى","Content owner","تعيين مسؤول","Assign owner"],["المراجعة الطبية","Clinical review","حسب نوع المحتوى","As required"],["اعتماد النشر","Publishing approval","قبل الإتاحة","Before release"]],chart:["مكتبة المحتوى حسب النوع","Content library by type"],actionFields:["عنوان المحتوى","Content title"]},
+ marketingAnalytics:{kind:"analytics",action:["إنشاء تقرير","Create report"],stats:[["الوصول","Reach","—"],["التفاعل","Engagement","—"],["العملاء المحتملون","Leads","—"],["تكلفة الاكتساب","Acquisition cost","—"]],cols:["القناة","الوصول","التفاعل","التحويل"],colsEn:["Channel","Reach","Engagement","Conversion"],rows:[["Instagram","—","—","—"],["Facebook","—","—","—"],["Search","—","—","—"]],rowsEn:[["Instagram","—","—","—"],["Facebook","—","—","—"],["Search","—","—","—"]],side:["تعريفات المؤشرات","Metric definitions"],sideItems:[["الوصول","Reach","عدد مرات الظهور","Impressions / reach"],["التحويل","Conversion","إجراء مستهدف مكتمل","Completed target action"],["تكلفة الاكتساب","Acquisition cost","الإنفاق ÷ العملاء الجدد","Spend ÷ new customers"]],chart:["قنوات الأداء التسويقي","Marketing channel mix"],actionFields:["اسم التقرير","Report name"]},
+ revenue:{kind:"ledger",action:["تسجيل إيراد تجريبي","Add demo revenue"],stats:[["إجمالي الإيرادات","Gross revenue","—"],["إيرادات الخدمات","Service revenue","—"],["إيرادات حسب الفرع","By branch","—"],["تسويات معلقة","Pending reconciliation","—"]],cols:["مرجع العملية","الفرع","طريقة الدفع","القيمة"],colsEn:["Transaction ref","Branch","Payment method","Amount"],rows:[["REV-DEMO-01","المعادي","غير محدد","—"],["REV-DEMO-02","مدينة نصر","غير محدد","—"],["REV-DEMO-03","أونلاين","غير محدد","—"]],rowsEn:[["REV-DEMO-01","Maadi","Not set","—"],["REV-DEMO-02","Nasr City","Not set","—"],["REV-DEMO-03","Online","Not set","—"]],side:["مطابقة الإيرادات","Revenue reconciliation"],sideItems:[["مصدر العملية","Source record","يتطلب ربط الحجوزات","Booking integration"],["طريقة الدفع","Payment method","غير متصلة","Not connected"],["الإقفال","Period close","غير مفعّل","Not enabled"]],chart:["الإيرادات حسب الفترة","Revenue by period"],actionFields:["مرجع الإيراد التجريبي","Demo revenue reference"],warning:"لا تمثل هذه الشاشة سجلاً محاسبياً أو مبالغ محصلة حقيقية."},
+ expenses:{kind:"ledger",action:["إضافة مصروف","Add expense"],stats:[["إجمالي المصروفات","Total expenses","—"],["بانتظار الموافقة","Awaiting approval","—"],["مصروفات متكررة","Recurring expenses","—"],["مستندات ناقصة","Missing documents","—"]],cols:["بند المصروف","التصنيف","الفرع","المبلغ"],colsEn:["Expense item","Category","Branch","Amount"],rows:[["مستلزمات تشغيل","مستلزمات","المعادي","—"],["خدمات مرافق","مرافق","مدينة نصر","—"],["صيانة دورية","صيانة","كل الفروع","—"]],rowsEn:[["Operating supplies","Supplies","Maadi","—"],["Utilities","Utilities","Nasr City","—"],["Routine maintenance","Maintenance","All branches","—"]],side:["دورة اعتماد المصروف","Expense approval"],sideItems:[["إرفاق المستند","Attach receipt","مطلوب","Required"],["مراجعة المدير","Manager review","قبل الاعتماد","Before approval"],["تسجيل محاسبي","Ledger entry","غير متصل","Not connected"]],chart:["توزيع المصروفات حسب التصنيف","Expenses by category"],actionFields:["اسم المصروف","Expense name"],warning:"لا تدخل مصروفات مالية فعلية قبل ربط النظام المحاسبي."},
+ invoices:{kind:"billing",action:["إنشاء فاتورة تجريبية","Create demo invoice"],stats:[["فواتير صادرة","Invoices issued","—"],["مدفوع","Paid","—"],["مستحق","Due","—"],["متأخر","Overdue","—"]],cols:["رقم الفاتورة","الجهة","تاريخ الاستحقاق","الحالة"],colsEn:["Invoice no.","Party","Due date","Status"],rows:[["INV-DEMO-001","عميل تجريبي","—","مسودة"],["INV-DEMO-002","جهة تجريبية","—","مراجعة"],["INV-DEMO-003","عميل تجريبي","—","مسودة"]],rowsEn:[["INV-DEMO-001","Demo client","—","Draft"],["INV-DEMO-002","Demo organization","—","Review"],["INV-DEMO-003","Demo client","—","Draft"]],side:["متابعة التحصيل","Collections"],sideItems:[["إصدار الفاتورة","Issue invoice","بعد الاعتماد","After approval"],["تسجيل السداد","Record payment","يتطلب بوابة دفع","Payment integration"],["مطابقة الرصيد","Reconcile balance","غير مفعّل","Not enabled"]],chart:["أعمار الذمم المدينة","Receivables ageing"],actionFields:["مرجع الفاتورة التجريبية","Demo invoice reference"]},
+ budgets:{kind:"budget",action:["إنشاء بند ميزانية","Add budget line"],stats:[["إجمالي الميزانية","Total budget","—"],["المصروف الفعلي","Actual spend","—"],["المتبقي","Remaining","—"],["بنود تتجاوز الخطة","Over plan","—"]],cols:["البند","القسم","المخطط","الفعلي"],colsEn:["Budget line","Department","Planned","Actual"],rows:[["التشغيل","الإدارة","—","—"],["التسويق","التسويق","—","—"],["التقنية","التكنولوجيا","—","—"]],rowsEn:[["Operations","Management","—","—"],["Marketing","Marketing","—","—"],["Technology","Technology","—","—"]],side:["دورة الميزانية","Budget cycle"],sideItems:[["إعداد الخطة","Plan","تحديد الفترة","Set period"],["مراجعة الإدارات","Department review","جمع التقديرات","Collect estimates"],["اعتماد الإدارة","Approval","قبل الصرف","Before spend"]],chart:["المخطط مقابل الفعلي","Planned vs actual"],actionFields:["اسم بند الميزانية","Budget line name"]},
+ payroll:{kind:"payroll",action:["إضافة بند استحقاق","Add payroll item"],stats:[["عدد الموظفين","Employees","—"],["إجمالي المستحقات","Gross payroll","—"],["استقطاعات","Deductions","—"],["بانتظار المراجعة","Awaiting review","—"]],cols:["رمز الموظف","نوع الاستحقاق","الفترة","الحالة"],colsEn:["Employee ID","Payroll item","Period","Status"],rows:[["EMP-DEMO-01","راتب أساسي","—","غير محتسب"],["EMP-DEMO-02","بدل","—","غير محتسب"],["EMP-DEMO-03","مكافأة","—","غير محتسب"]],rowsEn:[["EMP-DEMO-01","Base salary","—","Not calculated"],["EMP-DEMO-02","Allowance","—","Not calculated"],["EMP-DEMO-03","Bonus","—","Not calculated"]],side:["ضوابط الرواتب","Payroll controls"],sideItems:[["سرية البيانات","Confidentiality","صلاحيات محدودة","Restricted access"],["مراجعة الموارد البشرية","HR review","مطلوبة","Required"],["اعتماد المالية","Finance approval","مطلوب","Required"]],chart:["ملخص مكونات الرواتب","Payroll components"],actionFields:["رمز الموظف التجريبي","Demo employee ID"],warning:"بيانات الرواتب حساسة. هذه معاينة فقط ولا تعرض مستحقات فعلية."},
+ financialReports:{kind:"reports",action:["إنشاء تقرير مالي","Create financial report"],stats:[["تقارير جاهزة","Ready reports","—"],["فترات مغلقة","Closed periods","—"],["تسويات معلقة","Pending reconciliations","—"],["آخر تحديث","Last refresh","—"]],cols:["التقرير","الفترة","المصدر","الحالة"],colsEn:["Report","Period","Source","Status"],rows:[["ملخص الإيرادات","شهري","دفتر الإيرادات","غير متصل"],["تحليل المصروفات","شهري","دفتر المصروفات","غير متصل"],["التدفق النقدي","ربع سنوي","المالية","غير متصل"]],rowsEn:[["Revenue summary","Monthly","Revenue ledger","Not connected"],["Expense analysis","Monthly","Expense ledger","Not connected"],["Cash flow","Quarterly","Finance","Not connected"]],side:["حزمة التقارير","Report pack"],sideItems:[["قائمة الدخل","Income statement","مصدر الإيرادات والمصروفات","Revenue and expenses"],["التدفق النقدي","Cash flow","حركة النقد","Cash movement"],["مقارنة الفترات","Period comparison","يتطلب بيانات تاريخية","Historical data needed"]],chart:["مؤشرات التقارير المالية","Financial reporting"],actionFields:["اسم التقرير","Report name"]},
+ employees:{kind:"directory",action:["إضافة موظف تجريبي","Add demo employee"],stats:[["إجمالي الموظفين","Total employees","—"],["على رأس العمل","Active employees","—"],["عقود تنتهي قريباً","Contracts expiring","—"],["ملفات ناقصة","Incomplete files","—"]],cols:["رمز الموظف","الاسم التجريبي","القسم","حالة الملف"],colsEn:["Employee ID","Demo name","Department","Profile status"],rows:[["EMP-DEMO-01","موظف تجريبي 01","الإدارة","ملف تجريبي"],["EMP-DEMO-02","موظف تجريبي 02","الاستقبال","ملف تجريبي"],["EMP-DEMO-03","موظف تجريبي 03","التسويق","ملف تجريبي"]],rowsEn:[["EMP-DEMO-01","Demo employee 01","Operations","Demo profile"],["EMP-DEMO-02","Demo employee 02","Reception","Demo profile"],["EMP-DEMO-03","Demo employee 03","Marketing","Demo profile"]],side:["اكتمال الملف الوظيفي","Employee file checklist"],sideItems:[["بيانات أساسية","Core details","مطلوبة","Required"],["العقد والمرفقات","Contract & files","تُحفظ بأمان","Secure storage"],["جهة الاتصال للطوارئ","Emergency contact","صلاحية مقيدة","Restricted access"]],chart:["توزيع الفريق حسب القسم","Team by department"],actionFields:["اسم الموظف التجريبي","Demo employee name"],warning:"لا ترفع مستندات هوية أو عقوداً حقيقية إلى هذه المعاينة."},
+ recruitment:{kind:"pipeline",action:["إضافة مرشح تجريبي","Add demo candidate"],stats:[["وظائف مفتوحة","Open positions","—"],["مرشحون","Candidates","—"],["مقابلات مجدولة","Interviews scheduled","—"],["عروض عمل","Offers","—"]],cols:["الوظيفة","المرشح التجريبي","مرحلة التوظيف","الموعد"],colsEn:["Position","Demo candidate","Hiring stage","Date"],rows:[["موظف استقبال","مرشح تجريبي 01","فرز أولي","—"],["أخصائي تسويق","مرشح تجريبي 02","مقابلة","—"],["مساعد إداري","مرشح تجريبي 03","مراجعة","—"]],rowsEn:[["Receptionist","Demo candidate 01","Screening","—"],["Marketing specialist","Demo candidate 02","Interview","—"],["Admin assistant","Demo candidate 03","Review","—"]],side:["مسار التوظيف","Hiring pipeline"],sideItems:[["فرز الطلبات","Screening","مراجعة المؤهلات","Review qualifications"],["المقابلات","Interviews","تقييم موحد","Structured assessment"],["العرض","Offer","اعتماد الموارد البشرية","HR approval"]],chart:["المرشحون حسب المرحلة","Candidates by stage"],actionFields:["اسم المرشح التجريبي","Demo candidate name"]},
+ attendance:{kind:"attendance",action:["تسجيل حضور تجريبي","Add demo attendance"],stats:[["الحضور اليوم","Present today","—"],["تأخير","Late arrivals","—"],["غياب","Absences","—"],["ساعات العمل","Working hours","—"]],cols:["الموظف التجريبي","الوردية","وقت الحضور","الحالة"],colsEn:["Demo employee","Shift","Clock-in","Status"],rows:[["موظف تجريبي 01","صباحية","08:55","تجريبي"],["موظف تجريبي 02","صباحية","09:10","تجريبي"],["موظف تجريبي 03","مسائية","—","لم يسجل"]],rowsEn:[["Demo employee 01","Morning","08:55","Sample"],["Demo employee 02","Morning","09:10","Sample"],["Demo employee 03","Evening","—","Not recorded"]],side:["تغطية الورديات","Shift coverage"],sideItems:[["الصباحية","Morning","— موظف","— staff"],["المسائية","Evening","— موظف","— staff"],["تغطية الاستقبال","Reception coverage","تحتاج متابعة","Needs review"]],chart:["الحضور حسب الوردية","Attendance by shift"],actionFields:["رمز الموظف التجريبي","Demo employee ID"]},
+ leave:{kind:"approvals",action:["تقديم طلب إجازة تجريبي","Add demo leave request"],stats:[["طلبات جديدة","New requests","—"],["بانتظار الاعتماد","Awaiting approval","—"],["إجازات هذا الشهر","Leave this month","—"],["أرصدة تحتاج مراجعة","Balances to review","—"]],cols:["الموظف التجريبي","نوع الإجازة","الفترة","الحالة"],colsEn:["Demo employee","Leave type","Period","Status"],rows:[["موظف تجريبي 01","سنوية","—","بانتظار المراجعة"],["موظف تجريبي 02","طارئة","—","مسودة"],["موظف تجريبي 03","مرضية","—","بانتظار المراجعة"]],rowsEn:[["Demo employee 01","Annual","—","Pending review"],["Demo employee 02","Emergency","—","Draft"],["Demo employee 03","Sick","—","Pending review"]],side:["مسار اعتماد الإجازة","Leave approval flow"],sideItems:[["طلب الموظف","Employee request","تحديد المدة والنوع","Select dates and type"],["مدير القسم","Department manager","مراجعة التغطية","Check team coverage"],["الموارد البشرية","HR","تحديث الرصيد","Update balance"]],chart:["أنواع الإجازات","Leave types"],actionFields:["رمز الموظف التجريبي","Demo employee ID"]},
+ performance:{kind:"reviews",action:["إنشاء تقييم تجريبي","Create demo review"],stats:[["تقييمات مستحقة","Reviews due","—"],["أهداف نشطة","Active goals","—"],["خطط تطوير","Development plans","—"],["مراجعات مكتملة","Completed reviews","—"]],cols:["الموظف التجريبي","دورة التقييم","الهدف الرئيسي","الحالة"],colsEn:["Demo employee","Review cycle","Primary goal","Status"],rows:[["موظف تجريبي 01","ربع سنوي","جودة الخدمة","مسودة"],["موظف تجريبي 02","ربع سنوي","الالتزام بالمواعيد","قيد المراجعة"],["موظف تجريبي 03","سنوي","تطوير المهارات","مجدول"]],rowsEn:[["Demo employee 01","Quarterly","Service quality","Draft"],["Demo employee 02","Quarterly","Punctuality","In review"],["Demo employee 03","Annual","Skill development","Scheduled"]],side:["دورة التقييم","Review cycle"],sideItems:[["تحديد الأهداف","Set goals","بداية الدورة","Cycle start"],["تقييم المدير","Manager review","تقييم موثق","Documented review"],["خطة التطوير","Development plan","خطوات قابلة للقياس","Measurable actions"]],chart:["تقدم الأهداف","Goal progress"],actionFields:["اسم الموظف التجريبي","Demo employee name"]},
+ training:{kind:"learning",action:["إضافة برنامج تدريبي","Add training program"],stats:[["برامج تدريبية","Training programs","—"],["مشاركون","Participants","—"],["شهادات مستحقة","Certifications due","—"],["معدل الإكمال","Completion rate","—"]],cols:["البرنامج","المهارة","الفئة المستهدفة","الحالة"],colsEn:["Program","Skill","Audience","Status"],rows:[["أساسيات تجربة المراجع","خدمة العملاء","الاستقبال","مخطط"],["التوعية بالخصوصية","حماية البيانات","كل الفريق","مخطط"],["مهارات التواصل","التواصل","خدمة العملاء","مسودة"]],rowsEn:[["Patient experience basics","Customer service","Reception","Planned"],["Privacy awareness","Data protection","All staff","Planned"],["Communication skills","Communication","Client services","Draft"]],side:["مسار التعلم","Learning pathway"],sideItems:[["تحديد الاحتياج","Needs analysis","حسب الدور الوظيفي","By job role"],["التسجيل","Enrolment","تأكيد المشاركة","Confirm attendance"],["التقييم","Assessment","قياس أثر التدريب","Measure learning impact"]],chart:["البرامج حسب المهارة","Programs by skill"],actionFields:["اسم البرنامج التدريبي","Training program name"]},
+ pages:{kind:"cms",action:["إنشاء صفحة","Create page"],stats:[["صفحات منشورة","Published pages","—"],["مسودات","Drafts","—"],["تحتاج ترجمة","Translation needed","—"],["بانتظار الاعتماد","Awaiting approval","—"]],cols:["اسم الصفحة","المسار","اللغة","حالة النشر"],colsEn:["Page","URL path","Language","Publish status"],rows:[["من نحن","/about","AR / EN","مسودة"],["الخدمات","/services","AR / EN","مسودة"],["تواصل معنا","/contact","AR / EN","منشور"]],rowsEn:[["About","/about","AR / EN","Draft"],["Services","/services","AR / EN","Draft"],["Contact","/contact","AR / EN","Published"]],side:["سير نشر الصفحة","Page publishing flow"],sideItems:[["المسودة","Draft","تحرير المحتوى","Edit content"],["المراجعة","Review","تدقيق اللغة والروابط","Check copy and links"],["النشر","Publish","اعتماد قبل الإتاحة","Approve before release"]],chart:["حالة الصفحات","Page status"],actionFields:["عنوان الصفحة","Page title"]},
+ clinicians:{kind:"directory",action:["إضافة ملف مقدم خدمة","Add clinician profile"],stats:[["ملفات الأطباء","Clinician profiles","—"],["التخصصات","Specialties","—"],["ملفات معتمدة","Approved profiles","—"],["تحتاج تحديثاً","Needs update","—"]],cols:["الاسم التجريبي","التخصص","اللغات","حالة الملف"],colsEn:["Demo clinician","Specialty","Languages","Profile status"],rows:[["مقدم خدمة تجريبي 01","تخصص تجريبي","AR / EN","مسودة"],["مقدم خدمة تجريبي 02","تخصص تجريبي","AR","مراجعة"]],rowsEn:[["Demo clinician 01","Sample specialty","AR / EN","Draft"],["Demo clinician 02","Sample specialty","AR","Review"]],side:["متطلبات الملف العام","Public profile checklist"],sideItems:[["نبذة معتمدة","Approved biography","مطلوبة","Required"],["الاعتمادات المهنية","Credentials","التحقق قبل النشر","Verify before publish"],["الصورة","Portrait","موافقة الاستخدام","Usage consent"]],chart:["توزيع ملفات التخصصات","Profiles by specialty"],actionFields:["اسم مقدم الخدمة التجريبي","Demo clinician name"]},
+ media:{kind:"media",action:["إضافة أصل وسائط","Add media asset"],stats:[["إجمالي الأصول","Total assets","—"],["صور","Images","—"],["ملفات تحتاج وصفاً","Missing alt text","—"],["مساحة التخزين","Storage used","—"]],cols:["اسم الملف","النوع","الأبعاد / الحجم","حالة الاستخدام"],colsEn:["File name","Type","Dimensions / size","Usage status"],rows:[["hero-home-demo.webp","صورة","—","بانتظار الربط"],["service-card-demo.webp","صورة","—","بانتظار الربط"],["clinic-brochure-demo.pdf","PDF","—","بانتظار الربط"]],rowsEn:[["hero-home-demo.webp","Image","—","Awaiting integration"],["service-card-demo.webp","Image","—","Awaiting integration"],["clinic-brochure-demo.pdf","PDF","—","Awaiting integration"]],side:["معايير مكتبة الوسائط","Media library standards"],sideItems:[["النص البديل","Alt text","مطلوب للصور","Required for images"],["حقوق الاستخدام","Usage rights","توثيق المصدر","Record source"],["تحسين الحجم","Optimization","قبل النشر","Before publishing"]],chart:["أنواع ملفات الوسائط","Media asset types"],actionFields:["اسم الملف التجريبي","Demo file name"]},
+ homepage:{kind:"builder",action:["إضافة قسم للصفحة","Add homepage section"],stats:[["أقسام الصفحة","Homepage sections","—"],["أقسام منشورة","Published sections","—"],["مسودات","Drafts","—"],["أزرار إجراء","Calls to action","—"]],cols:["القسم","ترتيب العرض","اللغة","الحالة"],colsEn:["Section","Display order","Language","Status"],rows:[["القسم التعريفي","01","AR / EN","مسودة"],["الخدمات المميزة","02","AR / EN","مسودة"],["دعوة للحجز","03","AR / EN","مراجعة"]],rowsEn:[["Intro section","01","AR / EN","Draft"],["Featured services","02","AR / EN","Draft"],["Booking CTA","03","AR / EN","Review"]],side:["ترتيب الصفحة الرئيسية","Homepage structure"],sideItems:[["Hero","Hero","العنوان والصورة الرئيسية","Headline and hero image"],["الخدمات","Services","الأقسام المختارة","Selected services"],["التواصل","Contact","دعوة الإجراء","Call to action"]],chart:["بنية الصفحة","Page composition"],actionFields:["اسم القسم","Section name"]},
+ contacts:{kind:"inbox",action:["إضافة رسالة تجريبية","Add demo enquiry"],stats:[["رسائل جديدة","New messages","—"],["بانتظار الرد","Awaiting reply","—"],["تم الرد","Replied","—"],["متوسط زمن الرد","Avg. response time","—"]],cols:["مرجع الرسالة","اسم تجريبي","موضوع الرسالة","الحالة"],colsEn:["Message ref","Demo sender","Subject","Status"],rows:[["MSG-DEMO-01","زائر تجريبي 01","استفسار عن خدمة","جديد"],["MSG-DEMO-02","زائر تجريبي 02","ساعات العمل","قيد المتابعة"],["MSG-DEMO-03","زائر تجريبي 03","طلب تواصل","تم الرد"]],rowsEn:[["MSG-DEMO-01","Demo visitor 01","Service enquiry","New"],["MSG-DEMO-02","Demo visitor 02","Opening hours","In progress"],["MSG-DEMO-03","Demo visitor 03","Contact request","Replied"]],side:["صندوق الوارد","Enquiry inbox"],sideItems:[["جديد","New","تعيين مسؤول","Assign owner"],["قيد المتابعة","In progress","تحديد موعد رد","Set response due"],["مغلق","Closed","توثيق النتيجة","Record outcome"]],chart:["الرسائل حسب الحالة","Messages by status"],actionFields:["موضوع الرسالة التجريبية","Demo enquiry subject"]},
+ seo:{kind:"seo",action:["إضافة صفحة للفحص","Add page to audit"],stats:[["صفحات مفحوصة","Pages audited","—"],["عناوين ناقصة","Missing titles","—"],["وصف ناقص","Missing descriptions","—"],["روابط تحتاج مراجعة","URLs to review","—"]],cols:["الصفحة","عنوان SEO","الوصف","الفهرسة"],colsEn:["Page","SEO title","Description","Indexing"],rows:[["الرئيسية","مطلوب","مطلوب","غير مفحوص"],["الخدمات","مطلوب","مطلوب","غير مفحوص"],["من نحن","مطلوب","مطلوب","غير مفحوص"]],rowsEn:[["Homepage","Required","Required","Not audited"],["Services","Required","Required","Not audited"],["About","Required","Required","Not audited"]],side:["قائمة تحسين الظهور","SEO checklist"],sideItems:[["العنوان والوصف","Title & description","لكل صفحة","Per page"],["الروابط","Canonical URLs","فحص التكرار","Check duplicates"],["الفهرسة","Indexing","ملف sitemap","Sitemap"],["البيانات المنظمة","Structured data","حسب نوع الصفحة","By page type"]],chart:["اكتمال متطلبات SEO","SEO completeness"],actionFields:["مسار الصفحة","Page path"]},
+ users:{kind:"directory",action:["إضافة مستخدم تجريبي","Add demo user"],stats:[["الحسابات","Accounts","—"],["نشطة","Active","—"],["معلقة","Pending","—"],["تحتاج مراجعة","Needs review","—"]],cols:["اسم المستخدم التجريبي","الدور","القسم","الحالة"],colsEn:["Demo user","Role","Department","Status"],rows:[["user-demo-01","مدير قسم","الإدارة","غير مفعّل"],["user-demo-02","موظف","الاستقبال","غير مفعّل"],["user-demo-03","موظف","التسويق","غير مفعّل"]],rowsEn:[["user-demo-01","Department manager","Operations","Disabled"],["user-demo-02","Staff","Reception","Disabled"],["user-demo-03","Staff","Marketing","Disabled"]],side:["حالة تهيئة الحسابات","Account provisioning"],sideItems:[["التحقق من الهوية","Identity verification","مطلوب","Required"],["تعيين الدور","Role assignment","من الإدارة","By admin"],["تفعيل MFA","MFA enrollment","قبل التشغيل","Before launch"]],chart:["الحسابات حسب الدور","Accounts by role"],actionFields:["اسم مستخدم تجريبي","Demo username"],warning:"لا توجد حسابات دخول حقيقية في هذه النسخة."},
+ roles:{kind:"permissions",action:["إنشاء دور تجريبي","Create demo role"],stats:[["الأدوار المعرفة","Defined roles","—"],["مجموعات الصلاحيات","Permission groups","—"],["مراجعات الوصول","Access reviews","—"],["استثناءات","Exceptions","—"]],cols:["الدور","نطاق الوصول","صلاحية الاعتماد","الحالة"],colsEn:["Role","Access scope","Approval rights","Status"],rows:[["مدير عام","كل الأقسام","كامل","مخطط"],["مدير قسم","قسم محدد","حسب السياسة","مخطط"],["موظف","وحدات محددة","محدود","مخطط"]],rowsEn:[["Super admin","All departments","Full","Planned"],["Department manager","Assigned dept.","Policy-based","Planned"],["Staff","Selected modules","Limited","Planned"]],side:["مبادئ التحكم بالوصول","Access control principles"],sideItems:[["أقل صلاحية","Least privilege","الوصول الضروري فقط","Only necessary access"],["فصل المهام","Separation of duties","فصل الإنشاء والاعتماد","Separate create and approve"],["مراجعة دورية","Periodic review","مراجعة الصلاحيات","Review permissions"]],chart:["نطاق الصلاحيات","Permission scope"],actionFields:["اسم الدور","Role name"]},
+ assets:{kind:"inventory",action:["إضافة أصل تقني","Add IT asset"],stats:[["الأصول المسجلة","Registered assets","—"],["أجهزة تحتاج صيانة","Maintenance due","—"],["تراخيص","Licenses","—"],["أصول غير مخصصة","Unassigned","—"]],cols:["الأصل","النوع","الموقع","حالة الأصل"],colsEn:["Asset","Type","Location","Asset status"],rows:[["جهاز استقبال 01","حاسوب","فرع المعادي","تجريبي"],["حاسوب إداري 01","حاسوب","الإدارة","تجريبي"],["ترخيص مكتبي","Software","الإدارة","تجريبي"]],rowsEn:[["Reception PC 01","Computer","Maadi branch","Sample"],["Admin PC 01","Computer","Management","Sample"],["Office license","Software","Management","Sample"]],side:["دورة حياة الأصل","Asset lifecycle"],sideItems:[["الاستلام","Check-in","تسجيل الرقم التسلسلي","Record serial"],["التخصيص","Assignment","تحديد المسؤول","Assign custodian"],["الصيانة","Maintenance","موعد المراجعة","Review date"]],chart:["الأصول حسب النوع","Assets by type"],actionFields:["اسم الأصل","Asset name"]},
+ security:{kind:"security",action:["تسجيل ملاحظة أمنية","Add security note"],stats:[["تنبيهات مفتوحة","Open alerts","—"],["مراجعات دخول","Sign-in reviews","—"],["جلسات نشطة","Active sessions","—"],["فحوصات مطلوبة","Checks due","—"]],cols:["الحدث","المصدر","الخطورة","الحالة"],colsEn:["Event","Source","Severity","Status"],rows:[["مراجعة سياسة الدخول","مصادقة","متوسطة","مخطط"],["مراجعة الجلسات","النظام","منخفضة","مخطط"],["مراجعة صلاحية","الأدوار","متوسطة","مخطط"]],rowsEn:[["Sign-in policy review","Authentication","Medium","Planned"],["Session review","System","Low","Planned"],["Permission review","Roles","Medium","Planned"]],side:["قائمة الفحص الأمني","Security checklist"],sideItems:[["سياسة كلمات المرور","Password policy","تطبيق على الخادم","Server-enforced"],["المصادقة متعددة العوامل","MFA","مطلوبة للحسابات الحساسة","For privileged accounts"],["سجل التدقيق","Audit log","غير مفعّل","Not enabled"]],chart:["تصنيف أحداث الأمن","Security event severity"],actionFields:["عنوان الملاحظة الأمنية","Security note title"],warning:"هذه الشاشة لا تراقب نظاماً فعلياً ولا تمثل فحصاً أمنياً."},
+ backups:{kind:"backup",action:["إضافة خطة نسخ احتياطي","Add backup plan"],stats:[["خطط النسخ","Backup plans","—"],["آخر نسخة ناجحة","Last successful backup","—"],["اختبارات استعادة","Restore tests","—"],["تنبيهات","Alerts","—"]],cols:["النظام / المصدر","التكرار","الاحتفاظ","الحالة"],colsEn:["System / source","Frequency","Retention","Status"],rows:[["قاعدة البيانات","يومي","30 يوماً","غير مفعّل"],["ملفات الموقع","أسبوعي","90 يوماً","غير مفعّل"],["ملفات الوسائط","أسبوعي","90 يوماً","غير مفعّل"]],rowsEn:[["Database","Daily","30 days","Not enabled"],["Website files","Weekly","90 days","Not enabled"],["Media files","Weekly","90 days","Not enabled"]],side:["خطة التعافي","Recovery plan"],sideItems:[["RPO","Recovery point","يحدد حسب البيانات","Set by data type"],["RTO","Recovery time","يحدد حسب الخدمة","Set by service"],["اختبار الاستعادة","Restore test","يجب اختباره دورياً","Test periodically"]],chart:["جاهزية التعافي","Recovery readiness"],actionFields:["اسم خطة النسخ","Backup plan name"],warning:"لا توجد نسخ احتياطية فعلية أو عمليات استعادة في المعاينة."},
+ support:{kind:"tickets",action:["فتح طلب دعم","Create support ticket"],stats:[["طلبات مفتوحة","Open tickets","—"],["أولوية عالية","High priority","—"],["بانتظار المستخدم","Waiting on user","—"],["متوسط الحل","Average resolution","—"]],cols:["رقم الطلب","الموضوع","الأولوية","الحالة"],colsEn:["Ticket ID","Subject","Priority","Status"],rows:[["IT-DEMO-001","مشكلة جهاز استقبال","متوسطة","مفتوح"],["IT-DEMO-002","طلب صلاحية","منخفضة","قيد المعالجة"],["IT-DEMO-003","استفسار نسخ احتياطي","متوسطة","جديد"]],rowsEn:[["IT-DEMO-001","Reception device issue","Medium","Open"],["IT-DEMO-002","Access request","Low","In progress"],["IT-DEMO-003","Backup enquiry","Medium","New"]],side:["اتفاقية مستوى الخدمة","Service levels"],sideItems:[["حرج","Critical","استجابة فورية","Immediate response"],["مرتفع","High","حسب SLA","Per SLA"],["عادي","Normal","حسب SLA","Per SLA"]],chart:["طلبات الدعم حسب الحالة","Tickets by status"],actionFields:["موضوع طلب الدعم","Support ticket subject"]}
+};
+function moduleTableMarkup(id,config){
+ const headers=language==="ar"?config.cols:config.colsEn, rows=language==="ar"?config.rows:config.rowsEn;
+ return `<article class="glass-panel table-panel specialized-table"><div class="panel-heading"><div><span class="eyebrow">${t("سجل الوحدة","MODULE REGISTER")}</span><h3>${t("السجلات والبيانات","Records & data")}</h3><p>${t("صفوف توضيحية فقط؛ لا توجد بيانات فعلية متصلة.","Illustrative rows only; no live data connected.")}</p></div><span class="record-count">${rows.length} ${t("سجلات عرض","sample rows")}</span></div><div class="table-tools"><label class="table-search">⌕ <input type="search" placeholder="${t("ابحث ضمن هذه السجلات...","Search these records...")}" data-table-search></label><select class="table-filter" data-table-status-filter aria-label="${t("تصفية حسب الحالة","Filter by status")}"><option value="">${t("كل الحالات","All statuses")}</option>${[...new Set(rows.map(r=>r[r.length-1]))].map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("")}</select><button class="secondary-button" data-action="export-module">↓ ${t("تصدير CSV","Export CSV")}</button></div><div class="table-scroll"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-status="${esc(r[r.length-1])}">${r.map((v,j)=>`<td>${j===0?`<strong>${esc(v)}</strong>`:j===headers.length-1?`<span class="status-chip status-${i%3}">${esc(v)}</span>`:esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="table-foot"><span>${t("بيانات تجريبية غير محفوظة","Sample data · not persisted")}</span><span data-visible-count>${rows.length} / ${rows.length}</span></div></article>`;
 }
-
-function renderDepartmentCards() {
-  departmentGrid.innerHTML = Object.entries(departments).map(([key, item]) => `
-    <button class="department-card ${item.color}" data-open-department="${key}">
-      <span class="card-top"><span class="department-symbol">${item.icon}</span><span class="card-arrow">↖</span></span>
-      <span class="card-title">${currentLanguage === "ar" ? item.title : item.enTitle}</span>
-      <span class="card-description">${descriptions[key][currentLanguage === "ar" ? 0 : 1]}</span>
-      <span class="card-bottom"><span>${currentLanguage === "ar" ? "استعراض الوحدات" : "View modules"}</span><span class="module-count">${String(item.modules.length).padStart(2,"0")} ${currentLanguage === "ar" ? "وحدات" : "modules"}</span></span>
-    </button>`).join("");
-  departmentGrid.querySelectorAll("[data-open-department]").forEach(button => {
-    button.addEventListener("click", () => navigate(button.dataset.openDepartment));
-  });
+const moduleWorkspaceDetails={
+branches:["معلومات الفرع","ساعات العمل","التراخيص والمرافق","Branch profile","Opening hours","Licenses & facilities"],
+patients:["بيانات الملف الإداري","الموافقات والخصوصية","سجل المتابعة","Administrative profile","Consent & privacy","Follow-up history"],
+appointments:["تقويم الحجوزات","تأكيد وإعادة جدولة","توزيع الخدمات","Booking calendar","Confirm & reschedule","Service allocation"],
+services:["كتالوج الخدمات","التخصصات والمدد","مراجعة النشر والأسعار","Service catalogue","Specialties & duration","Publishing & pricing review"],
+experience:["صندوق الملاحظات","تصنيف الشكاوى","مسار الحل والإغلاق","Feedback inbox","Complaint classification","Resolution workflow"],
+daily:["قائمة فتح العيادة","فحوصات السلامة والتجهيز","المهام والمسؤوليات","Clinic opening checklist","Safety & readiness checks","Tasks & ownership"],
+campaigns:["موجز الحملة","الجمهور والقنوات","الميزانية والموافقات","Campaign brief","Audience & channels","Budget & approvals"],
+social:["تقويم المحتوى","مسودات المنشورات","موافقات وجدولة","Publishing calendar","Post drafts","Approvals & scheduling"],
+leads:["قائمة الاستفسارات","مصدر العميل المحتمل","المتابعة والتحويل","Enquiry queue","Lead source","Follow-up & conversion"],
+offers:["تفاصيل العرض","الشروط وفترة السريان","مراجعة واعتماد","Offer details","Terms & validity","Review & approval"],
+content:["مكتبة المحتوى","النصوص والأصول","مراجعة واعتماد","Content library","Copy & assets","Review & approval"],
+marketingAnalytics:["أداء القنوات","مصادر الزيارات","التحويل وقياس النتائج","Channel performance","Traffic sources","Conversion & attribution"],
+revenue:["دفتر الإيرادات","تسويات طرق الدفع","ملخص حسب الفرع والخدمة","Revenue ledger","Payment reconciliation","Branch & service summary"],
+expenses:["طلبات المصروفات","التصنيف ومركز التكلفة","المراجعة والاعتماد","Expense requests","Categories & cost centres","Review & approval"],
+invoices:["سجل الفواتير","الاستحقاقات والتحصيل","المتأخرات والتسويات","Invoice register","Due dates & collections","Overdue & reconciliation"],
+budgets:["خطة الميزانية","توزيع البنود","الانحرافات والموافقات","Budget plan","Line allocation","Variance & approvals"],
+payroll:["دورة الرواتب","البدلات والاستقطاعات","مراجعة واعتماد آمن","Payroll cycle","Allowances & deductions","Secure review & approval"],
+financialReports:["مركز التقارير","الفترات ومصادر البيانات","الإقفال والتصدير","Reports centre","Periods & data sources","Close & export"],
+employees:["دليل الموظفين","البيانات الوظيفية والعقود","المستندات والصلاحيات","Employee directory","Employment & contracts","Documents & access"],
+recruitment:["الوظائف الشاغرة","قائمة المرشحين","المقابلات والعروض","Open vacancies","Candidate list","Interviews & offers"],
+attendance:["جدول الورديات","الحضور والانصراف","التأخير والاستثناءات","Shift roster","Clock-in & clock-out","Lateness & exceptions"],
+leave:["طلبات الإجازات","الأرصدة والسياسات","مسار الاعتماد","Leave requests","Balances & policies","Approval workflow"],
+performance:["أهداف الموظفين","دورات التقييم","خطط التطوير","Employee goals","Review cycles","Development plans"],
+training:["كتالوج التدريب","المهارات والشهادات","الحضور وقياس الإنجاز","Training catalogue","Skills & certificates","Attendance & completion"],
+pages:["قائمة صفحات الموقع","المسارات واللغات","مسودات ومراجعات النشر","Website pages","Paths & languages","Drafts & publishing review"],
+clinicians:["دليل مقدمي الخدمة","التخصصات واللغات","الملفات والموافقات","Clinician directory","Specialties & languages","Profiles & approvals"],
+media:["مكتبة الوسائط","أنواع الملفات وبياناتها","حقوق الاستخدام والنص البديل","Media library","File types & metadata","Usage rights & alt text"],
+homepage:["مخطط الصفحة الرئيسية","ترتيب الأقسام","النصوص وأزرار الإجراء","Homepage structure","Section ordering","Copy & calls to action"],
+contacts:["صندوق رسائل الزوار","تصنيف وتعيين الرسائل","الرد والمتابعة","Visitor inbox","Classify & assign","Reply & follow-up"],
+seo:["فحص صفحات الموقع","العناوين والأوصاف","الفهرسة والروابط","Website audit","Titles & descriptions","Indexing & links"],
+users:["دليل حسابات النظام","حالة الحساب والدور","دعوات وتعطيل ومراجعة","System accounts","Account status & role","Invites, disable & review"],
+roles:["مصفوفة الأدوار","الوصول حسب القسم","مراجعة الصلاحيات الحساسة","Role matrix","Department access","Sensitive permission review"],
+assets:["سجل الأصول التقنية","التراخيص والأجهزة","الصيانة والتجديد","IT asset register","Licenses & devices","Maintenance & renewal"],
+security:["مركز التنبيهات","مراجعة الدخول والجلسات","الحوادث والإجراءات","Security alerts","Sign-in & sessions","Incidents & response"],
+backups:["جدول النسخ الاحتياطي","سياسة الاحتفاظ","اختبار الاستعادة","Backup schedule","Retention policy","Restore testing"],
+support:["قائمة طلبات الدعم","الأولوية والمسؤول","الحل ووقت الاستجابة","Support queue","Priority & owner","Resolution & response time"]
+};
+const modulePanelCopy={
+ branches:[["بيانات العنوان والمنطقة والطاقة الاستيعابية لكل فرع.","ساعات الدوام والاستثناءات والعطلات ومواعيد الإغلاق.","التراخيص والصيانة وفحوصات جاهزية المرافق."],["Branch address, district and operating capacity.","Opening hours, exceptions, holidays and closures.","Licences, maintenance and facility readiness checks."]],
+ patients:[["حقول الملف الإداري المسموح بها دون بيانات سريرية.","توثيق الموافقات وسياسات الخصوصية والوصول.","متابعة إدارية محدودة مع سجل اطلاع مؤمّن عند الربط."],["Permitted administrative profile fields only; no clinical data.","Consent records, privacy policy and access controls.","Limited administrative follow-up with secured access logging."]],
+ appointments:[["عرض الحجوزات حسب اليوم والفرع والخدمة.","تأكيد الطلبات وإعادة الجدولة والإلغاء وفق السياسة.","توزيع المواعيد على مقدمي الخدمة والغرف المتاحة."],["Bookings by day, branch and service.","Confirm, reschedule or cancel requests under policy.","Allocate bookings to clinicians and available rooms."]],
+ services:[["اسم الخدمة ووصفها ومتطلبات الحجز.","التخصص المرتبط ومدة الجلسة وتجهيزاتها.","مراجعة الأسعار وحالة اعتماد النشر قبل إتاحتها."],["Service name, description and booking requirements.","Mapped specialty, session duration and preparation.","Review pricing and publishing approval before release."]],
+ experience:[["فرز الملاحظات حسب القناة والنوع والأولوية.","تصنيف الشكوى وتحديد المسؤول وموعد الاستجابة.","توثيق الحل والتواصل والإغلاق بعد المراجعة."],["Sort feedback by channel, type and priority.","Classify complaints, assign an owner and response target.","Record resolution, communication and closure review."]],
+ daily:[["قائمة فتح وإغلاق العيادة حسب الفرع.","فحوصات النظافة والسلامة والأجهزة والمخزون.","تعيين المسؤول والموعد وتأكيد إنجاز المهمة."],["Branch-specific opening and closing checklists.","Hygiene, safety, equipment and stock checks.","Assign an owner and due time, then verify completion."]],
+ campaigns:[["هدف الحملة والجمهور والرسالة الأساسية.","القنوات والمواد والجدول الزمني للتنفيذ.","مراجعة الميزانية والموافقات قبل الإطلاق."],["Campaign objective, audience and core message.","Channels, creative assets and delivery timeline.","Budget and approval review before launch."]],
+ social:[["تقويم النشر لكل منصة وصيغة المحتوى.","مسودات النصوص والوسائط والروابط.","مراجعة واعتماد وجدولة المنشورات."],["Publishing calendar by platform and format.","Copy drafts, media assets and destination links.","Review, approve and schedule posts."]],
+ leads:[["تسجيل الاستفسار ومصدره ومعلومات التواصل المسموح بها.","تحديد المرحلة والموظف المسؤول وأولوية المتابعة.","تسجيل محاولات التواصل والنتيجة والخطوة التالية."],["Capture enquiries, source and permitted contact details.","Set stage, owner and follow-up priority.","Log contact attempts, outcomes and next steps."]],
+ offers:[["اسم العرض والخدمات المشمولة والفئة المستهدفة.","الشروط والاستثناءات وتاريخ البداية والنهاية.","اعتماد العرض ومراجعة ظهوره قبل النشر."],["Offer name, included services and target audience.","Terms, exclusions, start date and end date.","Approve the offer and review its display before publishing."]],
+ content:[["تنظيم النصوص والمواد حسب الصفحة والحملة.","حفظ النسخ والملفات ومعلومات حقوق الاستخدام.","مراجعة المحتوى واعتماد النسخة النهائية."],["Organize copy and assets by page and campaign.","Track versions, files and usage rights.","Review content and approve the final version."]],
+ marketingAnalytics:[["مصادر الزيارات والقنوات المرتبطة.","تمييز الزيارات العضوية والمدفوعة والإحالات.","تعريف أحداث التحويل والتحقق من جودة القياس."],["Traffic sources and connected channels.","Separate organic, paid and referral traffic.","Define conversion events and validate tracking quality."]],
+ revenue:[["تسجيل الإيراد حسب الفرع والخدمة والفترة.","مطابقة المقبوضات مع وسائل الدفع والتسويات.","مراجعة القيود والمستندات قبل الإقفال."],["Record revenue by branch, service and period.","Reconcile receipts with payment methods and settlements.","Review entries and supporting documents before close."]],
+ expenses:[["طلب المصروف مع الجهة ومركز التكلفة.","تصنيف المصروف وإرفاق المستندات المؤيدة.","مراجعة حدود الصلاحية والاعتماد قبل الصرف."],["Expense request with department and cost centre.","Categorize the expense and attach supporting documents.","Check approval limits and authorization before payment."]],
+ invoices:[["بيانات الفاتورة والجهة وتاريخ الإصدار.","مواعيد الاستحقاق والتحصيل ووسائل الدفع.","متابعة المتأخرات والتسويات والإشعارات الدائنة."],["Invoice details, counterparty and issue date.","Due dates, collections and payment methods.","Track overdue items, settlements and credit notes."]],
+ budgets:[["تحديد الفترة والميزانية المعتمدة لكل بند.","توزيع المخصصات على الأقسام والفروع.","مراجعة الانحرافات وطلبات إعادة التخصيص."],["Set the period and approved budget for each line.","Allocate budgets across departments and branches.","Review variances and reallocation requests."]],
+ payroll:[["إعداد دورة الرواتب للفترة والموظفين المخولين.","مراجعة البدلات والاستقطاعات بسرية.","اعتماد مزدوج وتدقيق قبل أي صرف فعلي."],["Prepare the payroll period for authorized staff only.","Confidential review of allowances and deductions.","Dual approval and audit before any real disbursement."]],
+ financialReports:[["اختيار الفترة ونطاق الفروع ومصدر البيانات.","مراجعة قائمة الدخل والتدفق النقدي والتسويات.","إقفال الفترة وتصدير التقارير المعتمدة."],["Select period, branch scope and data sources.","Review income, cash flow and reconciliations.","Close the period and export approved reports."]],
+ employees:[["البيانات الوظيفية الأساسية والقسم والدور.","العقود وتواريخ السريان والتنبيهات.","مستندات الموظف بصلاحيات وصول محددة."],["Core employment details, department and role.","Contracts, effective dates and reminders.","Employee documents under restricted access."]],
+ recruitment:[["الوظائف المفتوحة ومتطلبات كل شاغر.","ملفات المرشحين ومراحل الفرز والمقابلات.","التقييم والعروض وقرار التوظيف."],["Open roles and requirements for each vacancy.","Candidate profiles, screening and interview stages.","Evaluation, offers and hiring decision."]],
+ attendance:[["جدول الورديات حسب الفريق والفرع.","تسجيل الحضور والانصراف والاستثناءات.","مراجعة التأخير والساعات الإضافية وفق السياسة."],["Shift roster by team and branch.","Clock-in, clock-out and attendance exceptions.","Review lateness and overtime under policy."]],
+ leave:[["طلبات الإجازات وتواريخها ونوعها.","الأرصدة والسياسات والاستحقاق.","تسلسل الموافقات وتحديث الجدول بعد الاعتماد."],["Leave requests, dates and leave type.","Balances, policies and eligibility.","Approval sequence and roster update after authorization."]],
+ performance:[["الأهداف المتفق عليها ومؤشرات قياسها.","مواعيد التقييم وملاحظات المدير والموظف.","خطط التطوير والإجراءات المتفق عليها."],["Agreed goals and their measurement criteria.","Review dates and manager/employee feedback.","Development plans and agreed actions."]],
+ training:[["البرامج التدريبية ومخرجات التعلم.","المهارات المطلوبة والشهادات وتواريخ الانتهاء.","تسجيل الحضور وقياس إتمام البرنامج."],["Training programmes and learning outcomes.","Required skills, certificates and expiry dates.","Record attendance and measure completion."]],
+ pages:[["قائمة الصفحات ومساراتها بالعربية والإنجليزية.","إدارة المسودات ومراجعات النصوص والوسائط.","اعتماد النشر والتحقق من النسخة قبل الإطلاق."],["Page list and Arabic/English URL paths.","Manage drafts and copy/media reviews.","Approve publishing and verify the release version."]],
+ clinicians:[["ملفات مقدمي الخدمة والتخصصات المعتمدة.","المؤهلات والنبذة والمعلومات المنشورة للزوار.","مراجعة الخدمات المرتبطة وصحة العرض العام."],["Clinician profiles and approved specialties.","Credentials, biographies and visitor-facing details.","Review linked services and public presentation."]],
+ media:[["تصنيف الصور والملفات حسب الاستخدام.","بيانات المصدر والترخيص والنص البديل.","مراجعة الجودة والحجم قبل استخدام الوسائط."],["Categorize images and files by use.","Source, licence and alternative-text metadata.","Review quality and file size before use."]],
+ homepage:[["ترتيب أقسام الصفحة الرئيسية وأولوياتها.","مراجعة العناوين والصور وأزرار الإجراء.","معاينة العرض على الهاتف وسطح المكتب قبل النشر."],["Order homepage sections and set priorities.","Review headlines, imagery and calls to action.","Preview mobile and desktop layouts before publishing."]],
+ contacts:[["صندوق رسائل الزوار حسب الموضوع والقناة.","تعيين الرسالة للموظف وتحديد أولوية الرد.","تسجيل الرد والمتابعة وحالة الإغلاق."],["Visitor messages by topic and channel.","Assign an owner and set response priority.","Record replies, follow-up and closure status."]],
+ seo:[["عنوان الصفحة والوصف التعريفي لكل لغة.","فحص الروابط والعناوين والبيانات المنظمة.","مراجعة الفهرسة وملف sitemap قبل النشر."],["Page title and meta description for each language.","Check URLs, headings and structured metadata.","Review indexing and sitemap before publishing."]],
+ users:[["حسابات الدخول وحالة التفعيل لكل مستخدم.","ربط المستخدم بالقسم والدور المناسب.","مراجعة الدعوات والجلسات وإلغاء الوصول عند الحاجة."],["Sign-in accounts and activation status.","Assign each user to the correct department and role.","Review invitations and sessions; revoke access when needed."]],
+ roles:[["تعريف الأدوار الوظيفية ومجالاتها.","تحديد صلاحيات القراءة والإضافة والتعديل والاعتماد.","مراجعة دورية لمبدأ أقل صلاحية لازمة."],["Define job roles and their scope.","Set read, create, edit and approval permissions.","Periodically review least-privilege access."]],
+ assets:[["سجل الأجهزة ومواقع استخدامها وعهدتها.","التراخيص والأرقام المرجعية ومواعيد التجديد.","الصيانة والحالة الفنية وخطة الاستبدال."],["Device register, assigned location and custodian.","Licences, reference IDs and renewal dates.","Maintenance, technical condition and replacement plan."]],
+ security:[["سياسات الدخول وكلمات المرور والمصادقة.","مراجعة الجلسات والتنبيهات ومحاولات الدخول.","تتبع الحوادث والإجراءات التصحيحية وسجل التدقيق."],["Sign-in, password and authentication policies.","Review sessions, alerts and login attempts.","Track incidents, remediation and audit history."]],
+ backups:[["جدول النسخ ونطاق الأنظمة المشمولة.","التحقق من سلامة النسخ ومكان تخزينها.","اختبار الاستعادة وتوثيق زمن الاسترجاع."],["Backup schedule and covered systems.","Verify backup integrity and storage location.","Test recovery and document restoration time."]],
+ support:[["تسجيل البلاغ وتصنيفه حسب الخدمة.","تحديد الأولوية والموظف ووقت الاستجابة المستهدف.","توثيق التشخيص والحل وإغلاق الطلب."],["Log and categorize the issue by service.","Set priority, owner and response target.","Document diagnosis, resolution and ticket closure."]]
+};
+function moduleWorkspacePanels(id,lang){
+ const d=moduleWorkspaceDetails[id]||["سجل الوحدة","إجراءات العمل","المراجعة والمتابعة","Module register","Work actions","Review & follow-up"];
+ const ar=lang==="ar",items=[ar?d[0]:d[3],ar?d[1]:d[4],ar?d[2]:d[5]];
+ const copy=modulePanelCopy[id]||[["عرض السجلات والحقول الخاصة بهذه الوحدة.","تنظيم خطوات العمل والضوابط المطلوبة.","متابعة المراجعة والاعتماد وسجل التغييرات."],["Review records and fields for this module.","Organize its workflow and required controls.","Track review, approval and change history."]];
+ const icons=["▤","◷","✧"];
+ return `<div class="module-panels-grid">${items.map((v,i)=>`<article class="module-info-card"><span>${icons[i]}</span><strong>${v}</strong><p>${copy[ar?0:1][i]}</p><small>${ar?"واجهة معاينة — تحتاج ربطاً تشغيلياً":"Preview interface · operational integration required"}</small></article>`).join("")}</div>`;
 }
-
-function renderModules(key, query = "") {
-  const list = departments[key].modules.filter(module => {
-    const name = currentLanguage === "ar" ? module[0] : module[2];
-    const desc = currentLanguage === "ar" ? module[1] : module[3];
-    return (name + " " + desc).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
-  });
-  moduleGrid.innerHTML = list.length ? list.map(module => `
-    <article class="module-card">
-      <span class="module-icon">${module[4]}</span>
-      <div class="module-copy"><h4>${currentLanguage === "ar" ? module[0] : module[2]}</h4><p>${currentLanguage === "ar" ? module[1] : module[3]}</p></div>
-      <span class="module-status">${currentLanguage === "ar" ? "مخطط" : "Planned"}</span>
-    </article>`).join("") : `<div class="no-results">${currentLanguage === "ar" ? "لا توجد وحدات تطابق البحث." : "No modules match your search."}</div>`;
+const moduleWarnings={
+ patients:["ممنوع إدخال أسماء أو أرقام هواتف أو ملفات أو معلومات صحية حقيقية. يلزم تشفير البيانات وصلاحيات خادمية وسجل اطلاع قبل التشغيل.","Do not enter real names, phone numbers, records or health information. Encryption, server-side access controls and access logs are required before launch."],
+ appointments:["لا تُستخدم هذه المعاينة لإدارة حجوزات فعلية أو مشاركة بيانات المراجعين. يلزم ربط آمن مع نظام الحجز.","Do not manage real bookings or share visitor data in this preview. Secure booking-system integration is required."],
+ payroll:["بيانات الرواتب والاستحقاقات شديدة الحساسية. لا تُدخل أي مبالغ أو بيانات موظفين حقيقية قبل تفعيل التحكم الخادمي والتدقيق.","Payroll and compensation data are highly sensitive. Do not enter real amounts or employee data before server-side access controls and auditing are active."],
+ employees:["لا ترفع عقوداً أو مستندات هوية أو بيانات شخصية حقيقية إلى هذه المعاينة.","Do not upload real contracts, identity documents or personal information to this preview."],
+ users:["إدارة الحسابات هنا شكلية فقط. لا توجد مصادقة أو جلسات أو إدارة مستخدمين فعلية.","Account management is visual only. Authentication, sessions and real user administration are not implemented."],
+ roles:["هذه معاينة وصفية للأدوار؛ لا تطبق صلاحيات فعلية. يجب فرض أقل صلاحية لازمة على الخادم.","This is a descriptive role preview; it does not enforce permissions. Least privilege must be enforced server-side."],
+ security:["لا توجد مراقبة أمنية أو جلسات فعلية متصلة. لا تعتبر هذه الصفحة نظام حماية أو سجل تدقيق.","No live security monitoring or sessions are connected. This page is not a security control or audit log."],
+ backups:["لا توجد نسخ احتياطية فعلية أو آلية استعادة متصلة. يجب اختبار الاستعادة والتحقق منها قبل الاعتماد.","No real backups or recovery process are connected. Recovery must be tested and verified before relying on it."],
+ revenue:["الأرقام والتسويات المالية غير متصلة بمصدر محاسبي. لا تعتمد هذه المعاينة لإثبات الإيرادات.","Financial figures and settlements are not connected to an accounting source. Do not use this preview as proof of revenue."],
+ expenses:["لا تسجل مصروفات أو بيانات موردين حقيقية هنا؛ الاعتمادات والصرف غير متصلين.","Do not record real expenses or supplier data here; approvals and disbursements are not connected."],
+ invoices:["الفواتير والمدفوعات المعروضة توضيحية فقط؛ لا توجد عملية تحصيل أو مطابقة فعلية.","Invoices and payments are illustrative only; no real collection or reconciliation is available."]
+};
+function specializedDetailPage(d,m){
+ const id=m[0], c=moduleBlueprints[id];
+ if(!c)return shellTitle(language==="ar"?m[1]:m[2],language==="ar"?m[3]:m[4],language==="ar"?d.ar:d.en)+`<div class="glass-panel empty-state"><h2>${t("هذه الوحدة قيد التخصيص","This module is being customized")}</h2></div>`;
+ const title=language==="ar"?m[1]:m[2], desc=language==="ar"?m[3]:m[4], metrics=c.stats.map(s=>[language==="ar"?s[0]:s[1],s[2],t("بيانات عرض فقط","Preview data only"),""]);
+ const sideTitle=language==="ar"?c.side[0]:c.side[1], sideItems=c.sideItems.map(x=>[language==="ar"?x[0]:x[1],language==="ar"?x[2]:x[3]]);
+ const visualKinds={locations:["خريطة توزيع الفروع","Branch footprint"],calendar:["توزيع المواعيد على اليوم","Daily schedule"],directory:["اكتمال الملفات","Profile completeness"],feedback:["قنوات استقبال الملاحظات","Feedback channels"],checklist:["حالة قوائم التشغيل","Operations checklist"],campaign:["مراحل الحملات","Campaign stages"],pipeline:["مسار المتابعة","Follow-up pipeline"],pricing:["حالة العروض","Offer status"],editorial:["حالة المحتوى","Content workflow"],analytics:["مؤشرات القنوات","Channel metrics"],ledger:["ملخص الحركة المالية","Financial activity"],billing:["حالة الفواتير","Invoice status"],budget:["مقارنة بنود الميزانية","Budget lines"],payroll:["مراجعة دورة الرواتب","Payroll review"],reports:["حالة إعداد التقارير","Report preparation"],attendance:["توزيع الحضور","Attendance distribution"],approvals:["طلبات بانتظار الإجراء","Pending approvals"],reviews:["دورة مراجعة الأداء","Review cycle"],learning:["مسار التدريب","Training pathway"],cms:["مراحل نشر الصفحة","Publishing workflow"],media:["توزيع مكتبة الوسائط","Media library"],builder:["بنية الصفحة","Page structure"],inbox:["حالة صندوق الرسائل","Inbox status"],seo:["فحص أساسيات SEO","SEO audit"],permissions:["مراجعة الصلاحيات","Permission review"],inventory:["حالة الأصول التقنية","IT asset status"],security:["مراجعة عناصر الأمن","Security review"],backup:["خطة الاستعادة","Recovery plan"],tickets:["حالة طلبات الدعم","Support tickets"]};
+ const visual=visualKinds[c.kind]||["ملخص الوحدة","Module summary"];
+ const rows=c.rows;
+ return shellTitle(title,desc,language==="ar"?d.ar:d.en)+
+ `<div class="module-context"><button class="back-link" data-go="${d.id}">← ${t("العودة إلى لوحة القسم","Back to department")}</button><span class="sample-tag">✳ ${t("بيانات تجريبية فقط","Sample data only")}</span></div>
+ <div class="module-hero glass-panel specialized-hero"><div class="module-hero-icon">${m[5]}</div><div><span class="eyebrow">${language==="ar"?d.ar:d.en} / ${t("مساحة عمل متخصصة","SPECIALIZED WORKSPACE")}</span><h2>${title}</h2><p>${desc}</p></div><div class="hero-actions"><button class="primary-action" data-action="module-add">＋ ${language==="ar"?c.action[0]:c.action[1]}</button><button class="secondary-button" data-action="export-module">↓ ${t("تصدير","Export")}</button></div></div>
+ <div class="metrics-grid specialized-metrics">${metrics.map(metricCard).join("")}</div>
+ <div class="specialized-workspace">
+  <section class="glass-panel specialized-primary"><div class="panel-heading"><div><span class="eyebrow">${t("مساحة العمل","WORKSPACE")}</span><h3>${language==="ar"?visual[0]:visual[1]}</h3><p>${t("تصور لطريقة تنظيم ومتابعة هذه الوحدة.","A purpose-built view for managing this module.")}</p></div><span class="soft-badge">${t("تصميم أولي","UI concept")}</span></div>
+  ${specializedVisual(id,c,language)}
+  ${moduleWorkspacePanels(id,language)}
+  <div class="specialized-section-heading"><div><span class="eyebrow">${t("إدارة السجلات","RECORD MANAGEMENT")}</span><h3>${t("قائمة العمل","Work list")}</h3></div><button class="text-button" data-action="module-add">＋ ${language==="ar"?c.action[0]:c.action[1]}</button></div>
+  ${moduleTableMarkup(id,c)}
+  </section>
+  <aside class="glass-panel specialized-aside"><div class="panel-heading"><div><span class="eyebrow">${t("متابعة الوحدة","MODULE MONITOR")}</span><h3>${sideTitle}</h3></div><span class="readiness-ring">${c.kind==="security"?"!":"✦"}</span></div>
+  <div class="specialized-checklist">${sideItems.map((item,i)=>`<div class="specialized-check-row"><span class="check-index">0${i+1}</span><div><strong>${esc(item[0])}</strong><small>${esc(item[1])}</small></div><span class="check-arrow">›</span></div>`).join("")}</div>
+  <div class="module-guidance"><span>ⓘ</span><p>${(moduleWarnings[id]?(language==="ar"?moduleWarnings[id][0]:moduleWarnings[id][1]):(c.warning||t("تُفعّل العمليات الفعلية بعد ربط قاعدة البيانات والصلاحيات المناسبة.","Live workflows will be enabled after database and permission integration.")))}</p></div>
+  <div class="module-action-stack"><button class="secondary-button" data-action="module-guide">${t("دليل استخدام الوحدة","Module guide")}</button><button class="secondary-button" data-action="module-settings">${t("إعدادات الوحدة","Module settings")}</button></div>
+  </aside>
+ </div>`;
 }
-
-function animatePageContent() {
-  const content = document.querySelector(".page-content");
-  if (!content) return;
-  content.classList.remove("page-enter");
-  void content.offsetWidth;
-  content.classList.add("page-enter");
+function websiteEditorMarkup(id,lang){
+ const state=websiteDraftState[id]||(websiteDraftState[id]={ar:{title:"",description:""},en:{title:"",description:""}});
+ const value=state[lang]||{title:"",description:""};
+ return `<div class="website-editor-grid"><section class="website-editor-form"><div class="editor-field"><label for="websiteDraftTitle">${lang==="ar"?"عنوان الصفحة":"Page title"}</label><input id="websiteDraftTitle" maxlength="90" data-website-field="title" value="${esc(value.title)}" placeholder="${lang==="ar"?"اكتب عنواناً واضحاً":"Write a clear page title"}"></div><div class="editor-field"><label for="websiteDraftDescription">${lang==="ar"?"الوصف المختصر":"Short description"}</label><textarea id="websiteDraftDescription" rows="4" maxlength="320" data-website-field="description" placeholder="${lang==="ar"?"اكتب وصفاً موجزاً للصفحة":"Write a concise page summary"}">${esc(value.description)}</textarea></div><div class="editor-actions"><button class="primary-action" data-action="save-website-draft">${lang==="ar"?"حفظ مسودة المعاينة":"Save preview draft"}</button><button class="secondary-button" data-action="website-publish">${lang==="ar"?"طلب مراجعة النشر":"Request publishing review"}</button></div><small>${lang==="ar"?"الحفظ داخل الذاكرة المؤقتة لهذه الجلسة فقط؛ لا يتم تعديل الموقع المنشور.":"Saved in this session only; the published website is not changed."}</small></section><aside class="website-live-preview"><span class="eyebrow">${lang==="ar"?"معاينة مباشرة":"LIVE PREVIEW"}</span><div class="website-preview-brand">HEALEXIA <i>CLINIC</i></div><h3 data-website-preview-title>${esc(value.title)}</h3><p data-website-preview-description>${esc(value.description)}</p><div class="website-preview-cta">${lang==="ar"?"احجز استشارتك":"Book a consultation"}</div><small>${lang==="ar"?"تصميم معاينة — لا يُنشر تلقائياً":"Preview only · not published automatically"}</small></aside></div>`;
 }
-
-function navigate(section) {
-  currentSection = section;
-  animatePageContent();
-  navButtons.forEach(button => button.classList.toggle("active", button.dataset.section === section));
-  const isOverview = section === "overview";
-  const isSettings = section === "settings";
-  overviewPanel.hidden = !isOverview;
-  departmentPanel.hidden = isOverview || isSettings;
-  settingsPanel.hidden = !isSettings;
-  document.getElementById("sidebar").classList.remove("open");
-
-  if (isOverview) {
-    pageTitle.textContent = currentLanguage === "ar" ? "مركز التحكم الرئيسي" : "Control Center";
-    pageSubtitle.textContent = currentLanguage === "ar" ? "إدارة أعمال هيلكسيا كلينك من مساحة عمل موحّدة." : "Manage Healexia Clinic from one unified workspace.";
-    breadcrumbCurrent.textContent = currentLanguage === "ar" ? "نظرة عامة" : "Overview";
-  } else if (isSettings) {
-    pageTitle.textContent = currentLanguage === "ar" ? "الإعدادات والصلاحيات" : "Settings & permissions";
-    pageSubtitle.textContent = currentLanguage === "ar" ? "إعداد بنية المستخدمين والتحكم بالوصول." : "Configure users and access control.";
-    breadcrumbCurrent.textContent = pageTitle.textContent;
-  } else {
-    const item = departments[section];
-    pageTitle.textContent = currentLanguage === "ar" ? item.title : item.enTitle;
-    pageSubtitle.textContent = currentLanguage === "ar" ? item.description : item.enDescription;
-    breadcrumbCurrent.textContent = pageTitle.textContent;
-    document.getElementById("departmentIcon").textContent = item.icon;
-    document.getElementById("departmentEyebrow").textContent = item.eyebrow;
-    document.getElementById("departmentTitle").textContent = pageTitle.textContent;
-    document.getElementById("departmentDescription").textContent = pageSubtitle.textContent;
-    document.getElementById("moduleSearch").value = "";
-    renderModules(section);
-  }
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function specializedVisual(id,c,lang){
+ const kind=c.kind;
+ const bars=[42,66,54,83,61,91], names=lang==="ar"?["أ","ث","ر","خ","ج","س"]:["Mon","Tue","Wed","Thu","Fri","Sat"];
+ const label=(ar,en)=>lang==="ar"?ar:en;
+ if(kind==="catalog"){
+  const items=lang==="ar"?[["استشارة أولية","تعريف الخدمة ومدتها ومتطلبات الحجز"],["جلسة متابعة","مراجعة الخطة وتحديث التوصيات"],["خدمات تخصصية","خدمات مرتبطة بالتخصصات المعتمدة"]]:[["Initial consultation","Service overview, duration and booking requirements"],["Follow-up session","Review plan and update recommendations"],["Specialist services","Services mapped to approved specialties"]];
+  return `<div class="catalog-grid">${items.map((x,i)=>`<article class="catalog-card"><span class="catalog-icon">${["✧","◷","✚"][i]}</span><strong>${x[0]}</strong><p>${x[1]}</p><small>${label("مثال توضيحي · يحتاج اعتماد","Illustrative · approval required")}</small></article>`).join("")}</div>`;
+ }
+ if(kind==="pricing"){
+  const items=lang==="ar"?[["عرض تعريفي","مسودة","مراجعة الشروط"],["باقة متابعة","قيد المراجعة","التحقق من المدة"],["عرض موسمي","مجدول","بانتظار الاعتماد"]]:[["Welcome offer","Draft","Review terms"],["Follow-up package","In review","Verify duration"],["Seasonal offer","Scheduled","Awaiting approval"]];
+  return `<div class="offer-grid">${items.map((x,i)=>`<article class="offer-card"><div><span>${label("عرض تجريبي","DEMO OFFER")} 0${i+1}</span><b>${x[1]}</b></div><strong>${x[0]}</strong><small>${x[2]}</small></article>`).join("")}</div>`;
+ }
+ if(kind==="analytics"){
+  const channels=lang==="ar"?[["الموقع الإلكتروني","الزيارات والتحويلات"],["منصات التواصل","الوصول والتفاعل"],["الإعلانات المدفوعة","الإنفاق والنتائج"],["الإحالات","مصادر الاستفسارات"]]:[["Website","Visits and conversions"],["Social media","Reach and engagement"],["Paid campaigns","Spend and outcomes"],["Referrals","Enquiry sources"]];
+  return `<div class="channel-breakdown">${channels.map((x,i)=>`<div class="channel-row"><span class="channel-symbol">${["◎","◈","↗","⌁"][i]}</span><div><strong>${x[0]}</strong><small>${x[1]}</small></div><b>${label("بانتظار الربط","Awaiting data")}</b></div>`).join("")}</div><p class="visual-disclaimer">${label("لن تظهر نسب أو نتائج قبل ربط مصادر التحليلات الفعلية.","No percentages or results are shown until analytics sources are connected.")}</p>`;
+ }
+ if(kind==="calendar"||kind==="attendance"){
+  return `<div class="week-strip">${names.map((n,i)=>`<div class="week-day ${i===2?"selected":""}"><small>${n}</small><strong>${String(16+i).padStart(2,"0")}</strong><i>${i===2?"●":i%2?"·":"○"}</i></div>`).join("")}</div><div class="schedule-list">${["09:00","10:30","12:00","13:30"].map((time,i)=>`<div class="schedule-slot"><time>${time}</time><span class="schedule-line"></span><div><strong>${lang==="ar"?["موعد / إجراء تجريبي 01","موعد / إجراء تجريبي 02","موعد / إجراء تجريبي 03","موعد / إجراء تجريبي 04"][i]:["Demo booking / task 01","Demo booking / task 02","Demo booking / task 03","Demo booking / task 04"][i]}</strong><small>${label("عنصر توضيحي غير متصل","Illustrative item · not connected")}</small></div><b>${label(i%2?"مجدول":"بانتظار الربط",i%2?"Scheduled":"Awaiting data")}</b></div>`).join("")}</div>`;
+ }
+ if(kind==="ledger"||kind==="billing"||kind==="budget"||kind==="payroll"||kind==="reports"){
+  return `<div class="finance-summary-grid">${[label("مراجعة المستندات","Document review"),label("المطابقة","Reconciliation"),label("الاعتماد","Approval")].map((x,i)=>`<div class="finance-stage"><span>0${i+1}</span><strong>${x}</strong><small>${label("يتطلب ربطاً","Integration required")}</small></div>`).join("")}</div><div class="finance-placeholder"><strong>${label("ملخص مالي غير متاح بعد","Financial summary unavailable")}</strong><p>${label("ستظهر الأرقام بعد ربط دفتر الأستاذ والفواتير والمدفوعات. لا توجد أرصدة محسوبة في هذه المعاينة.","Figures will appear after connecting the ledger, invoices and payments. No balances are calculated in this preview.")}</p></div>`;
+ }
+ if(id==="pages"||id==="homepage")return websiteEditorMarkup(id,lang);
+ if(kind==="cms"||kind==="builder"||kind==="editorial"||kind==="media"||kind==="seo"){
+  return `<div class="content-workflow"><div class="content-preview-card"><span class="eyebrow">${label("معاينة المحتوى","CONTENT PREVIEW")}</span><div class="content-preview-line long"></div><div class="content-preview-line"></div><div class="content-preview-line short"></div><div class="content-preview-image">✧</div><small>${label("منطقة معاينة تصميمية — لا تعدّل الموقع المنشور","Visual preview area — does not edit the published website")}</small></div><div class="workflow-steps">${(lang==="ar"?["مسودة","مراجعة","اعتماد","نشر"]:["Draft","Review","Approve","Publish"]).map((v,i)=>`<div class="workflow-step ${i===0?"current":""}"><i>${i+1}</i><strong>${v}</strong><small>${label("مرحلة سير العمل","Workflow stage")}</small></div>`).join("")}</div></div>`;
+ }
+ if(kind==="pipeline"||kind==="campaign"||kind==="approvals"||kind==="tickets"||kind==="reviews"||kind==="learning"){
+  return `<div class="pipeline-board">${(lang==="ar"?["جديد","قيد العمل","بانتظار المراجعة","مكتمل"]:["New","In progress","In review","Completed"]).map((v,i)=>`<div class="pipeline-column"><div><strong>${v}</strong><span>${["—","—","—","—"][i]}</span></div><article><b>${label("بطاقة متابعة تجريبية","Sample workflow card")}</b><small>${label("مثال لتوزيع عناصر العمل","Illustrative work item")}</small></article>${i<3?'<article class="pipeline-ghost"></article>':''}</div>`).join("")}</div><p class="visual-disclaimer">${label("أعداد العناصر غير معروضة لأنها غير متصلة بمصدر بيانات.","Item counts are hidden because no data source is connected.")}</p>`;
+ }
+ if(kind==="directory"||kind==="locations"||kind==="inventory"||kind==="permissions"||kind==="security"||kind==="backup"||kind==="checklist"||kind==="feedback"||kind==="inbox"){
+  const labels=lang==="ar"?["الأساسيات","قيد المراجعة","بانتظار اعتماد","مكتمل","يحتاج تحديث","مؤجل"]:["Basics","In review","Awaiting approval","Complete","Needs update","On hold"];
+  return `<div class="specialized-bars">${labels.map((v)=>`<div class="specialized-bar-row"><span>${v}</span><i><b style="width:0%"></b></i><small>—</small></div>`).join("")}</div><p class="visual-disclaimer">${label("يتم إظهار مراحل العمل دون نسب إنجاز غير مستندة إلى بيانات فعلية.","Workflow stages are shown without unsupported completion percentages.")}</p>`;
+ }
+ return `<div class="visual-empty"><span>✧</span><strong>${label("مساحة العمل بانتظار البيانات","Workspace awaiting data")}</strong><p>${label("سيتم عرض المؤشرات والتوزيعات هنا بعد ربط مصدر البيانات الخاص بهذه الوحدة.","Metrics and breakdowns will appear here after this module's data source is connected.")}</p></div>`;
 }
-
-function setLanguage(language) {
-  currentLanguage = language;
-  applyFixedText();
-  renderDepartmentCards();
-  renderDepartmentSubmenus();
-  if (departments[currentSection]) renderModules(currentSection);
-  renderDepartmentSubmenus();
-  navigate(currentSection);
-  try { localStorage.setItem("healexia-dashboard-language", language); } catch (_) {}
+function overviewPage(){
+ return shellTitle(t("صباح الخير، هيلكسيا","Good morning, Healexia"),t("نظرة تنفيذية موحدة على إدارات العيادة وأعمالها.","A unified executive view across clinic departments and operations."),t("النظرة التنفيذية","EXECUTIVE OVERVIEW"))+
+ `<div class="executive-grid"><section class="glass-panel executive-main"><div class="panel-heading"><div><span class="eyebrow">${t("مؤشرات عامة","EXECUTIVE METRICS")}</span><h3>${t("نظرة عامة على الأداء","Performance at a glance")}</h3><p>${t("مؤشرات توضيحية — لا توجد مصادر بيانات متصلة بعد.","Illustrative indicators — no live data sources connected.")}</p></div><span class="period-chip">${t("نظرة تجريبية","DEMO VIEW")} ⌄</span></div><div class="executive-stats">${[[t("حجوزات اليوم","Today's bookings"),"—"],[t("إيرادات الشهر","Monthly revenue"),"—"],[t("المراجعون النشطون","Active patients"),"—"],[t("أفراد الفريق","Team members"),"—"]].map((x,i)=>`<div><small>${x[0]}</small><strong>${x[1]}</strong><em>${t("بانتظار ربط المصدر","Awaiting data connection")}</em></div>`).join("")}</div>${chartMarkup(t("مؤشر أداء العيادة","Clinic performance trend"),t("عرض تجريبي بدون بيانات فعلية","Illustrative preview — no live records"))}</section><section class="glass-panel executive-side"><div class="panel-heading"><div><span class="eyebrow">${t("مركز المتابعة","FOLLOW-UP CENTER")}</span><h3>${t("أولويات اليوم","Today's priorities")}</h3></div><span class="priority-count">0</span></div><div class="chart-empty-state compact-empty"><span>✓</span><strong>${t("مركز المتابعة بانتظار الربط","Follow-up centre awaiting integration")}</strong><p>${t("ستظهر هنا مهام الحجز ومراجعات المحتوى وطلبات الموظفين والتنبيهات بعد ربط الوحدات.","Booking tasks, content reviews, staff requests and alerts will appear here after module integration.")}</p></div></section></div>
+ <div class="section-title"><div><span class="eyebrow">${t("مساحات العمل","WORKSPACES")}</span><h2>${t("إدارات هيلكسيا","Healexia departments")}</h2></div><span>${t("6 إدارات · 36 وحدة","6 departments · 36 modules")}</span></div>
+ <div class="department-grid">${departments.map(d=>`<button class="department-card" data-go="${d.id}"><span class="department-card-top"><i>${iconSet[d.id]}</i><b>↖</b></span><strong>${language==="ar"?d.ar:d.en}</strong><p>${language==="ar"?d.descAr:d.descEn}</p><span class="department-card-bottom">${t("فتح لوحة القسم","Open department")} <small>06 ${t("وحدات","modules")}</small></span></button>`).join("")}</div>
+ <div class="content-grid-main overview-lower">${activityMarkup("management")}<article class="glass-panel readiness-panel"><div class="panel-heading"><div><span class="eyebrow">${t("جاهزية النظام","SYSTEM READINESS")}</span><h3>${t("حالة التأسيس","Foundation status")}</h3></div><span class="readiness-ring">UI</span></div><div class="readiness-item"><span>${t("واجهة المستخدم","User interface")}</span><b class="state-done">${t("مبنية","Built")}</b></div><div class="readiness-item"><span>${t("قاعدة البيانات","Database")}</span><b>${t("غير متصلة","Not connected")}</b></div><div class="readiness-item"><span>${t("تسجيل الدخول","Authentication")}</span><b>${t("غير مفعّل","Not enabled")}</b></div><div class="readiness-item"><span>${t("مصادر البيانات","Data sources")}</span><b>${t("تجريبية فقط","Demo only")}</b></div><p class="demo-disclaimer">${t("لا تستخدم هذه النسخة لتخزين بيانات مرضى أو معاملات مالية حقيقية.","Do not use this preview to store real patient or financial records.")}</p></article></div>`;
 }
-
-renderDepartmentSubmenus();
-navButtons.forEach(button => button.addEventListener("click", () => navigate(button.dataset.section)));
-document.querySelector(".primary-nav").addEventListener("click", event => {
-  const branch = event.target.closest(".nav-subitem");
-  if (!branch) return;
-  const key = branch.dataset.subsection;
-  const index = Number(branch.dataset.moduleIndex);
-  navigate(key);
-  document.querySelectorAll(".nav-subitem").forEach(node => node.classList.remove("active"));
-  branch.classList.add("active");
-  requestAnimationFrame(() => {
-    const target = moduleGrid.children[index];
-    if (target) {
-      target.classList.add("module-selected");
-      target.scrollIntoView({behavior:"smooth",block:"center"});
-    }
-  });
-});
-const moduleSearchInput = document.getElementById("moduleSearch");
-const globalSearchInput = document.getElementById("globalSearch");
-moduleSearchInput?.addEventListener("input", event => {
-  if (departments[currentSection]) renderModules(currentSection, event.target.value);
-});
-globalSearchInput?.addEventListener("input", event => {
-  if (departments[currentSection]) {
-    if (moduleSearchInput) moduleSearchInput.value = event.target.value;
-    renderModules(currentSection, event.target.value);
-  } else {
-    const firstDepartment = Object.keys(departments)[0];
-    navigate(firstDepartment);
-    if (moduleSearchInput) moduleSearchInput.value = event.target.value;
-    renderModules(firstDepartment, event.target.value);
-  }
-});
-document.addEventListener("keydown", event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();
-    globalSearchInput?.focus();
-  }
-});
-document.getElementById("mobileMenu").addEventListener("click", () => {
-  document.getElementById("sidebar").classList.toggle("open");
-});
-document.getElementById("languageToggle").addEventListener("click", () => {
-  setLanguage(currentLanguage === "ar" ? "en" : "ar");
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") document.getElementById("sidebar").classList.remove("open");
-});
-
-let savedLanguage = "ar";
-try { savedLanguage = localStorage.getItem("healexia-dashboard-language") || "ar"; } catch (_) {}
-setLanguage(savedLanguage === "en" ? "en" : "ar");
-
-/* Auto-hide the floating glass navbar while scrolling down; reveal on upward intent. */
-(() => {
-  const bar = document.querySelector(".topbar");
-  if (!bar) return;
-  let previousY = window.scrollY;
-  let ticking = false;
-  const threshold = 7;
-  const update = () => {
-    const currentY = window.scrollY;
-    const delta = currentY - previousY;
-    if (currentY <= 24) {
-      bar.classList.remove("topbar-hidden");
-    } else if (delta > threshold) {
-      bar.classList.add("topbar-hidden");
-    } else if (delta < -threshold) {
-      bar.classList.remove("topbar-hidden");
-    }
-    previousY = currentY;
-    ticking = false;
-  };
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }, {passive:true});
-})();
+function settingsPage(){
+ return shellTitle(t("إعدادات مساحة العمل","Workspace settings"),t("إعدادات العرض واللغة والأدوار المقترحة للنظام.","Display, language and planned system roles."),t("الإعدادات","SETTINGS"))+`
+ <div class="settings-grid">
+ <article class="glass-panel settings-card"><span class="settings-icon">🌐</span><h3>${t("اللغة والاتجاه","Language & direction")}</h3><p>${t("تبديل كامل بين العربية RTL والإنجليزية LTR.","Switch between Arabic RTL and English LTR.")}</p><button class="secondary-button" id="settingsLanguage">${t("تغيير اللغة","Change language")}</button></article>
+ <article class="glass-panel settings-card"><span class="settings-icon">♙</span><h3>${t("المستخدمون والأدوار","Users & roles")}</h3><p>${t("تخطيط أدوار المدير العام ومديري الأقسام والموظفين.","Planned roles for super admin, department managers and staff.")}</p><span class="soft-badge">${t("بانتظار المصادقة الآمنة","Awaiting secure authentication")}</span></article>
+ <article class="glass-panel settings-card"><span class="settings-icon">⚿</span><h3>${t("مصفوفة الصلاحيات","Permission matrix")}</h3><p>${t("تحديد الصلاحيات حسب الدور والقسم ومبدأ أقل وصول.","Permissions by role and department, following least privilege.")}</p><button class="secondary-button" data-action="permissions">${t("معاينة الأدوار","Preview roles")}</button></article>
+ <article class="glass-panel settings-card"><span class="settings-icon">⛨</span><h3>${t("الأمان وسجل التدقيق","Security & audit log")}</h3><p>${t("تسجيل الدخول وتغييرات الصلاحيات والإجراءات الحساسة.","Sign-ins, permission changes and sensitive actions.")}</p><span class="soft-badge">${t("مخطط للتطوير","Planned")}</span></article>
+ </div><div class="glass-panel security-note"><h3>${t("ملاحظة أمنية مهمة","Important security note")}</h3><p>${t("هذه واجهة أمامية تجريبية. لا يوجد تسجيل دخول أو صلاحيات فعلية أو قاعدة بيانات. لا تدخل بيانات شخصية أو سريرية أو مالية حقيقية. سيتم بناء المصادقة والتحكم بالوصول على الخادم قبل التشغيل.","This is a frontend preview only. There is no real sign-in, authorization or database. Do not enter personal, clinical or financial information. Server-side authentication and access control must be implemented before operational use.")}</p></div>`;
+}
+function render(){
+ renderNav();
+ const root=$("viewRoot");
+ root.innerHTML=activeDept==="overview"?overviewPage():activeDept==="settings"?settingsPage():activeModule?specializedDetailPage(dept(activeDept),dept(activeDept).modules.find(m=>m[0]===activeModule)):departmentHome(activeDept);
+ root.classList.remove("page-enter");void root.offsetWidth;root.classList.add("page-enter");
+ $("sidebar").classList.remove("open");$("mobileMenu").setAttribute("aria-expanded","false");
+ if(globalQuery){const input=$("globalSearch");if(input)input.value=globalQuery;}
+}
+function go(id){activeDept=id;activeModule=null;globalQuery="";$("globalSearch").value="";window.scrollTo({top:0,behavior:"smooth"});render();}
+function openModule(id){const found=moduleById(id);if(!found)return;activeDept=found.dept.id;activeModule=id;globalQuery="";$("globalSearch").value="";window.scrollTo({top:0,behavior:"smooth"});render();}
+function setLanguage(next){language=next;try{localStorage.setItem("healexia-dashboard-language",next);}catch{}document.documentElement.lang=next;document.documentElement.dir=next==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;const dict={workspace:["مساحة العمل","WORKSPACE"],activeRole:["الدور النشط","ACTIVE ROLE"],adminName:["مدير النظام","System Admin"],preview:["معاينة ببيانات تجريبية","Sample data preview"],quickAction:["إجراء سريع","Quick action"],footer:["نسخة تصميمية تجريبية · لا تتصل ببيانات العيادة","Design preview · not connected to clinic data"]};if(dict[key])el.textContent=dict[key][next==="ar"?0:1];});$("languageToggle").textContent=next==="ar"?"EN":"عربي";$("globalSearch").placeholder=next==="ar"?"ابحث في الصفحات والوحدات...":"Search pages and modules...";render();}
+let modalReturnFocus=null;
+function closeModal(){const wasOpen=!$("modalBackdrop").hidden;$("modalBackdrop").hidden=true;$("modalFieldLabel").parentElement.hidden=false;if(wasOpen&&modalReturnFocus?.isConnected)modalReturnFocus.focus();}
+function openModalFrame(){modalReturnFocus=document.activeElement;$("modalBackdrop").hidden=false;}
+function showModal(title,desc,label,confirmText,callback){$("modalFieldLabel").parentElement.hidden=false;$("modalTitle").textContent=title;$("modalDescription").textContent=desc;$("modalFieldLabel").textContent=label;$("modalConfirm").textContent=confirmText;$("modalInput").value="";openModalFrame();$("modalInput").focus();$("modalConfirm").onclick=()=>{const value=$("modalInput").value.trim();if(!value){toast(t("يرجى إدخال قيمة أولاً","Please enter a value first"));$("modalInput").focus();return;}callback(value);closeModal();};}
+function showInfoModal(title,desc){$("modalTitle").textContent=title;$("modalDescription").textContent=desc;$("modalFieldLabel").parentElement.hidden=true;$("modalConfirm").textContent=t("إغلاق","Close");$("modalInput").value="";openModalFrame();$("modalConfirm").focus();$("modalConfirm").onclick=closeModal;}
+function exportVisibleTable(filename){
+ const table=$("viewRoot").querySelector(".table-panel");
+ if(!table){toast(t("لا يوجد جدول لتصديره.","There is no table to export."));return;}
+ const headers=[...table.querySelectorAll("thead th")].map(cell=>cell.textContent.trim());
+ const rows=[...table.querySelectorAll("tbody tr:not([hidden])")].map(row=>[...row.cells].map(cell=>cell.textContent.trim()));
+ if(!rows.length){toast(t("لا توجد سجلات مطابقة للفلاتر الحالية.","No records match the current filters."));return;}
+ const safeCell=value=>{let text=String(value??"");if(/^[\s\u0000-\u001f]*[=+@]/.test(text)||/^[\s\u0000-\u001f]*-/.test(text))text="\'"+text;return '"' + text.replace(/"/g,'""') + '"' ;};
+ const csv=[headers,...rows].map(row=>row.map(safeCell).join(",")).join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast(t("تم تصدير السجلات الظاهرة فقط كبيانات تجريبية.","Visible sample rows exported."));
+}
+function exportCurrentModule(){exportVisibleTable((activeModule||"module")+"-demo-export.csv");}
+function exportCurrent(){exportVisibleTable((activeDept||"healexia")+"-demo-export.csv");}
+$("primaryNav").addEventListener("click",e=>{const module=e.target.closest("[data-module]");if(module){openModule(module.dataset.module);return;}const target=e.target.closest("[data-go]");if(target)go(target.dataset.go);});
+$("viewRoot").addEventListener("click",e=>{const module=e.target.closest("[data-module]");if(module){openModule(module.dataset.module);return;}const target=e.target.closest("[data-go]");if(target){go(target.dataset.go);return;}const action=e.target.closest("[data-action]")?.dataset.action;if(!action)return;if(action==="add"||action==="module-add"){if(activeModule==="patients"||activeModule==="appointments"){showInfoModal(t("إدخال البيانات الفعلية غير متاح","Real data entry is disabled"),t("هذه نسخة معاينة فقط. لا تُدخل أسماء أو أرقام هواتف أو تفاصيل مرضى حقيقية. سيتم تفعيل استقبال البيانات بعد بناء المصادقة الآمنة وقاعدة البيانات وسياسات الخصوصية.","This is a preview only. Do not enter real names, phone numbers or patient details. Data intake will be enabled after secure authentication, database and privacy policies are implemented."));return;}const cfg=moduleBlueprints[activeModule]||{action:["إضافة عنصر تجريبي","Add demo item"],actionFields:["اسم العنصر","Item name"]};showModal(language==="ar"?cfg.action[0]:cfg.action[1],t("ستظهر الإضافة في معاينة الصفحة الحالية فقط، ولن تُحفظ على خادم.","This item will appear in this page preview only and will not be saved to a server."),language==="ar"?cfg.actionFields[0]:cfg.actionFields[1],t("إضافة للمعاينة","Add to preview"),v=>{const c=moduleBlueprints[activeModule];if(c){const rowAr=[v,...(c.rows[0]||[]).slice(1)];const rowEn=[v,...(c.rowsEn[0]||[]).slice(1)];c.rows.unshift(rowAr);c.rowsEn.unshift(rowEn);render();toast(t("أُضيف العنصر إلى جدول المعاينة فقط.","Item added to the preview table only."));}else toast(t("تمت إضافة العنصر للمعاينة فقط.","Item added to preview only."));});}else if(action==="export"||action==="export-module")exportCurrentModule();else if(action==="save-website-draft"){const state=websiteDraftState[activeModule];if(state){toast(t("تم حفظ مسودة المعاينة في هذه الجلسة فقط.","Preview draft saved for this session only."));}}else if(action==="website-publish"){showInfoModal(t("مراجعة النشر مطلوبة","Publishing review required"),t("لا يمكن نشر التغييرات من هذه المعاينة. يجب ربط CMS بالموقع، وتفعيل صلاحية الناشر، وإتمام مراجعة المحتوى قبل النشر.","Changes cannot be published from this preview. Connect the CMS to the website, enforce publisher permissions and complete content review before publishing."));}else if(action==="filter"){const panel=$("viewRoot").querySelector(".table-panel");if(panel){panel.scrollIntoView({behavior:"smooth",block:"center"});panel.querySelector("[data-table-search]")?.focus();}else toast(t("لا يوجد جدول سجلات في هذه الصفحة.","There is no records table on this page."));}else if(action==="date"||action==="chart-period")toast(t("اختيار الفترات غير مفعّل لأن هذه المعاينة لا تتصل ببيانات زمنية فعلية.","Date ranges are unavailable because this preview has no live time-series data."));else if(action==="view-all"){const panel=$("viewRoot").querySelector(".table-panel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"center"});else toast(t("لا توجد قائمة إضافية في هذه الصفحة.","No additional list is available on this page."));}else if(action==="permissions"){showInfoModal(t("معاينة الأدوار والصلاحيات","Roles & permissions preview"),t("الأدوار المقترحة: مدير عام، مدير قسم، موظف. هذه المصفوفة وصفية فقط؛ لا تمنح أو تمنع الوصول فعلياً. يجب فرض كل صلاحية على الخادم قبل التشغيل.","Planned roles: Super Admin, Department Manager and Staff. This matrix is descriptive only and does not grant or deny access. Enforce every permission server-side before launch."));}else if(action==="module-guide"||action==="module-settings"){const found=moduleById(activeModule);const copy=modulePanelCopy[activeModule];const ar=language==="ar";const body=copy?copy[ar?0:1].join("\\n\\n"):t("تحتاج هذه الوحدة إلى ربط تشغيلي.","This module requires operational integration.");showInfoModal(action==="module-guide"?t("دليل الوحدة","Module guide"):t("إعدادات الوحدة","Module settings"),body);}});
+$("viewRoot").addEventListener("click",e=>{if(e.target.closest("#settingsLanguage"))setLanguage(language==="ar"?"en":"ar");});
+function applyModuleTableFilters(table){
+ if(!table)return;
+ const q=table.querySelector("[data-table-search]")?.value.trim().toLocaleLowerCase()||"";
+ const status=table.querySelector("[data-table-status-filter]")?.value||"";
+ let visible=0;
+ const rows=[...table.querySelectorAll("tbody tr")];
+ rows.forEach(row=>{const show=row.textContent.toLocaleLowerCase().includes(q)&&(!status||row.dataset.status===status);row.hidden=!show;if(show)visible++;});
+ const count=table.querySelector("[data-visible-count]");
+ if(count)count.textContent=visible+" / "+rows.length;
+ const empty=table.querySelector("[data-table-empty]");
+ if(empty)empty.hidden=visible!==0;
+}
+$("viewRoot").addEventListener("input",e=>{if(e.target.matches("[data-table-search]"))applyModuleTableFilters(e.target.closest(".table-panel"));if(e.target.matches("[data-website-field]")){const key=e.target.dataset.websiteField,lang=language,state=websiteDraftState[activeModule]?.[lang];if(state){state[key]=e.target.value;const preview=$("viewRoot").querySelector(key==="title"?"[data-website-preview-title]":"[data-website-preview-description]");if(preview)preview.textContent=e.target.value;}}});
+$("viewRoot").addEventListener("change",e=>{if(e.target.matches("[data-table-status-filter]"))applyModuleTableFilters(e.target.closest(".table-panel"));});
+$("globalSearch").addEventListener("input",e=>{globalQuery=e.target.value.trim().toLowerCase();});
+$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"&&globalQuery){const found=departments.flatMap(d=>d.modules.map(m=>({d,m}))).find(x=>(x.m.join(" ")+" "+x.d.ar+" "+x.d.en+" "+x.d.descAr+" "+x.d.descEn).toLocaleLowerCase().includes(globalQuery));if(found)openModule(found.m[0]);else toast(t("لم يتم العثور على وحدة مطابقة.","No matching module found."));}});
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("globalSearch").focus();}if(e.key==="Escape"){if(!$("modalBackdrop").hidden){e.preventDefault();closeModal();}else{$("sidebar").classList.remove("open");$("mobileMenu").setAttribute("aria-expanded","false");}}if(e.key==="Tab"&&!$("modalBackdrop").hidden){const focusable=[...$("modalBackdrop").querySelectorAll("button:not([disabled]),input:not([disabled]),[href],select,textarea,[tabindex]:not([tabindex=\"-1\"])")].filter(el=>!el.closest("[hidden]"));if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
+$("languageToggle").addEventListener("click",()=>setLanguage(language==="ar"?"en":"ar"));
+$("brandHome").addEventListener("click",e=>{e.preventDefault();go("overview");});
+$("mobileMenu").addEventListener("click",()=>{const open=$("sidebar").classList.toggle("open");$("mobileMenu").setAttribute("aria-expanded",String(open));});
+$("sidebarScrim").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("mobileMenu").setAttribute("aria-expanded","false");});
+$("topAction").addEventListener("click",()=>showModal(t("إجراء سريع جديد","New quick action"),t("هذه معاينة للتفاعل فقط ولا تنشئ سجلاً حقيقياً.","Interaction preview only; no real record is created."),t("عنوان الإجراء","Action title"),t("متابعة","Continue"),v=>toast(t("تم تجهيز الإجراء: ","Action prepared: ")+v)));
+$("notificationButton").addEventListener("click",()=>toast(t("لا توجد إشعارات فعلية — هذه بيانات معاينة.","No live notifications — preview data only.")));
+$("themeHint").addEventListener("click",()=>toast(t("تم اعتماد المظهر الزجاجي الفاتح للمعاينة.","Light liquid-glass appearance is active.")));
+$("modalClose").addEventListener("click",closeModal);
+$("modalCancel").addEventListener("click",closeModal);
+let lastY=window.scrollY,scrollFrame=false;window.addEventListener("scroll",()=>{if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const y=window.scrollY,bar=$("topbar");if(y<24||y<lastY-6)bar.classList.remove("topbar-hidden");else if(y>lastY+6)bar.classList.add("topbar-hidden");lastY=y;scrollFrame=false;});},{passive:true});
+let saved="ar";try{saved=localStorage.getItem("healexia-dashboard-language")||"ar";}catch{}setLanguage(saved==="en"?"en":"ar");
+try{localStorage.setItem("healexia-dashboard-preview","all-pages-v1");}catch{}
