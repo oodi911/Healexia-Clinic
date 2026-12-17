@@ -169,3 +169,15 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 /* Accessibility refinements */
 .skip-link{position:fixed;z-index:100;top:10px;inset-inline-start:10px;padding:10px 14px;border-radius:999px;background:#29231f;color:#fff;text-decoration:none;transform:translateY(-160%);transition:transform .18s ease}.skip-link:focus{transform:translateY(0)}
 a:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--coral-2);outline-offset:3px}.modal-close{inset-inline-start:14px;left:auto}
+
+/* Correct logical placement for the English desktop layout */
+html[dir="ltr"] .sidebar{right:auto;left:12px}
+.main-area{margin-right:0;margin-inline-start:270px}
+@media(max-width:900px){.main-area{margin-right:0;margin-inline-start:246px}}
+@media(max-width:680px){.main-area{margin:0}html[dir="ltr"] .sidebar{right:auto;left:8px}}
+html[dir="ltr"] .nav-item{text-align:left}
+html[dir="ltr"] .nav-item:hover{transform:translateX(2px)}
+html[dir="ltr"] .nav-item small{margin-right:0;margin-left:auto}
+html[dir="ltr"] .notification-button b{right:auto;left:8px}
+html[dir="ltr"] .modal-close{left:14px;right:auto}
+.table-panel tbody tr[hidden]{display:none}
