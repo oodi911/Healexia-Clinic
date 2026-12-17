@@ -21,6 +21,14 @@ The general manager is the initial full-access role. The architecture must suppo
 - Create/edit actions are interaction previews only and do not persist records. CSV export downloads illustrative sample rows.
 - This preview remains frontend-only; no authentication, backend, database, live website CMS, real appointments, patient files, finance ledger or employee records are connected.
 
+## Latest preview refinements (December 2026)
+- Removed fabricated KPI values and chart bars from department and executive summaries; disconnected sources now show explicit empty states.
+- Added a bilingual website page/homepage draft editor with live preview, session-only draft state, and an explicit review gate before any future publish action.
+- Disabled patient and appointment data-entry actions in the frontend preview to prevent accidental entry of real personal or health information.
+- Added sensitive-workspace warnings for patient, appointment, payroll, employee, user, roles, security, backup and finance areas.
+- Improved global search so typing does not rerender the page and steal focus; Enter opens the matching module.
+- Added draft API contract and canonical data-model documents at `docs/API-SPEC.md` and `docs/DATA-MODEL.md`. These are engineering drafts, not deployed services or migrations.
+
 ## Current foundation
 - `Frontend/index.html`: Arabic-first, right-to-left application shell.
 - `Frontend/styles.css`: responsive visual system and layouts.
