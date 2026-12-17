@@ -16,7 +16,9 @@ The general manager is the initial full-access role. The architecture must suppo
 - The preview includes six department workspaces and 36 module pages, plus executive overview and settings.
 - All 36 module pages now have dedicated operational concepts: module-specific KPIs, field names, record schemas, sample rows, action labels, side checklists and purpose-built workspace layouts (calendar, finance workflow, CMS publishing, pipelines, directories, attendance, support tickets, security reviews, and more).
 - Shared visual components are reused for consistency, but the data model and work area are tailored to each module rather than reusing one generic detail page.
-- Navigation, bilingual labels, responsive sidebar, global module search, modal preview actions, and CSV export of sample rows are implemented client-side.
+- Navigation, bilingual labels, responsive sidebar, global module search, modal preview actions, table search/status filters, and CSV export of visible sample rows are implemented client-side.
+- English desktop/tablet layout uses direction-aware sidebar placement; mobile navigation exposes its expanded state to assistive technology.
+- CSV export quotes cells, protects spreadsheet formula prefixes, exports only rows visible after filtering, and handles empty results without creating a misleading file.
 - All sample names, figures, statuses, trends and activity are fictional UI data. They are not clinic records and must not be used for decisions.
 - Create/edit actions are interaction previews only and do not persist records. CSV export downloads illustrative sample rows.
 - This preview remains frontend-only; no authentication, backend, database, live website CMS, real appointments, patient files, finance ledger or employee records are connected.
@@ -108,8 +110,9 @@ The general manager is the initial full-access role. The architecture must suppo
 ## Preview and review
 - Open the Vercel preview deployment linked from PR #6 to review the current control center.
 - The app is static HTML/CSS/JavaScript. For a local preview, open `Dashboard/Frontend/index.html` in a browser, or serve `Dashboard/Frontend/` with any static file server.
-- Review the Arabic and English layouts, all six department workspaces, module pages, filters, CSV sample export, CMS draft preview, and mobile navigation.
+- Review the Arabic and English layouts, all six department workspaces, all 36 module pages, department/module table filters, filtered CSV sample export, CMS draft preview, keyboard-accessible dialogs, and mobile navigation.
+- A focused review checklist and explicit preview limitations are documented in `docs/CONTROL-CENTER-REVIEW.md`.
 - Report requested visual or workflow changes against the preview; do not use sample rows as clinic data.
 
 ## Current status
-The all-pages control center preview is maintained on `feature/control-center-all-pages-preview` and tracked by Draft PR #6. It is a reviewable frontend prototype; operational functionality and backend integration remain pending.
+The all-pages control center preview is maintained on `feature/control-center-all-pages-preview` and tracked by Draft PR #6. [Open the latest branch preview](https://healexia-control-center-git-feature-con-f18493-spirit26867-8535.vercel.app). It is a reviewable frontend prototype; operational functionality and backend integration remain pending.
