@@ -55,6 +55,16 @@
 - Demo rows, module-level preview figures and activity entries are fictional interface examples only.
 - Drafts in the CMS preview live only in the current page session and are not a durable content store.
 
+## Repeatable source-level check
+
+From the repository root, run:
+
+```bash
+node scripts/qa-control-center.mjs
+```
+
+This dependency-free check parses the frontend JavaScript and verifies the 36-module catalogue, module configuration coverage, filtering/export safeguards, bilingual layout hooks and key accessibility/safety markers.
+
 ## Verification performed for this pass
 
 - JavaScript parsed with the JavaScript engine after the final code changes.
