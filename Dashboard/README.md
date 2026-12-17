@@ -105,5 +105,11 @@ The general manager is the initial full-access role. The architecture must suppo
 5. Connect the Website section to the approved published-content API while preserving the approved public website design.
 6. Add automated tests, security review, backup/restore checks, and deployment monitoring.
 
+## Preview and review
+- Open the Vercel preview deployment linked from PR #6 to review the current control center.
+- The app is static HTML/CSS/JavaScript. For a local preview, open `Dashboard/Frontend/index.html` in a browser, or serve `Dashboard/Frontend/` with any static file server.
+- Review the Arabic and English layouts, all six department workspaces, module pages, filters, CSV sample export, CMS draft preview, and mobile navigation.
+- Report requested visual or workflow changes against the preview; do not use sample rows as clinic data.
+
 ## Current status
-Foundation UI created on `feature/control-center-foundation`. Operational functionality and backend integration remain pending.
+The all-pages control center preview is maintained on `feature/control-center-all-pages-preview` and tracked by Draft PR #6. It is a reviewable frontend prototype; operational functionality and backend integration remain pending.
