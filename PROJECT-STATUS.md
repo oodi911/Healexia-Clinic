@@ -3,7 +3,18 @@
 **Last updated:** 2026-12-13
 
 ## Current phase
-Website design and frontend prototype iteration.
+Public Website frontend prototype and Control Center preview refinement. The control center remains a frontend-only preview on `feature/control-center-all-pages-preview`.
+
+## Control Center progress (December 2026)
+- 6 department workspaces and 36 specialized module pages are present in the preview.
+- Module-specific guidance and sensitive-data warnings have been added.
+- Executive and department summaries no longer display fabricated KPI values or chart trends when data sources are disconnected.
+- Website CMS preview includes Arabic/English draft fields, live preview, session-only draft save and a publishing-review gate.
+- Patient and appointment creation are disabled in the frontend preview to prevent accidental real-data entry.
+- Draft API contract and canonical data model are documented in `docs/API-SPEC.md` and `docs/DATA-MODEL.md`.
+- No backend, database, authentication, real appointment workflow, patient record system, live CMS publishing or production role enforcement is deployed.
+
+
 
 ## Completed in this workspace
 - Created separate `Website/` and `Dashboard/` application roots.
