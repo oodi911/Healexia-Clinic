@@ -425,3 +425,14 @@ $("modalCancel").addEventListener("click",closeModal);
 let lastY=window.scrollY,scrollFrame=false;window.addEventListener("scroll",()=>{if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const y=window.scrollY,bar=$("topbar");if(y<24||y<lastY-6)bar.classList.remove("topbar-hidden");else if(y>lastY+6)bar.classList.add("topbar-hidden");lastY=y;scrollFrame=false;});},{passive:true});
 let saved="ar";try{saved=localStorage.getItem("healexia-dashboard-language")||"ar";}catch{}setLanguage(saved==="en"?"en":"ar");
 try{localStorage.setItem("healexia-dashboard-preview","all-pages-v1");}catch{}
+
+
+const sidebarPin=$("sidebarPin");
+if(sidebarPin){
+  sidebarPin.addEventListener("click",()=>{
+    const pinned=$("sidebar").classList.toggle("pinned");
+    sidebarPin.setAttribute("aria-pressed",String(pinned));
+    sidebarPin.setAttribute("aria-label",pinned?"إلغاء تثبيت القائمة":"تثبيت القائمة");
+    sidebarPin.title=pinned?"إلغاء تثبيت القائمة":"تثبيت القائمة";
+  });
+}
