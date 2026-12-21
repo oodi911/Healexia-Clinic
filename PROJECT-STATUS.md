@@ -1,9 +1,27 @@
 # Healexia Clinic — Project Status
 
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-17
 
 ## Current phase
-Website design and frontend prototype iteration.
+Public Website frontend prototype and Control Center preview refinement. The control center remains a frontend-only preview on `feature/control-center-all-pages-preview`.
+
+## Control Center progress (December 2026)
+- 6 department workspaces and 36 specialized module pages are present in the preview.
+- Module-specific guidance and sensitive-data warnings have been added.
+- Executive and department summaries no longer display fabricated KPI values or chart trends when data sources are disconnected.
+- Website CMS preview includes Arabic/English draft fields, live preview, session-only draft save and a publishing-review gate.
+- Patient and appointment creation are disabled in the frontend preview to prevent accidental real-data entry.
+- Draft API contract and canonical data model are documented in `docs/API-SPEC.md` and `docs/DATA-MODEL.md`.
+- Improved modal keyboard accessibility: focus trapping, Escape/backdrop dismissal and focus restoration; added a skip-to-content link and clearer dialog description.
+- Fixed department table search/status filtering and made the visible-row counter update consistently across department and module tables.
+- CSV export now respects active filters, safely quotes spreadsheet cells, guards formula-like prefixes, and avoids exporting an empty result set.
+- Corrected desktop and tablet English LTR sidebar placement; mobile navigation reports its expanded state accessibly.
+- Activity feed entries are explicitly prefixed as demo events in both languages to avoid implying live clinic activity.
+- Static JavaScript syntax check passed after the refinements. Directional layout rules, responsive CSS and reduced-motion rules are present; full browser/device QA remains outstanding.
+- Added `docs/CONTROL-CENTER-REVIEW.md` with a practical review checklist and a clear list of what is not operational.
+- No backend, database, authentication, real appointment workflow, patient record system, live CMS publishing or production role enforcement is deployed.
+
+
 
 ## Completed in this workspace
 - Created separate `Website/` and `Dashboard/` application roots.
@@ -41,10 +59,15 @@ These checks are not a full accessibility audit, production build, security asse
 - No clinic-approved opening hours, team biographies, pricing, or complete service catalogue.
 - Arabic wording and clinical service copy still require clinic review.
 
+## Control Center preview review
+- Branch: `feature/control-center-all-pages-preview`
+- Review PR: [Draft PR #6](https://github.com/oodi911/Healexia-Clinic/pull/6)
+- Current scope: frontend-only preview. No real clinic data or operational backend is connected.
+
 ## Next steps
-1. Clinic review and approval of visual direction, Arabic wording and public service descriptions.
-2. Decide final framework and deployment approach for the Website and shared backend.
-3. Define CMS content schema and publish/review workflow.
-4. Implement authenticated Dashboard CMS and central backend/API.
-5. Connect public Website to published CMS content.
-6. Complete accessibility, performance, security, SEO and end-to-end QA.
+1. Review the current preview and collect UI/workflow feedback.
+2. Agree the final role matrix, privacy rules, data retention and approved workflows.
+3. Confirm the backend stack and deployment boundaries before provisioning infrastructure.
+4. Implement authenticated Dashboard APIs and server-side authorization.
+5. Implement CMS revisions, approval and publishing without bypassing the live Website review process.
+6. Complete accessibility, performance, security, backup/restore and end-to-end QA.
