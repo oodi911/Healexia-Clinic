@@ -247,3 +247,74 @@ html[dir="ltr"] .modal-close{left:14px;right:auto}
 .demo-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 13px;margin-top:15px}.demo-form .editor-field{margin:0 0 9px}.demo-form input,.demo-form select{min-height:39px;width:100%;border:1px solid #dfd2c6;border-radius:10px;padding:9px;background:white}.demo-form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:9px;margin-top:10px}
 .demo-detail-grid{display:grid;grid-template-columns:140px 1fr;gap:9px;font-size:11px}.demo-detail-grid dt{color:#8d7d71}.demo-detail-grid dd{margin:0;font-weight:600}.demo-toast{position:fixed;z-index:150;bottom:22px;inset-inline-end:22px;padding:12px 17px;border-radius:12px;background:#29231f;color:white;font:11px "IBM Plex Sans Arabic",sans-serif;opacity:0;transform:translateY(12px);pointer-events:none;transition:.22s}.demo-toast.show{opacity:1;transform:none}
 @media(max-width:900px){.demo-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.demo-global-banner{top:auto;bottom:10px;inset-inline-end:10px;font-size:8px}.demo-page-head{align-items:flex-start;flex-direction:column}.demo-chart-grid{grid-template-columns:1fr}.demo-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.demo-form{grid-template-columns:1fr}.demo-modal-card{padding:17px}.demo-bar{grid-template-columns:75px 1fr}.demo-bar>strong{grid-column:2}}@media print{.sidebar,.topbar,.demo-global-banner,.demo-page-toolbar,.demo-table-tools,.demo-row-btn,.demo-pagination{display:none!important}.main-area{margin:0!important}.page-content{padding:0!important}.glass-panel{box-shadow:none!important;break-inside:avoid}}
+
+
+/* Healexia UI polish: spacing, proportions and typography only — preserve existing palette */
+:root{--ui-space:clamp(14px,1.45vw,22px)}
+body{font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.sidebar{width:252px;padding:18px 14px 13px;border-radius:22px}
+.brand{height:52px;gap:12px;padding-inline:6px}
+.workspace-card{margin:16px 0 14px;padding:12px;gap:11px}
+.primary-nav{gap:3px;padding-inline:3px}
+.nav-label{margin:14px 11px 6px;font-size:9px}
+.nav-item{min-height:38px;padding:8px 11px;gap:11px;font-size:11.5px}
+.nav-subitem{min-height:27px;padding-block:5px;font-size:9.5px}
+.sidebar-footer{padding-top:13px;gap:8px}
+.main-area{margin-right:276px}
+.topbar{height:62px;margin:14px 24px 0;padding-inline:17px;gap:13px}
+.global-search{height:41px;padding-inline:15px}
+.topbar-actions{gap:8px}
+.icon-button,.language-toggle{width:36px;height:36px}
+.language-toggle{width:auto;padding-inline:13px}
+.primary-action,.secondary-button{min-height:37px;padding-inline:15px;font-size:10.5px}
+.page-content{max-width:1660px;padding:32px 26px 42px}
+.page-heading{gap:22px;margin-bottom:25px}
+.page-heading h1{font-size:clamp(26px,2.35vw,35px);line-height:1.35}
+.page-heading p{font-size:12px;line-height:1.8}
+.executive-grid{gap:19px;margin-bottom:27px}
+.executive-main,.executive-side{padding:22px}
+.glass-panel{border-radius:19px}
+.panel-heading h3{font-size:15px;line-height:1.5}
+.panel-heading p{font-size:10.5px;line-height:1.7}
+.metric-card{padding:17px 18px;min-height:116px}
+.metric-card>strong{font-size:24px;line-height:1.25}
+.metric-card>small{font-size:10px;line-height:1.6}
+.metric-top{font-size:10.5px}
+.table-panel{padding:18px 19px}
+table{border-collapse:separate;border-spacing:0}
+th{padding:12px 13px;font-size:10px;line-height:1.5}
+td{padding:12px 13px;font-size:11px;line-height:1.6}
+input,select,textarea{line-height:1.5}
+.demo-page-head{margin-bottom:23px;gap:20px}
+.demo-page-head h1{font-size:clamp(25px,2.25vw,33px);line-height:1.4}
+.demo-page-head p{font-size:11.5px;line-height:1.8}
+.demo-metrics{gap:14px;margin-bottom:19px}
+.demo-metrics .metric-card{padding:18px;min-height:120px}
+.demo-chart-grid{gap:16px;margin:18px 0}
+.demo-chart{padding:20px}
+.demo-bars{gap:17px;margin-top:22px}
+.demo-bar{gap:13px}
+.demo-bar>span{font-size:10px}
+.demo-table-tools{gap:9px;margin-bottom:15px}
+.demo-table-tools .table-filter{height:38px;padding-inline:12px;font-size:11px}
+.demo-data-table thead th{padding:13px 14px}
+.demo-data-table td{padding:13px 14px;line-height:1.55}
+.demo-row-btn{width:31px;height:31px}
+.demo-pagination{padding-top:15px;gap:9px}
+.demo-pagination button,.demo-pagination select{height:32px}
+.demo-action-grid{gap:11px;margin:18px 0}
+.demo-action-grid button{min-height:46px;padding:9px 12px;font-size:10.5px}
+.demo-modal-card{padding:27px;border-radius:19px}
+.demo-modal-card h2{font-size:20px;line-height:1.5}
+.demo-modal-card>p{font-size:11.5px;line-height:1.85}
+.demo-form{gap:0 15px;margin-top:21px}
+.demo-form .editor-field{margin-bottom:15px;gap:7px}
+.demo-form input,.demo-form select{height:41px;padding-inline:12px}
+.demo-form-actions{padding-top:15px}
+.demo-detail-grid{gap:11px 16px;padding:16px;font-size:11.5px;line-height:1.7}
+.demo-global-banner{padding:8px 14px;font-size:10px}
+.main-footer{padding:16px 26px;font-size:9px}
+@media(max-width:1100px){.main-area{margin-right:260px}.page-content{padding-inline:20px}.executive-grid{grid-template-columns:minmax(0,1.4fr) minmax(260px,.85fr)}}
+@media(max-width:900px){.sidebar{width:236px}.main-area{margin-right:248px}.topbar{margin-inline:15px}.page-content{padding:27px 17px 35px}.executive-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.sidebar{width:min(290px,86vw);padding:17px 14px}.main-area{margin:0}.topbar{height:57px;margin:9px 10px 0;padding-inline:10px;gap:8px}.page-content{padding:23px 14px 30px}.page-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:19px}.page-heading h1{font-size:26px}.executive-main,.executive-side{padding:16px}.metric-card{min-height:105px;padding:13px}.demo-page-head{gap:12px;margin-bottom:18px}.demo-page-head h1{font-size:24px}.demo-metrics{gap:9px}.demo-metrics .metric-card{min-height:105px;padding:13px}.demo-chart{padding:15px}.demo-action-grid{gap:8px}.demo-modal-card{padding:21px 16px}.main-footer{padding:14px}}
+@media(max-width:390px){.page-content{padding-inline:11px}.topbar{margin-inline:7px}.demo-metrics .metric-card{padding:11px}.demo-action-grid button{padding-inline:8px}}
