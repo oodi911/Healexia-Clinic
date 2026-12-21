@@ -7,14 +7,16 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => readFile(path.join(root, name), "utf8");
 
-const [app, css, html] = await Promise.all([
+const [app, css, html, demo] = await Promise.all([
   read("Dashboard/Frontend/app.js"),
   read("Dashboard/Frontend/styles.css"),
   read("Dashboard/Frontend/index.html"),
+  read("Dashboard/Frontend/demo-mvp.js"),
 ]);
 
 // Parse the frontend script without executing browser-dependent initialization.
 new Function(app);
+new Function(demo);
 
 const departmentStart = app.indexOf("const departments = [");
 const departmentEnd = app.indexOf("\n];\nlet language", departmentStart);
@@ -57,6 +59,9 @@ const checks = [
   ["English desktop sidebar placement", css.includes('html[dir="ltr"] .sidebar{right:auto;left:12px}')],
   ["responsive layout", css.includes("@media(max-width:680px)")],
   ["reduced-motion support", css.includes("prefers-reduced-motion:reduce")],
+  ["demo pagination uses defined page state", demo.includes("'+pageNo+' / '+pages+") && !demo.includes("'+page+' / '+pages+")],
+  ["demo view changes reset table filters", demo.includes("renderedActive!==active") && demo.includes('q="";filter="";pageNo=1')],
+  ["demo dates use local calendar fields", demo.includes("d.getFullYear()") && demo.includes("d.getMonth()+1")],
 ];
 
 for (const [name, passed] of checks) {
@@ -64,5 +69,5 @@ for (const [name, passed] of checks) {
 }
 
 console.log("Healexia Control Center static QA: PASS");
-console.log(`Verified ${moduleIds.length} unique modules and ${checks.length} interface/safety checks.`);
+console.log(`Verified ${moduleIds.length} unique modules and ${checks.length} interface/safety checks, including Demo MVP syntax and regression checks.`);
 console.log("Note: this is source-level QA, not browser or end-to-end testing.");
