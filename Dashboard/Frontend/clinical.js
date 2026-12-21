@@ -23,6 +23,13 @@
   const clinicalDept={id:"clinical",ar:"إدارة العيادة",en:"Clinic operations",descAr:"إدارة رحلة المريض والتغذية العلاجية والسمنة والعمليات الطبية والمالية.",descEn:"Manage the patient journey, therapeutic nutrition, weight care and clinic operations.",modules:clinicalModules};
   if(!departments.some(d=>d.id==="clinical")) departments.unshift(clinicalDept);
   iconSet.clinical="✚";
+  pageMetrics.clinical=[["مرضى وملفات","—","بانتظار قاعدة بيانات آمنة","patients"],["مواعيد اليوم","—","بانتظار ربط الجدولة","calendar"],["متابعات مستحقة","—","بانتظار سجل الزيارات","followups"],["تحصيلات اليوم","—","بانتظار النظام المالي","finance"]];
+  demoRows.clinical=[];
+  demoRowsEn.clinical=[];
+  tableHeaders.clinical=["الوحدة","مصدر البيانات","الحالة","الجاهزية"];
+  tableHeadersEn.clinical=["Module","Data source","Status","Readiness"];
+  activities.clinical=[];
+
   Object.assign(moduleBlueprints,{
   reception:{kind:"directory",action:["إضافة مراجع","Add patient"],actionFields:["اسم المراجع","Patient name"],stats:[["السجلات المرتبطة","Linked records","—"],["بانتظار المراجعة","Awaiting review","—"],["عمليات اليوم","Today's activity","—"],["حالة الربط","Integration status","غير متصل"]],cols:["المعرّف","الوصف","الحالة","آخر تحديث"],colsEn:["Reference","Description","Status","Last updated"],rows:[],rowsEn:[],side:["ضوابط الوحدة","Module controls"],sideItems:[["الخصوصية","Privacy","وصول حسب الدور","Role-based access"],["سلامة البيانات","Data integrity","تحقق قبل الحفظ","Validate before save"],["سجل التدقيق","Audit trail","يتطلب ربطاً خادمياً","Requires server integration"]],chart:["حالة تشغيل الوحدة","Module operating status"],warning:"لا توجد بيانات فعلية متصلة. هذه واجهة تأسيسية فقط؛ لا تدخل بيانات مرضى أو معاملات مالية حقيقية قبل بناء Backend آمن."},
   patients:{kind:"directory",action:["فتح ملف مريض","Open patient file"],actionFields:["رقم الملف","Patient record ID"],stats:[["السجلات المرتبطة","Linked records","—"],["بانتظار المراجعة","Awaiting review","—"],["عمليات اليوم","Today's activity","—"],["حالة الربط","Integration status","غير متصل"]],cols:["المعرّف","الوصف","الحالة","آخر تحديث"],colsEn:["Reference","Description","Status","Last updated"],rows:[],rowsEn:[],side:["ضوابط الوحدة","Module controls"],sideItems:[["الخصوصية","Privacy","وصول حسب الدور","Role-based access"],["سلامة البيانات","Data integrity","تحقق قبل الحفظ","Validate before save"],["سجل التدقيق","Audit trail","يتطلب ربطاً خادمياً","Requires server integration"]],chart:["حالة تشغيل الوحدة","Module operating status"],warning:"لا توجد بيانات فعلية متصلة. هذه واجهة تأسيسية فقط؛ لا تدخل بيانات مرضى أو معاملات مالية حقيقية قبل بناء Backend آمن."},
